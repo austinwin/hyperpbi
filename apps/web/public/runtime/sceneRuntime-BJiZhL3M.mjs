@@ -1,4 +1,4 @@
-import { s as xo, o as Zc } from "./index-B-0jKMKu.mjs";
+import { s as xo, o as Zc } from "./index-CmpbDgZx.mjs";
 /**
  * @license
  * Copyright 2010-2026 Three.js Authors
@@ -26335,7 +26335,7 @@ function w_(i, t) {
     try {
       const { input: z, uris: j } = Zc(v.definition.model), { GLTFLoader: st } = await import(
         /* webpackMode: "eager" */
-        "./GLTFLoader-DkDXXWtb.mjs"
+        "./GLTFLoader-wfcX11LZ.mjs"
       );
       if (!P()) return;
       const H = new Cc().setURLModifier((nt) => {
