@@ -16,6 +16,8 @@ For web builds that use `rest.get`, set `HYPERPBI_WEB_REST_HOSTS` to a comma-sep
 
 The dashboards in [`examples/dashboards`](../examples/dashboards) are a starting point for a real project. Each includes a specification, Runtime Configuration, synthetic CSV, complete `.hyperpbi` project, and Power BI instructions. For equipment layouts, start with [Pump Station Monitoring](../examples/dashboards/pump-station-monitoring/README.md) and edit its objects in the [Scene editor](scene3d.md). See the [dashboard example guide](dashboard-examples.md) for package profiles and import steps.
 
+In Power BI, open Studio and choose **Advanced → Runtime settings → Data Loading** to set the loading mode or row limit and see how much of the current query is available. [Power BI data loading](powerbi-data-loading.md)
+
 ## Install and bind data
 
 1. Choose a Core or Maps `.pbiviz` package.

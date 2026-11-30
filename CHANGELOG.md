@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0 — On-demand Power BI data windows
+
+- Default new reports to Adaptive and preserve Full Dataset for existing reports. Add On Demand with native table pagination.
+- Configure loading mode, optional row limits, progressive rendering and the loading indicator in Studio. Show row counts, completeness and explicit continuation actions.
+- Render eligible views as rows arrive, retain marked previous results during refresh and withhold partial totals. Track continuation wait separately from ingestion and rendering.
+- Package Core and Maps as 1.8.0.0. [Power BI data loading](docs/powerbi-data-loading.md)
+
 ## 1.7.0 — Field synchronization and reliable Power BI ingestion
 
 - Synchronize all delivered field metadata before row completion, map physical result positions explicitly, and preserve collision keys across binding changes.

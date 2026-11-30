@@ -136,9 +136,16 @@ export interface Aggregates {
 
 export interface DataLoadStatus {
     loadedRowCount: number;
+    mode?: import("../config/hyperpbiConfig").DataLoadingMode;
     moreRowsAvailable: boolean;
     fetchInProgress?: boolean;
-    completeness?: "loading" | "complete" | "incomplete";
+    completeness?: "loading" | "partial" | "limited" | "complete" | "incomplete";
+    /** The renderer is holding a snapshot from the previous query. */
+    stale?: boolean;
+    /** Rows are a Studio sample pending publication of the query. */
+    previewOnly?: boolean;
+    canRequestMore?: boolean;
+    maxLoadedRows?: number;
     segments?: number;
     message?: string;
     diagnosticCode?: "HOST_QUERY_UNAVAILABLE" | "HOST_FETCH_REJECTED" | "HOST_FETCH_FAILED" | "HOST_TIMEOUT" | "HOST_METADATA_MISMATCH" | "HOST_SEGMENT_INVALID" | "RUNTIME_INGESTION_FAILED";
@@ -157,6 +164,8 @@ export interface NormalizedData {
     schemaFromField?: string;
     calculatedMetrics?: Record<string, Primitive>;
     loadStatus?: DataLoadStatus;
+    /** Analytical templates evaluated against a partial Power BI result must withhold totals. */
+    suppressHostAnalytics?: boolean;
     performance?: RuntimePerformance;
     /** True only for a declared remote source before its real response schema is available. */
     dynamicSchema?: boolean;

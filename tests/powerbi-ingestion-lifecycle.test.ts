@@ -189,3 +189,78 @@ describe("Power BI field and query lifecycle", () => {
         expect(read).not.toHaveBeenCalled();
     });
 });
+
+describe("Power BI loading policy", () => {
+    const adaptive = { version: "1.0", dataLoading: { mode: "adaptive" } } as const;
+
+    it("publishes immutable prefixes and keeps native selections on the original segment", () => {
+        const ingestion = new IncrementalData();
+        ingestion.configure(adaptive);
+        const columns = fields(8);
+        ingestion.accept(view(columns, 0, 3, true), "replace");
+        const initial = ingestion.data;
+        expect(initial.loadStatus).toMatchObject({ loadedRowCount: 3, completeness: "partial", canRequestMore: true });
+        expect(ingestion.requestNext(fetch)).toBe(true);
+        expect(ingestion.data.rows).toBe(initial.rows);
+        const continuation = view(columns, 2, 4, true, 0);
+        ingestion.accept(continuation, "segment");
+        expect(initial.rows).toHaveLength(3);
+        expect(ingestion.data.rows.map(row => row.orders_field0)).toEqual([0, 1, 2, 3, 4, 5]);
+        const withTable = vi.fn(() => ({ createSelectionId: () => ({}) }));
+        const host = { createSelectionIdBuilder: () => ({ withTable }) } as unknown as powerbi.extensibility.visual.IVisualHost;
+        ingestion.getSelectionId(host, 3);
+        expect(withTable).toHaveBeenCalledWith(continuation.table, 1);
+        expect(ingestion.data.performance?.snapshot().phases.continuationWait?.calls).toBe(1);
+    });
+
+    it("resumes inside the delivered window after raising the cap and handles a capped final window", () => {
+        const ingestion = new IncrementalData(), columns = fields(8);
+        const setLimit = (maxLoadedRows?: number) => ingestion.configure({ ...adaptive, dataLoading: { mode: "adaptive", maxLoadedRows } });
+        setLimit(2);
+        ingestion.accept(view(columns, 0, 6, true), "replace");
+        const keys = ingestion.data.rowKeys;
+        expect(ingestion.data.loadStatus).toMatchObject({ loadedRowCount: 2, completeness: "limited", moreRowsAvailable: true, canRequestMore: false });
+        setLimit(7);
+        expect(ingestion.data.rows).toHaveLength(6);
+        expect(ingestion.requestNext(fetch)).toBe(true);
+        ingestion.accept(view(columns, 5, 3, false, 0), "segment");
+        expect(ingestion.data.loadStatus).toMatchObject({ loadedRowCount: 7, completeness: "limited" });
+        setLimit(1);
+        expect(ingestion.data.rows).toHaveLength(1);
+        setLimit();
+        expect(ingestion.data.loadStatus).toMatchObject({ loadedRowCount: 8, completeness: "complete", moreRowsAvailable: false });
+        expect(ingestion.data.rowKeys.slice(0, 2)).toEqual(keys);
+        expect(ingestion.data.rows.map(row => row.orders_field0)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    });
+
+    it("keeps an earlier complete result during refresh and prevents stale selections", () => {
+        const ingestion = new IncrementalData(), columns = fields(8);
+        ingestion.accept(view(columns, 0, 3), "replace");
+        const previous = ingestion.data;
+        ingestion.accept(view(columns, 10, 2, true), "replace");
+        expect(ingestion.data.rows).toBe(previous.rows);
+        expect(ingestion.data.loadStatus).toMatchObject({ stale: true, loadedRowCount: 2, completeness: "loading" });
+        expect(ingestion.selectionCount).toBe(0);
+        expect(ingestion.requestNext({ fetchMoreData: () => false })).toBe(false);
+        expect(ingestion.data.rows).toBe(previous.rows);
+        expect(ingestion.data.loadStatus).toMatchObject({ stale: true, completeness: "incomplete" });
+        ingestion.beginRefresh();
+        expect(ingestion.data.rows).toBe(previous.rows);
+        ingestion.accept(view(columns, 20, 1), "replace");
+        expect(ingestion.data.loadStatus).toMatchObject({ stale: false, completeness: "complete" });
+        expect(ingestion.data.rows[0].orders_field0).toBe(20);
+    });
+
+    it("ignores conflicting same-binding overlap after superseding a request", () => {
+        const ingestion = new IncrementalData(), columns = fields(8);
+        ingestion.configure(adaptive);
+        ingestion.accept(view(columns, 0, 3, true), "replace");
+        ingestion.requestNext(fetch);
+        ingestion.accept(view(columns, 10, 2, true), "replace");
+        ingestion.requestNext(fetch);
+        expect(ingestion.accept(view(columns, 2, 3, false, 0), "segment")).toBe(false);
+        expect(ingestion.fetchPending).toBe(true);
+        expect(ingestion.accept(view(columns, 11, 3, false, 0), "segment")).toBe(true);
+        expect(ingestion.data.rows.map(row => row.orders_field0)).toEqual([10, 11, 12, 13]);
+    });
+});

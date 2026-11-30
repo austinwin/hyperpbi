@@ -1,12 +1,12 @@
 import type { NormalizedData } from "../data/normalizeData";
-import { DataLoadNotice } from "../components/system/DataLoadNotice";
+import { DataLoadNotice, type DataLoadControls } from "../components/system/DataLoadNotice";
 import { VisualWelcome } from "./LandingPage";
 
-export function SetupExperience({ data, showProgress }: { data: NormalizedData; showProgress?: boolean }) {
+export function SetupExperience({ data, showProgress, ...controls }: DataLoadControls & { data: NormalizedData; showProgress?: boolean }) {
     const fields = Object.values(data.fields);
     const loading = data.loadStatus?.completeness === "loading";
     return <VisualWelcome hasData>
-        <DataLoadNotice status={data.loadStatus} showProgress={showProgress} />
+        <DataLoadNotice status={data.loadStatus} showProgress={showProgress} {...controls} />
         <section class="hp-visual-welcome-card">
             <h1>Open HyperPBI Studio</h1>
             <p>Select the visual, then choose <strong>Edit</strong> from its <strong>…</strong> menu. Create a dashboard, import a specification, or start with an AI prompt.</p>

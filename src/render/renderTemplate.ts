@@ -16,7 +16,7 @@ export interface TemplateContext { selected?: Record<string, unknown>; row?: Dat
 export function renderTemplate(template: string, data: NormalizedData, selected: Record<string, unknown> = {}, title = "", context: TemplateContext = {}): string {
     return template.replace(tokenPattern, (_match, token: string) => {
         if (token === "title") return context.title ?? title;
-        if (token === "count") return String(data.rows.length);
+        if (token === "count") return data.suppressHostAnalytics ? "Complete data required" : String(data.rows.length);
         const [namespace, key, property] = token.split(".");
         if (!key) return "";
         if (namespace === "field") return property === "displayName" || !property ? data.fields[key]?.displayName ?? "" : "";
@@ -24,8 +24,9 @@ export function renderTemplate(template: string, data: NormalizedData, selected:
         if (namespace === "row") return formatValue(context.row?.[key]);
         if (namespace === "prop") return formatValue(context.props?.[key] as never);
         if (namespace === "state") return formatValue(context.state?.[key] as never);
-        if (namespace === "metric") return formatValue(data.calculatedMetrics?.[key]);
+        if (namespace === "metric") return data.suppressHostAnalytics ? "Complete data required" : formatValue(data.calculatedMetrics?.[key]);
         if (["sum", "avg", "min", "max", "distinctCount", "first"].includes(namespace)) {
+            if (data.suppressHostAnalytics) return "Complete data required";
             const record = data.aggregates[namespace as keyof typeof data.aggregates];
             return typeof record === "object" ? formatValue(record[key]) : "";
         }

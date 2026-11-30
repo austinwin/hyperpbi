@@ -3,6 +3,7 @@ import { buildFieldDictionary } from "../data/fieldDictionary";
 import { appendDashboardRows, DashboardRowKeys, dataViewRows, type NormalizedDashboardData } from "../data/normalizeDashboardData";
 import { finalizeDashboardData } from "../data/parseDataView";
 import type { DataLoadStatus, NormalizedData } from "../data/normalizeData";
+import { resolveDataLoading, type HyperPbiConfig } from "../config/hyperpbiConfig";
 import { RuntimePerformance } from "../data/runtimePerformance";
 
 type Host = powerbi.extensibility.visual.IVisualHost;
@@ -36,6 +37,13 @@ export class IncrementalData {
     private identitySources = 0;
     private revision = 0;
     private waitingForReplacement = false;
+    private policy = resolveDataLoading({ version: "1.0" });
+    private previousSnapshot?: NormalizedData;
+    private publishedCount = 0;
+    private hostHasMore = false;
+    private possibleObsoleteContinuation = false;
+    private fetchStarted?: number;
+    private remainder?: { view: powerbi.DataView; input: ReturnType<typeof dataViewRows>; offset: number };
 
     get generation(): number { return this.revision; }
     get fetchPending(): boolean { return this.awaitingSegment; }
@@ -44,10 +52,25 @@ export class IncrementalData {
         return { ...this.visible, loadStatus: this.status, performance: this.performance };
     }
 
-    get selectionCount(): number { return this.identitySources; }
+    get selectionCount(): number { return this.status.stale ? 0 : Math.min(this.identitySources, this.status.loadedRowCount); }
 
     get canFetch(): boolean {
-        return this.status.completeness === "loading" && !this.awaitingSegment && !this.waitingForReplacement;
+        return this.status.canRequestMore === true;
+    }
+
+    configure(config: HyperPbiConfig): boolean {
+        const next = resolveDataLoading(config);
+        if (next.mode === this.policy.mode && next.maxLoadedRows === this.policy.maxLoadedRows &&
+            next.progressiveRendering === this.policy.progressiveRendering) return false;
+        this.policy = next;
+        if (!this.waitingForReplacement && !this.status.diagnosticCode) {
+            if (this.remainder && this.buffer.rows.length < (next.maxLoadedRows ?? Infinity)) {
+                const { view, input, offset } = this.remainder;
+                this.consumeWindow(view, input, offset);
+            }
+            this.updatePublication();
+        }
+        return true;
     }
 
     accept(view: powerbi.DataView | undefined, operation: DataOperation): boolean {
@@ -68,7 +91,11 @@ export class IncrementalData {
         if (isNewQuery) {
             const signature = JSON.stringify(dictionary.fields);
             const fields = signature === this.fieldSignature ? this.dictionary : dictionary;
+            const previous = (signature === this.fieldSignature || missingBoundQuery) ? this.refreshSnapshot() : undefined;
+            const supersededRequest = this.awaitingSegment || this.possibleObsoleteContinuation;
             this.reset();
+            this.previousSnapshot = previous;
+            this.possibleObsoleteContinuation = supersededRequest;
             this.fieldSignature = signature;
             this.dictionary = fields;
             this.keys = new DashboardRowKeys(fields);
@@ -99,9 +126,6 @@ export class IncrementalData {
             this.markIncomplete(`Power BI supplied ${input.columns.length} fields, but some have no corresponding result column. All delivered metadata is available in Studio; analytics are paused. Refresh and compare Values with a native table query.`, "HOST_METADATA_MISMATCH");
             return true;
         }
-        if (view) this.seen.add(view);
-        this.awaitingSegment = false;
-
         const previousCount = this.buffer.rows.length;
         const mergeIndex = input.kind === "table"
             ? (view?.table as MergeMetadata | undefined)?.lastMergeIndex
@@ -115,40 +139,102 @@ export class IncrementalData {
             return true;
         }
 
-        appendDashboardRows(input, this.dictionary, this.keys!, this.buffer, offset, true);
-        const end = this.buffer.rows.length;
-        const table = input.kind === "table" ? view?.table : undefined;
-        const categories = input.kind === "categorical" ? view?.categorical?.categories : undefined;
-        if (operation === "append" && table) {
-            this.selectionSegments = [{ start: 0, end, offset: 0, table }];
+        if (!isNewQuery && this.possibleObsoleteContinuation && offset && !this.matchesPrefix(input, offset, operation)) {
+            this.status = { ...this.status, ignoredSegments: (this.status.ignoredSegments ?? 0) + 1 };
+            if (view) this.seen.add(view);
+            return false;
+        }
+
+        if (view) this.seen.add(view);
+        if (!isNewQuery) this.possibleObsoleteContinuation = false;
+        this.awaitingSegment = false;
+        if (!isNewQuery && this.fetchStarted !== undefined) {
+            this.performance.record("continuationWait", this.fetchStarted, started);
+        }
+        this.fetchStarted = undefined;
+        this.hostHasMore = moreRowsAvailable;
+        this.consumeWindow(view, input, offset);
+        if (operation === "append" && view?.table) {
+            const end = this.buffer.rows.length;
+            this.selectionSegments = [{ start: 0, end, offset: 0, table: view.table }];
             this.identitySources = end;
-        } else if (end > previousCount && (table || categories?.some(category => category.identity?.length))) {
-            this.selectionSegments.push({ start: previousCount, end, offset, table, categories });
-            if (table) this.identitySources += end - previousCount;
-            else {
-                for (let i = offset; i < input.count; i++) if (categories?.some(category => category.identity?.[i])) this.identitySources++;
-            }
         }
-        this.status = { loadedRowCount: end, moreRowsAvailable, completeness: moreRowsAvailable ? "loading" : "complete", segments: (this.status.segments ?? 0) + 1,
-            queryRevision: this.revision, fieldCount: this.dictionary.keys.length, ignoredSegments: this.status.ignoredSegments };
-        if (!moreRowsAvailable) this.publish();
-        else if (isNewQuery) {
-            // Keep an immutable, bounded sample for Studio's data tab. Report
-            // analytics start when Power BI finishes sending rows.
-            this.visible = finalizeDashboardData({
-                ...this.buffer,
-                rows: this.buffer.rows.slice(0, STUDIO_SAMPLE_LIMIT),
-                rowKeys: this.buffer.rowKeys.slice(0, STUDIO_SAMPLE_LIMIT),
-            });
-        }
+        this.status = {
+            loadedRowCount: 0, moreRowsAvailable, segments: (this.status.segments ?? 0) + 1,
+            queryRevision: this.revision, fieldCount: this.dictionary.keys.length, ignoredSegments: this.status.ignoredSegments,
+        };
+        this.updatePublication();
         this.performance.record("ingestion", started);
         return true;
+    }
+
+    private matchesPrefix(input: ReturnType<typeof dataViewRows>, offset: number, operation: DataOperation): boolean {
+        const start = operation === "append" ? 0 : this.buffer.rows.length - offset;
+        if (start < 0) return false;
+        // Compare the overlap with the accepted prefix when an older request was
+        // superseded. Power BI does not expose a request ID for callbacks.
+        return this.dictionary.keys.every((key, column) => {
+            if (this.dictionary.fields[key].kind === "measure") return true;
+            for (let i = 0; i < offset; i++) {
+                const before = this.buffer.rows[start + i][key];
+                const after = input.value(i, column) ?? null;
+                if (!Object.is(before, after) && !(before instanceof Date && after instanceof Date && before.getTime() === after.getTime())) return false;
+            }
+            return true;
+        });
+    }
+
+    private consumeWindow(view: powerbi.DataView | undefined, input: ReturnType<typeof dataViewRows>, offset: number): void {
+        const start = this.buffer.rows.length;
+        const limit = this.policy.maxLoadedRows ?? Infinity;
+        const end = Math.min(input.count, offset + Math.max(0, limit - start));
+        if (end > offset) appendDashboardRows(input, this.dictionary, this.keys!, this.buffer, offset, true, end);
+        this.remainder = view && end < input.count ? { view, input, offset: end } : undefined;
+        if (end === offset) return;
+        const table = input.kind === "table" ? view?.table : undefined;
+        const categories = input.kind === "categorical" ? view?.categorical?.categories : undefined;
+        if (table || categories?.some(category => category.identity?.length)) {
+            this.selectionSegments.push({ start, end: this.buffer.rows.length, offset, table, categories });
+            if (table) this.identitySources += end - offset;
+            else {
+                for (let i = offset; i < end; i++) if (categories?.some(category => category.identity?.[i])) this.identitySources++;
+            }
+        }
+    }
+
+    private updatePublication(): void {
+        const limit = this.policy.maxLoadedRows ?? Infinity;
+        const count = Math.min(limit, this.buffer.rows.length);
+        const more = this.hostHasMore || Boolean(this.remainder) || count < this.buffer.rows.length;
+        const limited = count === limit && more;
+        const complete = !more;
+        const progressive = this.policy.progressiveRendering;
+        const stale = !complete && !progressive && Boolean(this.previousSnapshot);
+        const previewOnly = !complete && !progressive && !stale;
+        this.status = {
+            ...this.status, mode: this.policy.mode, loadedRowCount: count, moreRowsAvailable: more, maxLoadedRows: this.policy.maxLoadedRows,
+            completeness: complete ? "complete" : limited ? "limited" : this.awaitingSegment || this.policy.mode === "fullDataset" ? "loading" : "partial",
+            canRequestMore: more && !limited && !this.awaitingSegment,
+            fetchInProgress: this.awaitingSegment, stale, previewOnly,
+        };
+        if (stale) {
+            this.visible = this.previousSnapshot!;
+            return;
+        }
+        this.previousSnapshot = undefined;
+        if (previewOnly) {
+            this.publish(Math.min(count, STUDIO_SAMPLE_LIMIT, this.publishedCount || Infinity));
+        } else {
+            this.publish(count);
+        }
+        if (complete) this.keys = undefined;
     }
 
     requestNext(host: Pick<Host, "fetchMoreData">): boolean {
         if (!this.canFetch) return false;
         this.awaitingSegment = true;
-        this.status = { ...this.status, fetchInProgress: true };
+        this.fetchStarted = performance.now();
+        this.status = { ...this.status, completeness: "loading", fetchInProgress: true, canRequestMore: false };
         const revision = this.revision;
         const segments = this.status.segments;
         try {
@@ -167,11 +253,19 @@ export class IncrementalData {
 
     markIncomplete(message: string, diagnosticCode: DataLoadStatus["diagnosticCode"] = "HOST_SEGMENT_INVALID"): void {
         this.awaitingSegment = false;
-        this.status = { ...this.status, loadedRowCount: this.buffer.rows.length, fieldCount: this.dictionary.keys.length, queryRevision: this.revision,
-            moreRowsAvailable: false, fetchInProgress: false, completeness: "incomplete", message, diagnosticCode,
+        this.status = { ...this.status, loadedRowCount: Math.min(this.buffer.rows.length, this.policy.maxLoadedRows ?? Infinity), fieldCount: this.dictionary.keys.length, queryRevision: this.revision,
+            moreRowsAvailable: false, fetchInProgress: false, canRequestMore: false, completeness: "incomplete", message, diagnosticCode,
             failureSource: diagnosticCode === "RUNTIME_INGESTION_FAILED" ? "hyperpbi" : "powerbi" };
-        this.publish();
-        if (diagnosticCode !== "HOST_TIMEOUT") this.keys = undefined;
+        if (this.previousSnapshot) {
+            this.visible = this.previousSnapshot;
+            this.status = { ...this.status, stale: true, previewOnly: false };
+        } else {
+            this.publish(Math.min(this.status.loadedRowCount, this.policy.maxLoadedRows ?? Infinity));
+        }
+        if (diagnosticCode !== "HOST_TIMEOUT") {
+            this.keys = undefined;
+            this.remainder = undefined;
+        }
     }
 
     timeout(revision: number): boolean {
@@ -196,6 +290,7 @@ export class IncrementalData {
         this.fieldSignature = signature;
         this.buffer = { ...this.buffer, fields: dictionary.fields };
         this.visible = { ...this.visible, fields: dictionary.fields };
+        if (this.previousSnapshot) this.previousSnapshot = this.visible;
         if (!sameBindings) {
             this.waitingForReplacement = true;
             this.markIncomplete("Bindings changed; waiting for Power BI to supply the replacement query. All delivered field metadata is synchronized. If rows do not arrive, inspect the host query details and refresh.", "HOST_QUERY_UNAVAILABLE");
@@ -203,18 +298,27 @@ export class IncrementalData {
         return true;
     }
 
+    private refreshSnapshot(): NormalizedData | undefined {
+        return this.previousSnapshot ?? (this.status.completeness === "complete" && this.visible.rows.length ? this.visible : undefined);
+    }
+
     beginRefresh(): void {
         const dictionary = this.dictionary, signature = this.fieldSignature;
+        const previous = this.refreshSnapshot();
+        const supersededRequest = this.awaitingSegment || this.possibleObsoleteContinuation;
         this.reset();
+        this.possibleObsoleteContinuation = supersededRequest;
         this.dictionary = dictionary;
         this.fieldSignature = signature;
         this.buffer = { fields: dictionary.fields, rows: [], rowKeys: [] };
-        this.visible = finalizeDashboardData(this.buffer);
+        this.previousSnapshot = previous;
+        this.visible = previous ?? finalizeDashboardData(this.buffer);
         this.waitingForReplacement = true;
-        this.status = { ...this.status, completeness: "loading", fetchInProgress: true, message: undefined, diagnosticCode: undefined, failureSource: undefined, queryRevision: this.revision };
+        this.status = { ...this.status, completeness: "loading", fetchInProgress: true, stale: Boolean(previous), previewOnly: !previous, queryRevision: this.revision };
     }
 
     getSelectionId(host: Host, index: number): SelectionId | undefined {
+        if (this.status.stale || index >= this.status.loadedRowCount) return undefined;
         const cached = this.identities.get(index);
         if (cached) return cached;
         let low = 0, high = this.selectionSegments.length - 1;
@@ -248,6 +352,12 @@ export class IncrementalData {
     reset(): void {
         this.revision++;
         this.waitingForReplacement = false;
+        this.previousSnapshot = undefined;
+        this.remainder = undefined;
+        this.publishedCount = 0;
+        this.hostHasMore = false;
+        this.possibleObsoleteContinuation = false;
+        this.fetchStarted = undefined;
         this.fieldSignature = "";
         this.awaitingSegment = false;
         this.dictionary = buildFieldDictionary([]);
@@ -263,10 +373,14 @@ export class IncrementalData {
         this.visible = finalizeDashboardData(this.buffer);
     }
 
-    private publish(): void {
-        this.visible = finalizeDashboardData(this.status.completeness === "incomplete"
-            ? { ...this.buffer, rows: this.buffer.rows.slice(), rowKeys: this.buffer.rowKeys.slice() }
-            : this.buffer);
-        if (!this.awaitingSegment && this.status.completeness === "complete") this.keys = undefined;
+    private publish(count: number): void {
+        if (this.publishedCount === count && this.visible.rows.length === count && this.visible.fields === this.buffer.fields) return;
+        this.publishedCount = count;
+        const finished = !this.hostHasMore && !this.remainder && count === this.buffer.rows.length;
+        this.visible = finalizeDashboardData(finished ? this.buffer : {
+            ...this.buffer,
+            rows: this.buffer.rows.slice(0, count),
+            rowKeys: this.buffer.rowKeys.slice(0, count),
+        });
     }
 }

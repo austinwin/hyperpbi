@@ -18,7 +18,7 @@ Current performance work preserves behavior as follows:
 | SVG and HTML | Existing authored-content isolation and SVG compilation remain in use. Pan, zoom and WebView-safe content are covered by browser tests. |
 | Diagrams and 3D scenes | Existing instance lifecycles remain in use. SVG and 3D visibility observers suspend hidden work. Packaged stress tests exercise scene cleanup and switching. |
 
-Power BI sends three distinct kinds of observable work here. A replacement query resets source lineage and retained filters are reapplied to the received rows. Continuations feed the same ingestion session and progress renders coalesce on an animation frame. Resize-only updates leave the dashboard mounted and the components' resize observers handle geometry. Host filter requests with the same payload are coalesced while awaiting replacement data. Subsequent Power BI data is always interpreted using the host result because it may reflect other visuals, bookmarks, slicers or model changes.
+Power BI sends three distinct kinds of observable work here. A replacement query resets source lineage and retained filters are reapplied to the received rows. Continuations feed the same ingestion session and progress renders coalesce on an animation frame. Resize-only updates leave the dashboard mounted and the components' resize observers handle geometry. [Data loading policy](powerbi-data-loading.md) controls which continuations are requested and which rows can render before completion. Host filter requests with the same payload are coalesced while awaiting replacement data. Subsequent Power BI data is always interpreted using the host result because it may reflect other visuals, bookmarks, slicers or model changes.
 
 ## Reporting periods and historical views
 

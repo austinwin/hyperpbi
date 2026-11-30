@@ -1,7 +1,7 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { readZipEntries } from "../../scripts/package-profile-utils.mjs";
-import { defaultConfigJson } from "../../src/config/hyperpbiConfig";
+import { defaultConfig, defaultConfigJson } from "../../src/config/hyperpbiConfig";
 
 interface Workload {
     total: number;
@@ -9,9 +9,14 @@ interface Workload {
     selections: number;
     builderCalls: number;
     mode: number;
+    rowRotation: number;
     peakHeap: number;
     windowMs: number;
     completeMs?: number;
+    runtimeWindows: number[];
+    fixtureWindows: number[];
+    hostWaitWindows: number[];
+    queryStart: number;
     configuration: string;
     refresh(rows: number, specification: string, rejectAfter?: number, omitEditMode?: boolean): void;
     edit(studio: boolean): void;
@@ -22,6 +27,7 @@ interface Workload {
 }
 declare global { interface Window { hpWorkload: Workload } }
 
+const legacyConfiguration = JSON.stringify({ version: "1.0" });
 const benchmark = process.env.HYPERPBI_BENCHMARK === "1";
 test.use({ actionTimeout: 10_000, launchOptions: { args: ["--enable-precise-memory-info"] } });
 test.skip(!benchmark && process.env.HYPERPBI_TEST_PACKAGES !== "1", "Build the Core PBIVIZ before running this host test.");
@@ -61,7 +67,7 @@ const tabsSpecification = JSON.stringify({
     ],
 });
 
-async function mountVisual(page: Page, width: number, { directory = "dist", hostLatency = 0, profile = "core" } = {}) {
+async function mountVisual(page: Page, width: number, { directory = "dist", hostLatency = 0, profile = "core", configuration = legacyConfiguration, tableMaxRows = 5_000 } = {}) {
     const archive = (await readdir(directory)).find(name => name.endsWith(`-${profile}.pbiviz`));
     if (!archive) throw new Error(`Build the ${profile} PBIVIZ first.`);
     const entries = await readZipEntries(`${directory}/${archive}`);
@@ -72,7 +78,7 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
     await page.addStyleTag({ content: manifest.content.css });
     await page.evaluate(() => Object.assign(window, { powerbi: {} }));
     await page.addScriptTag({ content: manifest.content.js });
-    await page.evaluate(({ guid, width, configuration, windowRows, hostLatency }) => {
+    await page.evaluate(({ guid, width, configuration, windowRows, hostLatency, tableMaxRows }) => {
         const browser = window as unknown as { powerbi: { visuals: { plugins: Record<string, {
             create(options: unknown): { update(options: unknown): void; destroy(): void };
         }> } } };
@@ -89,15 +95,16 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
         const viewport = { width: 1260, height: 810 };
         let dataStart = 0, revision = -1, activeSpecification = "", reject = Infinity, requestId = 0, queryStart = 0;
         const state: Workload = {
-            total: 0, requests: 0, selections: 0, builderCalls: 0, mode: 0, peakHeap: 0, windowMs: 0, configuration, hold: false,
+            total: 0, requests: 0, selections: 0, builderCalls: 0, mode: 0, rowRotation: 0, peakHeap: 0, windowMs: 0, configuration, hold: false, runtimeWindows: [], fixtureWindows: [], hostWaitWindows: [], queryStart: 0,
             refresh(rows, specification, rejectAfter, omitEditMode) {
-                queryStart = performance.now();
+                state.queryStart = queryStart = performance.now();
                 requestId++;
                 revision++;
                 dataStart = 0;
                 state.total = rows;
                 state.requests = 0;
                 state.windowMs = 0;
+                state.runtimeWindows = []; state.fixtureWindows = []; state.hostWaitWindows = [];
                 state.completeMs = undefined;
                 reject = rejectAfter ?? Infinity;
                 activeSpecification = specification;
@@ -114,7 +121,7 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
         const metadata = (more: boolean) => ({
             columns: state.total === 0 ? [] : columns,
             segment: more ? {} : undefined,
-            objects: { hyperpbiState: { specification: activeSpecification, configuration: state.configuration, studioLayout: layout } },
+            objects: { dataLimit: { maxRows: tableMaxRows }, hyperpbiState: { specification: activeSpecification, configuration: state.configuration, studioLayout: layout } },
         });
         const makeRow = (index: number) => columns.map((_, field) => {
             if (field === 0) return `WO-${String(index).padStart(6, "0")}`;
@@ -130,13 +137,17 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
             const end = Math.min(dataStart + windowRows, state.total);
             const overlap = append && dataStart > 0 ? 1 : 0;
             const offset = dataStart - overlap;
-            const rows = Array.from({ length: end - offset }, (_, index) => makeRow(offset + index));
-            const identity = rows.map((_row, index) => ({ stableKey: offset + index }));
+            const modelIndex = (index: number) => (offset + index + state.rowRotation) % state.total;
+            const rows = Array.from({ length: end - offset }, (_, index) => makeRow(modelIndex(index)));
+            const identity = rows.map((_row, index) => ({ stableKey: modelIndex(index) }));
             dataStart = end;
+            const runtimeStart = performance.now();
+            state.fixtureWindows.push(runtimeStart - start);
             visual.update({
                 type: 2, viewport, editMode: omitEditMode ? undefined : state.mode, operationKind: append ? 2 : 0,
                 dataViews: [{ metadata: metadata(end < state.total), table: { columns: state.total === 0 ? [] : columns, rows, identity, lastMergeIndex: overlap ? 0 : undefined } }],
             });
+            state.runtimeWindows.push(performance.now() - runtimeStart);
             state.windowMs = Math.max(state.windowMs, performance.now() - start);
             if (end === state.total) state.completeMs = performance.now() - queryStart;
             const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
@@ -167,13 +178,18 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
                     if (++state.requests > reject) return false;
                     if (state.hold) return true;
                     const current = requestId;
-                    setTimeout(() => { if (requestId === current) send(true); }, hostLatency);
+                    const requestStart = performance.now();
+                    setTimeout(() => {
+                        if (requestId !== current) return;
+                        state.hostWaitWindows.push(performance.now() - requestStart);
+                        send(true);
+                    }, hostLatency);
                     return true;
                 },
             },
         });
         window.hpWorkload = state;
-    }, { guid: manifest.visual.guid, width, configuration: defaultConfigJson, windowRows, hostLatency });
+    }, { guid: manifest.visual.guid, width, configuration, windowRows, hostLatency, tableMaxRows });
     return { windowRows, version: manifest.visual.version as string };
 }
 
@@ -192,7 +208,7 @@ async function deliverLifecycle(page: Page, { fields = 19, count = 2, more = fal
     await page.evaluate(({ fields, count, more, operation, metadataOnly, studio, specification, configuration }) => {
         const columns = Array.from({ length: fields }, (_, index) => ({ displayName: `Field ${index}`, queryName: `${index % 2 ? "Equipment" : "Orders"}.Field${index}`, index, roles: { values: true }, isMeasure: index % 3 === 1, type: { numeric: true } }));
         window.hpWorkload.hostUpdate({ type: metadataOnly ? 8 : 2, editMode: studio ? 1 : 0, viewport: { width: 1260, height: 810 }, operationKind: metadataOnly ? undefined : operation, dataViews: [{ metadata: { columns, segment: more ? {} : undefined, objects: { hyperpbiState: { specification, configuration } } }, ...(metadataOnly ? {} : { table: { columns, rows: Array.from({ length: count }, (_, row) => columns.map((_, column) => row + column)) } }) }] });
-    }, { fields, count, more, operation, metadataOnly, studio, specification: lifecycleSpec, configuration: defaultConfigJson });
+    }, { fields, count, more, operation, metadataOnly, studio, specification: lifecycleSpec, configuration: legacyConfiguration });
 }
 
 for (const profile of ["core", "maps"]) test(`packaged ${profile} query lifecycle synchronizes metadata, ignores stale segments and preserves Studio drafts`, async ({ page }) => {
@@ -250,7 +266,8 @@ test("packaged timeout blocks KPIs, accepts a late continuation and retries a re
     await refresh(page, 100_003, lifecycleSpec, 0);
     await page.clock.runFor(20);
     await expect(page.getByRole("alert")).toContainText("HOST_FETCH_REJECTED");
-    await expect(page.locator(".hp-metric-value")).toHaveCount(0);
+    await expect(page.getByRole("alert")).toContainText("Showing previous results");
+    await expect(page.locator(".hp-metric-value")).toHaveText("30,001");
     await page.getByRole("button", { name: "Retry data query" }).click();
     await page.clock.runFor(20);
     await page.evaluate(() => { window.hpWorkload.hold = false; window.hpWorkload.refresh(31_003, JSON.stringify({version:"2.0",calculations:{metrics:[{key:"n",aggregation:"count"}]},components:[{id:"count",type:"metricGrid",metrics:[{title:"Records",metric:"n"}]}]})); });
@@ -400,21 +417,22 @@ test("packaged welcome identifies the build and saved progress can be hidden", a
     await page.evaluate(() => window.hpWorkload.edit(true));
     await page.getByRole("button", { name: "Advanced", exact: true }).click();
     await page.getByRole("menuitem", { name: /Runtime settings/ }).click();
-    const checkbox = page.getByRole("checkbox", { name: "Show data loading progress" });
+    const checkbox = page.getByRole("checkbox", { name: "Show data loading indicator" });
     await expect(checkbox).toBeChecked();
     await checkbox.uncheck();
     await page.getByRole("button", { name: "Save & return" }).click();
     expect(await page.evaluate(() => JSON.parse(window.hpWorkload.configuration).renderer.showDataLoadProgress)).toBe(false);
     await refresh(page, 54_990);
-    await expect(page.locator(".hp-dashboard-loading")).toHaveAttribute("aria-busy", "true");
+    await expect(notice).toContainText("showing previous results");
+    await expect(notice.locator(".hp-data-load-indicator")).toHaveCount(0);
+    await expect(total).toHaveText("54,990");
     await expect(notice).toHaveCount(0);
-    await expect(total).toHaveCount(0);
     await expect(total).toHaveText("54,990");
     expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
 
     await refresh(page, 54_990, tabsSpecification, 0);
     await expect(page.getByRole("alert")).toContainText("Incomplete data");
-    await expect(total).toHaveCount(0);
+    await expect(total).toHaveText("54,990");
     await expect(page.getByRole("alert")).toContainText("HOST_FETCH_REJECTED");
 });
 
@@ -429,6 +447,7 @@ test("compare 54,990-row loading against the previous package", async ({ browser
         for (let index = 0; index < 6; index++) {
             await refresh(page, 54_990);
             await expect(page.locator('[data-hp-id="total"] .hp-metric-value')).toHaveText("54,990");
+            await expect.poll(() => page.evaluate(() => window.hpWorkload.completeMs ?? 0)).toBeGreaterThan(0);
             expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(Math.ceil(54_990 / windowRows) - 1);
             const elapsed = await page.evaluate(() => window.hpWorkload.completeMs!);
             if (index > 0) timings.push(Math.round(elapsed));
@@ -473,3 +492,161 @@ test("native edit mode starts before Power BI data and survives updates without 
         await expect(editor).toHaveText(draft);
     }
 });
+
+function progressiveSpecification(pageSize?: number) {
+    const spec = JSON.parse(tabsSpecification);
+    spec.calculations.fields = [];
+    spec.data.datasets.districts.metrics.totals.field = "orders_amount";
+    spec.components[1].tabs[1].children[0].columns = ["orders_workorder", "orders_status", "orders_amount"];
+    spec.components[1].tabs[1].children[0].pagination = Boolean(pageSize);
+    spec.components[1].tabs[1].children[0].pageSize = pageSize;
+    spec.components[1].tabs[1].children.push({ type: "text", id: "row-total-text", text: "Total {{metric.full_count}}" });
+    spec.state = { activeTab: "records" };
+    return JSON.stringify(spec);
+}
+
+test("a new Power BI visual defaults to Adaptive before the dashboard is saved", async ({ page }) => {
+    await mountVisual(page, 21, { configuration: "" });
+    await refresh(page, 50_000, "");
+    await expect(page.locator(".hp-data-load-notice")).toContainText("Partial data · 30,000 rows received");
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(0);
+    await page.getByRole("button", { name: "Load More", exact: true }).click();
+    await expect(page.locator(".hp-visual-welcome-field-summary")).toContainText("50,000 rows");
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+});
+
+test("packaged On Demand paginates, changes mode in Studio, and persists the loading policy", async ({ page }) => {
+    const configuration = JSON.stringify({ ...defaultConfig, dataLoading: { mode: "onDemand" } });
+    const { windowRows } = await mountVisual(page, 21, { configuration, hostLatency: 100, tableMaxRows: 500_000 });
+    await refresh(page, 100_000, progressiveSpecification(windowRows));
+    await page.getByRole("tab", { name: "Records", exact: true }).click();
+    await expect(page.getByRole("cell", { name: "WO-000000", exact: true })).toBeVisible();
+    await expect(page.getByText("Awaiting complete data").first()).toBeVisible();
+    await expect(page.locator('[data-hp-id="row-total-text"] .hp-text-block')).toContainText("Complete data required");
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(0);
+
+    const selectedCell = page.getByRole("cell", { name: "WO-000001", exact: true });
+    const selectedRow = page.getByRole("row").filter({ has: selectedCell });
+    await selectedCell.click();
+    await expect(selectedRow).toHaveClass(/hp-row-selected/);
+    await page.evaluate(() => { window.hpWorkload.rowRotation = 1; });
+    await refresh(page, 100_000, progressiveSpecification(windowRows));
+    await expect(page.getByRole("cell", { name: "WO-000000", exact: true })).toHaveCount(0);
+    await expect(selectedRow).toHaveClass(/hp-row-selected/);
+    await expect(page.getByRole("row").filter({ has: page.getByRole("cell", { name: "WO-000002", exact: true }) })).not.toHaveClass(/hp-row-selected/);
+
+    await page.getByRole("button", { name: "Load next page", exact: true }).click();
+    await expect(page.locator(".hp-pagination")).toContainText("Page 2 of 2 loaded");
+    await expect(page.getByRole("cell", { name: "WO-030001", exact: true })).toBeVisible();
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+
+    await page.evaluate(() => window.hpWorkload.edit(true));
+    await page.getByRole("button", { name: "Advanced", exact: true }).click();
+    await page.getByRole("menuitem", { name: /Runtime settings/ }).click();
+    const mode = page.getByLabel("Loading mode");
+    await expect(mode).toHaveValue("onDemand");
+    const maxRows = page.getByLabel("Maximum loaded rows");
+    await maxRows.fill("65000");
+    await maxRows.press("Tab");
+    await mode.selectOption("fullDataset");
+    const loadingSettings = page.locator(".hp-runtime-config-form > section").filter({ has: page.getByRole("heading", { name: "Data Loading", exact: true }) });
+    await expect(loadingSettings.getByRole("status")).toHaveText(/65,000 rows loaded.*Row limit reached/);
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(2);
+    await mode.selectOption("adaptive");
+    await maxRows.fill("");
+    await maxRows.press("Tab");
+    await expect(loadingSettings.getByRole("status")).toHaveText(/90,000 rows loaded.*Partial data/);
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(2);
+    await page.getByRole("button", { name: "Save & return" }).click();
+    expect(await page.evaluate(() => JSON.parse(window.hpWorkload.configuration).dataLoading)).toMatchObject({ mode: "adaptive" });
+    await page.getByRole("button", { name: "Load All", exact: true }).click();
+    await expect(page.locator('[data-hp-id="total"] .hp-metric-value')).toHaveText("100,000");
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(3);
+});
+
+const loadingSizes = process.env.HYPERPBI_LOADING_BENCHMARK === "1" ? [30_000, 50_000, 100_000, 500_000] : [50_000];
+
+for (const rows of loadingSizes) {
+    test(`packaged Adaptive loading benchmark · ${rows} rows × 25 fields`, async ({ page }, testInfo) => {
+        test.setTimeout(120_000);
+        const errors: string[] = [];
+        page.on("pageerror", error => errors.push(error.message));
+        const cdp = await page.context().newCDPSession(page);
+        const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        const heapMiB = async () => {
+            await page.evaluate(frame);
+            await cdp.send("HeapProfiler.collectGarbage");
+            return (await cdp.send("Runtime.getHeapUsage")).usedSize / 2 ** 20;
+        };
+        const { windowRows } = await mountVisual(page, 25, { configuration: defaultConfigJson, hostLatency: 30, tableMaxRows: 500_000 });
+        const sourceSize = Math.min(windowRows, rows);
+        const baseHeap = await heapMiB();
+        await refresh(page, rows, progressiveSpecification());
+        const notice = page.locator(".hp-data-load-notice");
+        const recordTable = page.locator('[data-hp-id="records"] table').first();
+        const total = page.locator('[data-hp-id="total"] .hp-metric-value');
+        await expect(recordTable).toBeVisible();
+        const initialPaint = await page.evaluate(async () => {
+            await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+            return performance.now() - window.hpWorkload.queryStart;
+        });
+        const initialHeap = await heapMiB();
+        if (rows > sourceSize) {
+            await expect(notice).toContainText("Partial data");
+            await expect(total).toHaveCount(0);
+        } else await expect(total).toHaveText(countText(rows));
+        const initialRequests = await page.evaluate(() => window.hpWorkload.requests);
+        expect(initialRequests).toBe(0);
+
+        const eventToFrame = (selector: string, action: "click" | "input", value?: string) => page.evaluate(async ({ selector, action, value }) => {
+            const node = document.querySelector<HTMLInputElement>(selector)!;
+            const started = performance.now();
+            if (action === "click") node.click();
+            else {
+                node.value = value ?? "";
+                node.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+            await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+            return performance.now() - started;
+        }, { selector, action, value });
+        const filterMs = await eventToFrame('input[placeholder="Filter work orders"]', "input", "WO-000001");
+        await expect(recordTable).toHaveAttribute("aria-rowcount", "1");
+        await eventToFrame('input[placeholder="Filter work orders"]', "input", "");
+        const tabMs = await eventToFrame('[role="tab"]:nth-of-type(1)', "click");
+        await expect(page.getByRole("tab", { name: "Analysis" })).toHaveAttribute("aria-selected", "true");
+        await page.getByRole("tab", { name: "Records" }).click();
+        let loadMoreMs: number | undefined;
+        const tableBefore = await recordTable.elementHandle();
+        const continuationStart = Date.now();
+        if (rows > sourceSize) {
+            await page.getByRole("button", { name: "Load More", exact: true }).click();
+            await expect(recordTable).toHaveAttribute("aria-rowcount", String(Math.min(rows, windowRows * 2)));
+            expect(await tableBefore!.evaluate(table => table.isConnected)).toBe(true);
+            loadMoreMs = Date.now() - continuationStart;
+            expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+        }
+        const afterOneHeap = await heapMiB();
+        const allStart = Date.now();
+        if (rows > windowRows * 2) await page.getByRole("button", { name: "Load All", exact: true }).click();
+        await expect(total).toHaveText(countText(rows));
+        const loadRemainingMs = rows > windowRows * 2 ? Date.now() - allStart : undefined;
+        expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(Math.ceil(rows / windowRows) - 1);
+        const finalHeap = await heapMiB();
+        const fullFilterMs = await eventToFrame('input[placeholder="Filter work orders"]', "input", "WO-000001");
+        await expect(recordTable).toHaveAttribute("aria-rowcount", "1");
+        await eventToFrame('input[placeholder="Filter work orders"]', "input", "");
+        await expect(total).toHaveText(countText(rows));
+        const fullTabMs = await eventToFrame('[role="tab"]:nth-of-type(1)', "click");
+        await expect(page.locator('[data-hp-id="districts"] canvas').first()).toBeVisible();
+        const { runtimeWindows, fixtureWindows, hostWaitWindows, peakHeap } = await page.evaluate(() => window.hpWorkload);
+        const record = { rows, fields: 25, initialRequests, initialPaint, filterMs, tabMs, fullFilterMs, fullTabMs, loadMoreMs, loadRemainingMs, baseHeap, initialHeap, afterOneHeap, finalHeap, peakHeapMiB: peakHeap / 2 ** 20, runtimeWindows, fixtureWindows, hostWaitWindows };
+        if (process.env.HYPERPBI_LOADING_BENCHMARK === "1") {
+            const output = ".verification/data-loading-benchmark";
+            await mkdir(output, { recursive: true });
+            await writeFile(`${output}/${rows}.json`, JSON.stringify(record, null, 2) + "\n");
+        }
+        console.log(JSON.stringify(record));
+        await testInfo.attach("data-loading-performance", { body: JSON.stringify(record), contentType: "application/json" });
+        expect(errors).toEqual([]);
+    });
+}

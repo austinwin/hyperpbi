@@ -124,22 +124,18 @@ interface HyperPbiRootProps {
   mapCommands?: import("../maps/interactions/mapStudioCommands").MapCommandChannel;
   onMapViewportChange?: (mapId: string, viewport: MapViewportState) => void;
   remoteSourceHost?: "web" | "powerbi";
+  showDataLoadProgress?: boolean;
   onRetryData?: () => void;
+  onLoadMoreData?: () => boolean;
+  onLoadAllData?: () => boolean;
 }
 
 export function HyperPbiRoot(props: HyperPbiRootProps) {
-  const { schema, data, config, remoteSourceHost, executionMode } = props;
+  const { schema } = props;
   const [state, dispatch] = useReducer(
     dashboardReducer,
     initialDashboardState(schema.state?.search, schema.state?.activeTab),
   );
-  // Keep report controls and selection state across native slicer refreshes,
-  // while releasing the previous dataset and mounted dashboard resources.
-  if (remoteSourceHost === "powerbi" && executionMode !== "fragment" && data.loadStatus?.completeness && data.loadStatus.completeness !== "complete") {
-    return <div class="hp-dashboard-loading" aria-busy={config?.renderer?.showDataLoadProgress === false || undefined}>
-      <DataLoadNotice status={data.loadStatus} showProgress={config?.renderer?.showDataLoadProgress} onRetry={props.onRetryData} />
-    </div>;
-  }
   return <EvaluatedDashboard {...props} state={state} dispatch={dispatch} />;
 }
 
@@ -165,6 +161,10 @@ function EvaluatedDashboard({
   mapCommands,
   remoteSourceHost = "web",
   executionMode = "dashboard",
+  showDataLoadProgress = config.renderer?.showDataLoadProgress,
+  onRetryData,
+  onLoadMoreData,
+  onLoadAllData,
   state,
   dispatch,
 }: HyperPbiRootProps & { state: DashboardState; dispatch: (action: DashboardAction) => void }) {
@@ -212,10 +212,16 @@ function EvaluatedDashboard({
       : data.rowKeys,
     [data.rowKeys, dataWorkspace, executionMode],
   );
-  const loading = data.loadStatus?.completeness === "loading";
-  useEffect(() => {
-    if (!loading) dispatch({ type: "reconcileRowKeys", rowKeys: reconciliationKeys });
-  }, [reconciliationKeys, loading]);
+  const loadStatus = remoteSourceHost === "powerbi" ? data.loadStatus : undefined;
+  const partial = Boolean(loadStatus?.completeness && loadStatus.completeness !== "complete" && !loadStatus.stale);
+  const sourceReadiness = partial ? loadStatus?.previewOnly ? "previewOnly" : "partial" : "ready";
+  const loadMoreRows = sourceReadiness === "partial" && loadStatus?.canRequestMore && loadStatus.mode === "onDemand"
+    ? onLoadMoreData : undefined;
+  const sourceQueryRevision = loadStatus?.queryRevision;
+  const reconcile = !loadStatus?.stale && sourceReadiness !== "previewOnly";
+  useLayoutEffect(() => {
+    if (reconcile) dispatch({ type: "reconcileRowKeys", rowKeys: reconciliationKeys, retainMissing: partial });
+  }, [reconciliationKeys, reconcile, partial]);
 
   const selectDashboardRows = useMemo(() => createDashboardRowSelector(data.rows, Object.keys(data.fields)), [data.rows, data.fields]);
   const { rows, sourceIndices } = useMemo(() => {
@@ -230,22 +236,22 @@ function EvaluatedDashboard({
   );
   const filteredData = useMemo<NormalizedData>(() => {
     const started = performance.now();
-    const metrics = schema.calculations?.metrics;
+    const metrics = partial ? undefined : schema.calculations?.metrics;
     const calculatedMetrics = rows === data.rows && data.calculatedMetrics
       ? data.calculatedMetrics
       : metrics?.length ? calculateDerivedMetrics(rows, metrics) : undefined;
     if (metrics?.length && calculatedMetrics !== data.calculatedMetrics) data.performance?.record("calculations", started);
     return {
-      ...data, rows, rowKeys: filteredRowKeys, calculatedMetrics,
+      ...data, rows, rowKeys: filteredRowKeys, calculatedMetrics, suppressHostAnalytics: partial,
       aggregates: rows === data.rows ? data.aggregates : lazyAggregates(rows),
       map: rows === data.rows ? data.map : lazyMapBindings(rows, data.fields, config.bindings?.map, config.providers?.geocoder?.cacheEntries, filteredRowKeys),
     };
   }, [
     data.rows, data.fields, data.aggregates, data.calculatedMetrics, data.map, rows, filteredRowKeys,
-    schema.calculations?.metrics, config.bindings?.map, config.providers?.geocoder?.cacheEntries,
+    partial, schema.calculations?.metrics, config.bindings?.map, config.providers?.geocoder?.cacheEntries,
   ]);
   const getCalculatedMetrics = useMemo(() => {
-    const configured = schema.calculations?.metrics;
+    const configured = partial ? undefined : schema.calculations?.metrics;
     const memo = new WeakMap<NormalizedData["rows"], NonNullable<NormalizedData["calculatedMetrics"]>>();
     return (input: NormalizedData["rows"]) => {
       if (input === rows) return filteredData.calculatedMetrics;
@@ -260,14 +266,14 @@ function EvaluatedDashboard({
       }
       return result;
     };
-  }, [rows, filteredData.calculatedMetrics, data.rows, data.calculatedMetrics, data.performance, schema.calculations?.metrics]);
+  }, [partial, rows, filteredData.calculatedMetrics, data.rows, data.calculatedMetrics, data.performance, schema.calculations?.metrics]);
   const datasetCache = useRef(new Map<string, DatasetResult>());
   const datasetEvaluation = useMemo(() => prepareLogicalDatasets(filteredData, schema, {
     sourceIndices,
     sourceRowKeys: data.rowKeys,
     hostData: data,
   }, remoteData.workspace, datasetCache.current, true), [
-    filteredData, schema.data, sourceIndices, data, remoteData.workspace,
+    filteredData, schema.data, sourceIndices, data.rows, data.fields, data.rowKeys, data.calculatedMetrics, remoteData.workspace,
   ]);
   const runtimeWarnings = useMemo(
     () =>
@@ -437,6 +443,9 @@ function EvaluatedDashboard({
     (): RenderContextValue => ({
       instanceId,
       profiler,
+      sourceReadiness,
+      sourceQueryRevision,
+      loadMoreRows,
       executionMode,
       remoteSourceHost,
       data: filteredData,
@@ -544,7 +553,7 @@ function EvaluatedDashboard({
       style={style}
     >
       <style>{sanitizedCss.css}</style>
-      <DataLoadNotice status={data.loadStatus} showProgress={config.renderer?.showDataLoadProgress} />
+      <DataLoadNotice status={loadStatus} showProgress={showDataLoadProgress} onRetry={onRetryData} onLoadMore={onLoadMoreData} onLoadAll={onLoadAllData} />
       <RenderContext.Provider value={context}>
         {resolvedApp.enabled ? (
           <>

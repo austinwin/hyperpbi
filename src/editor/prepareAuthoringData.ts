@@ -60,14 +60,16 @@ export function prepareRuntimeData(
 ): PreparedRuntimeData {
   // Metadata validation and authoring continue; row analytics must never turn
   // a bounded loading sample or a failed host result into apparent totals.
-  if (data.loadStatus?.completeness && data.loadStatus.completeness !== "complete") return { data, errors: [], warnings: [] };
-  const calculationKey = JSON.stringify(specification.calculations ?? {});
+  const partial = data.loadStatus?.completeness && data.loadStatus.completeness !== "complete" && !data.loadStatus.stale;
+  const calculations = partial ? undefined : specification.calculations;
+  if (partial && (data.loadStatus?.previewOnly || !data.loadStatus?.queryRevision)) return { data, errors: [], warnings: [] };
+  const calculationKey = JSON.stringify(calculations ?? {});
   let entry = runtimeCache.get(data.rows);
   if (!entry || entry.fields !== data.fields || entry.rowKeys !== data.rowKeys || entry.calculationKey !== calculationKey) {
     const started = performance.now();
     entry = {
       fields: data.fields, rowKeys: data.rowKeys, calculationKey,
-      calculated: applyCalculations(data, specification.calculations),
+      calculated: applyCalculations(data, calculations),
     };
     runtimeCache.set(data.rows, entry);
     data.performance?.record("calculations", started);

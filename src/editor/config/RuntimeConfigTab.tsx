@@ -1,3 +1,4 @@
+import { DataLoadActions, dataLoadDescription, type DataLoadControls } from "../../components/system/DataLoadNotice";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { defaultConfig, defaultConfigJson, HyperPbiConfig } from "../../config/hyperpbiConfig";
 import { NormalizedData } from "../../data/normalizeData";
@@ -9,31 +10,59 @@ import { formToRuntimeConfig, normalizeRuntimeConfig, RuntimeConfigForm, runtime
 const ARC_GIS_EXAMPLE="https://geosop1.houstontx.gov/arcgis/rest/services/Geocoders/COH_Locator_Compo/GeocodeServer";
 const bindingFields:Array<[keyof RuntimeConfigForm["map"],string]>=[["address","Address"],["city","City"],["state","State"],["zip","ZIP"],["latitude","Latitude"],["longitude","Longitude"],["x","X"],["y","Y"],["geometry","Geometry"]];
 
-export function RuntimeConfigTab({data,configuration,onChange}:{data:NormalizedData;configuration:string;onChange:(value:string)=>void;theme?:string;fontSize?:number;wordWrap?:boolean}){
+export function RuntimeConfigTab({data,configuration,onChange,onLoadMore,onLoadAll}:DataLoadControls & {data:NormalizedData;configuration:string;onChange:(value:string)=>void;theme?:string;fontSize?:number;wordWrap?:boolean}){
     const initial=normalizeRuntimeConfig(configuration);const [applied,setApplied]=useState<HyperPbiConfig>(initial.config??defaultConfig);const [form,setForm]=useState<RuntimeConfigForm>(()=>runtimeConfigToForm(initial.config??defaultConfig));const [jsonDraft,setJsonDraft]=useState(configuration||defaultConfigJson);const [errors,setErrors]=useState<string[]>(initial.errors);const [message,setMessage]=useState("");
-    useEffect(()=>{const next=normalizeRuntimeConfig(configuration);if(!next.config)return;setApplied(next.config);setForm(runtimeConfigToForm(next.config));setJsonDraft(JSON.stringify(next.config,null,2));setErrors([]);},[configuration]);
+    useEffect(()=>{const next=normalizeRuntimeConfig(configuration);if(!next.config||next.errors.length)return;setApplied(next.config);setForm(runtimeConfigToForm(next.config));setJsonDraft(JSON.stringify(next.config,null,2));setErrors([]);},[configuration]);
     const draftValidation=useMemo(()=>normalizeRuntimeConfig(jsonDraft),[jsonDraft]);const normalizedApplied=JSON.stringify(applied,null,2);const unsavedJson=jsonDraft.trim()!==normalizedApplied.trim();const status=errors.length||draftValidation.errors.length?"Invalid":unsavedJson?"Unsaved JSON changes":"Valid";
-    const commitForm=(next:RuntimeConfigForm)=>{const config=formToRuntimeConfig(next,applied);const normalized=normalizeRuntimeConfig(config);if(!normalized.config){setErrors(normalized.errors);return;}const json=JSON.stringify(normalized.config,null,2);setForm(runtimeConfigToForm(normalized.config));setApplied(normalized.config);setJsonDraft(json);setErrors([]);setMessage("GUI change applied.");onChange(json);};
+    const commitForm=(next:RuntimeConfigForm)=>{const config=formToRuntimeConfig(next,applied);const normalized=normalizeRuntimeConfig(config);if(!normalized.config||normalized.errors.length){setErrors(normalized.errors);return;}const json=JSON.stringify(normalized.config,null,2);setForm(runtimeConfigToForm(normalized.config));setApplied(normalized.config);setJsonDraft(json);setErrors([]);setMessage("GUI change applied.");onChange(json);};
     const update=<K extends keyof RuntimeConfigForm>(key:K,value:RuntimeConfigForm[K])=>commitForm({...form,[key]:value});
     const updateMap=(key:keyof RuntimeConfigForm["map"],value:string|string[])=>commitForm({...form,map:{...form.map,[key]:value||undefined}});
-    const applyJson=()=>{const result=normalizeRuntimeConfig(jsonDraft);if(!result.config){setErrors(result.errors);setMessage("JSON was not applied; GUI values are unchanged.");return;}const json=JSON.stringify(result.config,null,2);setApplied(result.config);setForm(runtimeConfigToForm(result.config));setJsonDraft(json);setErrors([]);setMessage("JSON applied to the GUI.");onChange(json);};
+    const applyJson=()=>{const result=normalizeRuntimeConfig(jsonDraft);if(!result.config||result.errors.length){setErrors(result.errors);setMessage("JSON was not applied; GUI values are unchanged.");return;}const json=JSON.stringify(result.config,null,2);setApplied(result.config);setForm(runtimeConfigToForm(result.config));setJsonDraft(json);setErrors([]);setMessage("JSON applied to the GUI.");onChange(json);};
     const formatJson=()=>{try{setJsonDraft(JSON.stringify(JSON.parse(jsonDraft),null,2));setErrors([]);setMessage("JSON formatted. Select Apply JSON to update the GUI.");}catch(error){setErrors([`Configuration JSON: ${error instanceof Error?error.message:String(error)}`]);}};
     const reset=()=>{if(!globalThis.confirm("Reset all runtime settings to their defaults? This replaces the current runtime configuration."))return;const next=normalizeRuntimeConfig(defaultConfigJson).config??defaultConfig;const json=JSON.stringify(next,null,2);setApplied(next);setForm(runtimeConfigToForm(next));setJsonDraft(json);setErrors([]);setMessage("Runtime config reset to defaults.");onChange(json);};
     const validate=()=>{const result=normalizeRuntimeConfig(jsonDraft);setErrors(result.errors);setMessage(result.errors.length?"Configuration is invalid.":unsavedJson?"JSON is valid and ready to apply.":"Configuration is valid.");};
     const changeBasemap=(provider:RuntimeConfigForm["basemapProvider"])=>{const defaults=getBasemapProvider(provider).defaults;commitForm({...form,basemapProvider:provider,basemapEnabled:provider!=="none",tileUrl:defaults.tileUrl??form.tileUrl,attribution:defaults.attribution??form.attribution,maxZoom:defaults.maxZoom??form.maxZoom});};
     const changeGeocoder=(provider:RuntimeConfigForm["geocoderProvider"])=>{const defaults=getGeocoderProvider(provider).defaults;commitForm({...form,geocoderProvider:provider,geocoderEnabled:provider!=="none",endpoint:defaults.endpoint??form.endpoint,rateLimitPerSecond:defaults.rateLimitPerSecond??form.rateLimitPerSecond,resultLimit:defaults.resultLimit??form.resultLimit,minScore:defaults.minScore??form.minScore});};
     const fields=Object.values(data.fields);const fieldSelect=(key:keyof RuntimeConfigForm["map"],label:string)=><label><span>{label}</span><select value={String(form.map[key]??"")} onChange={event=>updateMap(key,event.currentTarget.value)}><option value="">Not assigned</option>{fields.map(field=><option value={field.key}>{field.displayName} · {field.key}</option>)}</select></label>;
-    return <div class="hp-runtime-config"><header><div><h2>Runtime settings</h2><p>Use the form for normal setup. Advanced JSON changes remain isolated until Apply JSON.</p></div><span class={`hp-config-status hp-config-${status.toLowerCase().replaceAll(" ","-")}`} role="status">{status}</span></header>{message&&<div class="hp-config-message" role="status">{message}</div>}{errors.length>0&&<div class="hp-studio-inline-error" role="alert"><strong>Configuration issues</strong><ul>{errors.map(error=><li>{error}</li>)}</ul></div>}<div class="hp-runtime-config-form">
+    return <div class="hp-runtime-config"><header><div><h2>Runtime settings</h2><p>Use the form for normal setup. Advanced JSON changes remain isolated until Apply JSON.</p></div><span class={`hp-config-status hp-config-${status.toLowerCase().replaceAll(" ","-")}`} role="status">{status}</span></header>{message&&<div class="hp-config-message" role="status">{message}</div>}{errors.length>0&&<div class="hp-studio-inline-error" role="alert"><strong>Configuration issues</strong><ul>{errors.map(error=><li>{error}</li>)}</ul></div>}<div key="runtime-config-form" class="hp-runtime-config-form">
         <section>
             <h3>Renderer</h3>
             <div class="hp-config-checks">
                 <label><input type="checkbox" checked={form.showHeader} onChange={event=>update("showHeader",event.currentTarget.checked)}/>Show dashboard header</label>
                 <label><input type="checkbox" checked={form.showRowCount} onChange={event=>update("showRowCount",event.currentTarget.checked)}/>Show row count</label>
                 <label><input type="checkbox" checked={form.showStudioButton} onChange={event=>update("showStudioButton",event.currentTarget.checked)}/>Show Studio button</label>
-                <label><input type="checkbox" checked={form.showDataLoadProgress} onChange={event=>update("showDataLoadProgress",event.currentTarget.checked)}/>Show data loading progress</label>
                 <label><input type="checkbox" checked={form.profilePerformance} onChange={event=>update("profilePerformance",event.currentTarget.checked)}/>Profile dashboard performance</label>
             </div>
-            <p>Incomplete data warnings always appear.</p>
+        </section>
+        <section>
+            <h3>Data Loading</h3>
+            <div class="hp-config-grid">
+                <label><span>Loading mode</span><select value={form.loadingMode} onInput={event=>{
+                    const loadingMode = event.currentTarget.value as RuntimeConfigForm["loadingMode"];
+                    commitForm({
+                        ...form, loadingMode,
+                        progressiveRendering: applied.dataLoading?.progressiveRendering ?? loadingMode !== "fullDataset",
+                    });
+                }}>
+                    <option value="adaptive">Adaptive</option>
+                    <option value="onDemand">On Demand</option>
+                    <option value="fullDataset">Full Dataset</option>
+                </select></label>
+                <label><span>Maximum loaded rows</span><input type="number" min="1" step="1" placeholder="Unlimited" value={form.maxLoadedRows ?? ""} onChange={event=>{
+                    const input = event.currentTarget;
+                    if (input.validity.valid) update("maxLoadedRows", input.value === "" ? undefined : input.valueAsNumber);
+                    else input.reportValidity();
+                }}/></label>
+            </div>
+            <div class="hp-config-checks">
+                <label><input type="checkbox" checked={form.progressiveRendering} onChange={event=>update("progressiveRendering",event.currentTarget.checked)}/>Progressive rendering</label>
+                <label><input type="checkbox" checked={form.showDataLoadProgress} onChange={event=>update("showDataLoadProgress",event.currentTarget.checked)}/>Show data loading indicator</label>
+            </div>
+            <p>These settings control Power BI data windows. Adaptive loads the first window. On Demand also loads a window when a paginated table needs more rows. Full Dataset fetches every available window up to the optional row limit.</p>
+            <div class="hp-config-actions">
+                <span role="status">{(data.loadStatus?.loadedRowCount ?? data.rows.length).toLocaleString()} rows loaded · {data.loadStatus ? dataLoadDescription(data.loadStatus) : "Complete"}{data.loadStatus?.stale && " · Showing previous results"}</span>
+                <DataLoadActions status={data.loadStatus} onLoadMore={onLoadMore} onLoadAll={onLoadAll} />
+            </div>
         </section>
         <section><h3>Interactions</h3><div class="hp-config-checks"><label><input type="checkbox" checked={form.crossFilter} onChange={event=>update("crossFilter",event.currentTarget.checked)}/>Enable external Power BI interactions</label><label><input type="checkbox" checked={form.multiSelect} onChange={event=>update("multiSelect",event.currentTarget.checked)}/>Multi-select</label></div><label><span>External fallback mode</span><select value={form.externalMode} onChange={event=>update("externalMode",event.currentTarget.value as RuntimeConfigForm["externalMode"])}><option value="auto">Auto: controls filter, data points select (Default)</option><option value="filter">Power BI filter fallback</option><option value="selection">Power BI selection fallback</option></select></label><p>Each component interaction can override this fallback. Disabling external interactions never blocks internal highlight or filtering.</p></section>
         <section><h3>Security / Authoring mode</h3><div class="hp-config-grid"><label><span>CSS mode</span><select value={form.cssMode} onChange={event=>update("cssMode",event.currentTarget.value as RuntimeConfigForm["cssMode"])}><option value="scoped">Scoped safe CSS</option><option value="trusted">Trusted author CSS</option></select></label><label><span>HTML mode</span><select value={form.htmlMode} onChange={event=>update("htmlMode",event.currentTarget.value as RuntimeConfigForm["htmlMode"])}><option value="sanitized">Sanitized HTML</option><option value="trusted">Trusted author HTML</option></select></label><label><span>SVG mode</span><select value={form.svgMode} onChange={event=>update("svgMode",event.currentTarget.value as RuntimeConfigForm["svgMode"])}><option value="sanitized">Sanitized SVG</option><option value="trusted">Trusted SVG document</option></select></label></div><label class="hp-config-inline-check"><input type="checkbox" checked={form.showSanitizerWarnings} onChange={event=>update("showSanitizerWarnings",event.currentTarget.checked)}/>Show sanitizer warnings</label><p>Trusted HTML and SVG run in opaque-origin sandboxed documents. Trusted CSS is isolated in a Shadow DOM. Browser and Power BI host policies still apply.</p></section>

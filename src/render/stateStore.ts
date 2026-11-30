@@ -121,7 +121,7 @@ export type DashboardAction =
     | { type: "clearInteractionFilter"; id: string }
     | { type: "interactionSignature"; id: string; value?: string }
     | { type: "resetInteractions" }
-    | { type: "reconcileRowKeys"; rowKeys: string[] }
+    | { type: "reconcileRowKeys"; rowKeys: string[]; retainMissing?: boolean }
     | { type: "selectMap"; index?: number }
     | { type: "selectMapFeatures"; mapId: string; featureIds: string[]; selectionMode?: "replace" | "add" | "remove" | "toggle" | "clear" }
     | { type: "clearMapFeatures"; mapId: string }
@@ -229,14 +229,16 @@ export function dashboardReducer(state: DashboardState, action: DashboardAction)
         const indexByKey = new Map<string, number>();
         for (let index = 0; index < action.rowKeys.length; index++) {
             const key = action.rowKeys[index];
-            if (desiredKeys.has(key)) indexByKey.set(key, index);
+            if (!desiredKeys.has(key)) continue;
+            indexByKey.set(key, index);
+            if (indexByKey.size === desiredKeys.size) break;
         }
-        const selectedRowKeys = state.selectedRowKeys.filter(key => indexByKey.has(key));
+        const selectedRowKeys = action.retainMissing ? state.selectedRowKeys : state.selectedRowKeys.filter(key => indexByKey.has(key));
         const selectedRows = selectedRowKeys.map(key => indexByKey.get(key)!).filter((index): index is number => index !== undefined);
         const componentSelectedRowKeys: Record<string, string[]> = {};
         const componentSelectedRows: Record<string, number[]> = {};
         for (const [id, keys] of Object.entries(state.componentSelectedRowKeys)) {
-            const kept = keys.filter(key => indexByKey.has(key));
+            const kept = action.retainMissing ? keys : keys.filter(key => indexByKey.has(key));
             componentSelectedRowKeys[id] = kept;
             componentSelectedRows[id] = kept.map(key => indexByKey.get(key)!).filter((index): index is number => index !== undefined);
         }

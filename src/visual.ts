@@ -6,7 +6,7 @@ import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel
 import "./../style/visual.less";
 import { NormalizedData } from "./data/normalizeData";
 import { IncrementalData, type DataOperation } from "./powerbi/IncrementalData";
-import { defaultConfigJson, parseConfig } from "./config/hyperpbiConfig";
+import { defaultConfigJson, parseConfig, resolveDataLoading, type DataLoadingMode } from "./config/hyperpbiConfig";
 import { HyperPbiStudio } from "./editor/HyperPbiStudio";
 import { LandingPage } from "./editor/LandingPage";
 import { SetupExperience } from "./editor/SetupExperience";
@@ -67,6 +67,9 @@ export class Visual implements IVisual {
     private nextFetchQueued?: ReturnType<typeof setTimeout>;
     private fetchTimeout?: ReturnType<typeof setTimeout>;
     private destroyed = false;
+    private loadingMode: DataLoadingMode = "adaptive";
+    private requestedWindow?: number;
+    private requestedFullDataset?: number;
     private parsedSpecification?: { text: string; configuration: string; fields: NormalizedData["fields"]; result: ReturnType<Visual["parseSpecification"]> };
     private configCache?: { text: string; result: ReturnType<typeof parseConfig> };
     private referenceCache?: { schema: HyperPbiSchema; fields: NormalizedData["fields"]; warnings: string[] };
@@ -77,6 +80,7 @@ export class Visual implements IVisual {
         if (!options) throw new Error("HyperPBI requires Power BI visual constructor options.");
         this.target = options.element; this.host = options.host; this.selectionManager = this.host.createSelectionManager();
         this.hostBridge = new PowerBiHostBridge({ host: this.host, selectionManager: this.selectionManager, selectionRowCount: () => this.ingestion.selectionCount ? this.data.rows.length : 0, selectionIdForRow: index => this.ingestion.getSelectionId(this.host, index), fields: () => this.data.fields, interactionsEnabled: () => this.runtimeSettings.enableInteractions });
+        this.syncLoadingPolicy();
         this.target.classList.add("hyperpbi-visual-host");
         void this.checkProviderAccess();
     }
@@ -136,11 +140,25 @@ export class Visual implements IVisual {
             this.draftSpecification = this.draftConfiguration = undefined;
             persistVisualState(this.host, { specification: this.specification, configuration: this.configuration });
         } else {
-            const persisted = readVisualState(dataView); if (persisted.specification !== undefined) this.specification = persisted.specification; if (persisted.configuration !== undefined) this.configuration = persisted.configuration || defaultConfigJson; if (persisted.studioLayout !== undefined) this.studioLayout = persisted.studioLayout;
+            const persisted = readVisualState(dataView);
+            if (persisted.specification !== undefined) this.specification = persisted.specification;
+            if (persisted.configuration !== undefined || persisted.specification?.trim()) {
+                this.configuration = persisted.configuration || (this.specification.trim() ? "{}" : defaultConfigJson);
+            }
+            if (persisted.studioLayout !== undefined) this.studioLayout = persisted.studioLayout;
         }
+        this.editMode = nextEditMode;
+        this.syncLoadingPolicy();
         const dataUpdate = (options.type & powerbi.VisualUpdateType.Data) !== 0 || options.operationKind !== undefined;
         if (dataUpdate) {
-            if (!(options.operationKind === undefined && dataView && dataView === this.lastDataView) && this.ingestion.accept(dataView, operation)) {
+            const repeatedView = operation === "replace" && dataView && (dataView === this.lastDataView ||
+                (options.operationKind === undefined && dataView.table?.rows && dataView.table.rows === this.lastDataView?.table?.rows));
+            if (repeatedView && this.ingestion.syncMetadata(dataView)) {
+                if (!this.ingestion.fetchPending) this.clearFetchTimeout();
+                this.hostBridge.dataUpdated();
+                this.data = this.ingestion.data;
+            }
+            if (!repeatedView && this.ingestion.accept(dataView, operation)) {
                 if (operation === "replace") this.hostBridge.dataUpdated();
                 this.clearFetchTimeout();
                 this.data = this.ingestion.data;
@@ -151,7 +169,6 @@ export class Visual implements IVisual {
             this.hostBridge.dataUpdated();
             this.data = this.ingestion.data;
         }
-        this.editMode = nextEditMode;
         void this.checkProviderAccess();
         this.interactionDiagnostics = { ...this.interactionDiagnostics, externalInteractionEnabled: this.runtimeSettings.enableInteractions, hostAllowsInteractions: this.host.hostCapabilities.allowInteractions === true, selectionIdentityCount: this.ingestion.selectionCount };
         this.renderMs = performance.now() - started;
@@ -177,8 +194,6 @@ export class Visual implements IVisual {
         this.clearFetchTimeout();
         this.data = this.ingestion.data;
         this.interactionDiagnostics = { ...this.interactionDiagnostics, selectionIdentityCount: this.ingestion.selectionCount };
-        const showProgress = this.readConfig(this.configuration).config?.renderer?.showDataLoadProgress !== false;
-        if (this.data.loadStatus?.completeness === "loading" && this.editMode !== powerbi.EditMode.Advanced && !showProgress) return;
         this.renderMs = performance.now() - started;
         if (this.data.loadStatus?.completeness === "loading") {
             if (this.progressFrame === undefined) this.progressFrame = requestAnimationFrame(() => {
@@ -198,12 +213,7 @@ export class Visual implements IVisual {
         if (this.editMode === powerbi.EditMode.Advanced) {
             this.viewerRenderStability.reset();
             const initialSpec = this.specification || JSON.stringify(createDefaultSchema(this.data), null, 2);
-            render(h(HyperPbiStudio, { instanceId: this.instanceId, data: this.data, onRetryData: this.retryData, settings, initialSpecification: initialSpec, initialConfiguration: this.configuration || defaultConfigJson, initialDraftSpecification: this.draftSpecification, initialDraftConfiguration: this.draftConfiguration, initialLayout: this.studioLayout, onSave: this.saveAndCloseStudio, onDraftChange: this.captureDraft, onLayoutChange: this.saveStudioLayout, selectionIdentityCount: this.ingestion.selectionCount, hostAllowsInteractions: this.host.hostCapabilities.allowInteractions === true, initialInteractionDiagnostics: this.interactionDiagnostics, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, initialEditorTab: "ai", webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi" }), this.target);
-            return;
-        }
-        if (this.data.loadStatus?.completeness === "incomplete") {
-            this.viewerRenderStability.reset();
-            render(h(DataLoadNotice, { status: this.data.loadStatus, onRetry: this.retryData }), this.target);
+            render(h(HyperPbiStudio, { instanceId: this.instanceId, data: this.data, onRetryData: this.retryData, onLoadMoreData: this.loadingMode !== "fullDataset" ? this.loadMoreData : undefined, onLoadAllData: this.loadingMode !== "fullDataset" ? this.loadAllData : undefined, settings, initialSpecification: initialSpec, initialConfiguration: this.configuration || defaultConfigJson, initialDraftSpecification: this.draftSpecification, initialDraftConfiguration: this.draftConfiguration, initialLayout: this.studioLayout, onSave: this.saveAndCloseStudio, onDraftChange: this.captureDraft, onLayoutChange: this.saveStudioLayout, selectionIdentityCount: this.ingestion.selectionCount, hostAllowsInteractions: this.host.hostCapabilities.allowInteractions === true, initialInteractionDiagnostics: this.interactionDiagnostics, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, initialEditorTab: "ai", webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi" }), this.target);
             return;
         }
         if (shouldRenderLandingPage(this.data, this.specification)) {
@@ -214,7 +224,7 @@ export class Visual implements IVisual {
         if (!this.specification.trim()) {
             this.viewerRenderStability.reset();
             const showProgress = this.readConfig(this.configuration).config?.renderer?.showDataLoadProgress;
-            render(h(SetupExperience, { data: this.data, showProgress }), this.target);
+            render(h(SetupExperience, { data: this.data, showProgress, onRetry: this.retryData, onLoadMore: this.loadingMode !== "fullDataset" ? this.loadMoreData : undefined, onLoadAll: this.loadingMode !== "fullDataset" ? this.loadAllData : undefined }), this.target);
             return;
         }
 
@@ -225,21 +235,20 @@ export class Visual implements IVisual {
             return;
         }
 
-        const loading = this.data.loadStatus?.completeness === "loading";
-        const runtimeData = loading ? { data: this.data, errors: [] } : prepareRuntimeData(this.data, schemaResult.schema, configResult.config);
+        const runtimeData = prepareRuntimeData(this.data, schemaResult.schema, configResult.config);
         if (!runtimeData.data) {
             this.renderViewerFailure(runtimeData.errors);
             return;
         }
 
-        if (!loading && (this.referenceCache?.schema !== schemaResult.schema || this.referenceCache.fields !== runtimeData.data.fields)) {
+        if (this.referenceCache?.schema !== schemaResult.schema || this.referenceCache.fields !== runtimeData.data.fields) {
             this.referenceCache = {
                 schema: schemaResult.schema, fields: runtimeData.data.fields,
                 warnings: validateReferences(schemaResult.schema, runtimeData.data),
             };
         }
         this.viewerRenderStability.markSuccess();
-        render(h(HyperPbiRoot, { instanceId: this.instanceId, schema: schemaResult.schema, data: runtimeData.data, settings, config: configResult.config, referenceWarnings: this.referenceCache?.warnings, renderMs: this.renderMs, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, reportInteraction: this.reportInteraction, webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi",ownerByRuntimeId:schemaResult.ownerByRuntimeId,componentPathById:schemaResult.componentPathById }), this.target);
+        render(h(HyperPbiRoot, { instanceId: this.instanceId, schema: schemaResult.schema, data: runtimeData.data, settings, config: configResult.config, referenceWarnings: this.referenceCache?.warnings, renderMs: this.renderMs, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, reportInteraction: this.reportInteraction, webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi",onRetryData:this.retryData,onLoadMoreData:this.loadingMode !== "fullDataset" ? this.loadMoreData : undefined,onLoadAllData:this.loadingMode !== "fullDataset" ? this.loadAllData : undefined,ownerByRuntimeId:schemaResult.ownerByRuntimeId,componentPathById:schemaResult.componentPathById }), this.target);
     }
 
     private renderViewerFailure(errors: string[]): void {
@@ -378,12 +387,19 @@ export class Visual implements IVisual {
         this.draftSpecification = this.draftConfiguration = undefined;
         persistVisualState(this.host, { specification, configuration, studioLayout: this.studioLayout });
         this.host.switchFocusModeState(false);
-        this.editMode = powerbi.EditMode.Default; this.renderCurrent();
+        this.editMode = powerbi.EditMode.Default;
+        this.syncLoadingPolicy();
+        this.renderCurrent();
+        this.scheduleFetch();
     };
 
     private captureDraft = (specification: string, configuration: string): void => {
         this.draftSpecification = specification;
         this.draftConfiguration = configuration;
+        if (this.syncLoadingPolicy()) {
+            this.renderCurrent();
+            this.scheduleFetch();
+        }
         void this.checkProviderAccess();
     };
 
@@ -394,6 +410,7 @@ export class Visual implements IVisual {
     };
 
     private selectRows = (rowIndices: number[], multiSelect = false, details: InteractionDetails = {}): ExternalSelectionResult => {
+        if (this.data.loadStatus?.stale) return { sent: false, reason: "no selection identities" };
         const indices = rowIndices;
         const result = this.hostBridge.requestSelectionSync({ rowIndices: indices, multiSelect, details });
         rowIndices = result.sent ? indices : [];
@@ -406,28 +423,65 @@ export class Visual implements IVisual {
     };
 
     private updateFilterDiagnostics=(details:InteractionDetails,result:ExternalFilterResult):void=>{this.interactionDiagnostics={...this.interactionDiagnostics,externalInteractionEnabled:this.runtimeSettings.enableInteractions,hostAllowsInteractions:this.host.hostCapabilities.allowInteractions===true,selectionIdentityCount:this.ingestion.selectionCount,lastClickedComponentId:details.componentId,lastClickedComponentType:details.componentType,lastClickedField:details.field,lastClickedValue:details.value,lastResolvedSourceRowCount:details.matchedRowCount??0,lastSelectedSourceRowIndices:[],externalMode:"filter",filterSent:result.sent,selectionSent:false,externalSelectionSent:false,filterTargetTable:result.target?.table,filterTargetColumn:result.target?.column,reasonExternalSelectionNotSent:result.sent?undefined:result.reason};};
-    private applyFilter=(field:string,operator:FilterOperator,value:unknown,details:InteractionDetails={}):ExternalFilterResult=>{const result=this.hostBridge.requestExternalFilterSync({field,operator,value,details});this.updateFilterDiagnostics({...details,field},result);return result;};
+    private applyFilter=(field:string,operator:FilterOperator,value:unknown,details:InteractionDetails={}):ExternalFilterResult=>{if(this.data.loadStatus?.stale)return{sent:false,reason:"interaction payload unavailable"};const result=this.hostBridge.requestExternalFilterSync({field,operator,value,details});this.updateFilterDiagnostics({...details,field},result);return result;};
     private clearFilter=(details:InteractionDetails={}):ExternalFilterResult=>{const result=this.hostBridge.requestExternalFilterSync({clear:true,details});this.updateFilterDiagnostics(details,result);return result;};
 
     private reportInteraction = (details: InteractionDetails, reason: ExternalSelectionFailureReason = "component did not call selectExternal", rowIndices: number[] = []): void => this.updateInteractionDiagnostics(rowIndices, details, { sent: false, reason });
 
+    private syncLoadingPolicy(): boolean {
+        const configuration = this.editMode === powerbi.EditMode.Advanced ? this.draftConfiguration ?? this.configuration : this.configuration;
+        const result = this.readConfig(configuration);
+        if (!result.config || result.errors.length) return false;
+        const mode = resolveDataLoading(result.config).mode;
+        if (mode !== this.loadingMode) {
+            this.loadingMode = mode;
+            this.requestedWindow = this.requestedFullDataset = undefined;
+        }
+        if (!this.ingestion.configure(result.config)) return false;
+        this.data = this.ingestion.data;
+        return true;
+    }
+
+    private loadMoreData = (): boolean => this.requestData(false);
+    private loadAllData = (): boolean => this.requestData(true);
+
+    private requestData(all: boolean): boolean {
+        if (!this.ingestion.canFetch || this.destroyed) return false;
+        if (all) this.requestedFullDataset = this.ingestion.generation;
+        else if (this.nextFetchQueued === undefined) this.requestedWindow = this.ingestion.generation;
+        else return false;
+        this.scheduleFetch();
+        return true;
+    }
+
+    private wantsContinuation(revision: number): boolean {
+        return this.loadingMode === "fullDataset" || this.requestedWindow === revision || this.requestedFullDataset === revision;
+    }
+
     private scheduleFetch(): void {
-        if (!this.ingestion.canFetch || this.nextFetchQueued !== undefined || this.destroyed) return;
         const revision = this.ingestion.generation;
-        // Yield to paint/input between windows, including synchronous hosts.
+        if (!this.ingestion.canFetch || !this.wantsContinuation(revision) || this.nextFetchQueued !== undefined || this.destroyed) return;
+        // Yield to paint and input between windows, including synchronous hosts.
         this.nextFetchQueued = setTimeout(() => {
             this.nextFetchQueued = undefined;
             if (revision !== this.ingestion.generation) { this.scheduleFetch(); return; }
-            if (!this.ingestion.canFetch || this.destroyed) return;
+            if (!this.ingestion.canFetch || !this.wantsContinuation(revision) || this.destroyed) return;
+            this.requestedWindow = undefined;
             this.fetchTimeout = setTimeout(() => {
                 this.fetchTimeout = undefined;
                 if (!this.ingestion.timeout(revision) || this.destroyed) return;
                 this.data = this.ingestion.data;
                 this.renderCurrent();
             }, 60_000);
-            if (!this.ingestion.requestNext(this.host)) {
+            const accepted = this.ingestion.requestNext(this.host);
+            if (revision !== this.ingestion.generation) return;
+            if (!accepted) {
+                this.requestedFullDataset = undefined;
                 this.clearFetchTimeout();
-                this.data = this.ingestion.data;
+            }
+            const data = this.ingestion.data;
+            if (this.data.loadStatus !== data.loadStatus) {
+                this.data = data;
                 this.renderCurrent();
             }
         }, 0);

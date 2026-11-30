@@ -199,9 +199,13 @@ export function HyperPbiStudio({
   providerAccess,
   remoteSourceHost = "web",
   onRetryData,
+  onLoadMoreData,
+  onLoadAllData,
 }: {
   instanceId: string;
   onRetryData?: () => void;
+  onLoadMoreData?: () => boolean;
+  onLoadAllData?: () => boolean;
   data: NormalizedData;
   dataWorkspace?: DataWorkspace;
   settings: RuntimeSettings;
@@ -312,10 +316,9 @@ export function HyperPbiStudio({
   const loadingPowerBiData = remoteSourceHost === "powerbi" && Boolean(data.loadStatus?.completeness && data.loadStatus.completeness !== "complete");
   const preview = useMemo(() => {
     if (!publishedPreview) return undefined;
-    if (loadingPowerBiData) return { ...publishedPreview, data };
     const runtime = prepareRuntimeData(data, publishedPreview.schema, publishedPreview.config);
     return runtime.data ? { ...publishedPreview, data: runtime.data } : undefined;
-  }, [publishedPreview, data.rows, data.fields, data.rowKeys, data.loadStatus, loadingPowerBiData]);
+  }, [publishedPreview, data.rows, data.fields, data.rowKeys, data.loadStatus]);
   const mapDatasetCache = useRef(new Map<string, DatasetResult>());
   const preparedAuthoring = useMemo<PreparedAuthoringData>(() => {
     if (editorTab === "mapStudio") return evaluateAuthoringData(structure, data, dataWorkspace, "lazy", mapDatasetCache.current);
@@ -872,7 +875,10 @@ export function HyperPbiStudio({
                     webAccessAvailable={webAccessAvailable}
                     providerAccess={providerAccess}
                     remoteSourceHost={remoteSourceHost}
+                    showDataLoadProgress={structure.config?.renderer?.showDataLoadProgress !== false}
                     onRetryData={onRetryData}
+                    onLoadMoreData={onLoadMoreData}
+                    onLoadAllData={onLoadAllData}
                     mapCommands={editorTab === "mapStudio" ? mapCommands : undefined}
                     ownerByRuntimeId={preview.ownerByRuntimeId}
                     componentPathById={preview.componentPathById}
@@ -1115,6 +1121,8 @@ export function HyperPbiStudio({
               theme={settings.theme.mode}
               fontSize={settings.editor.fontSize}
               wordWrap={settings.editor.wordWrap}
+              onLoadMore={onLoadMoreData}
+              onLoadAll={onLoadAllData}
             />
           )}{" "}
           {editorTab === "settings" && (
@@ -1444,9 +1452,9 @@ export function HyperPbiStudio({
               ? " · Preview out of date"
               : " · Not previewed"}
         </span>
-        <DataLoadNotice status={data.loadStatus} onRetry={onRetryData} />
+        <DataLoadNotice status={data.loadStatus} showProgress={structure.config?.renderer?.showDataLoadProgress} onRetry={onRetryData} />
         <span class="hp-studio-data-status">
-          {data.rows.length.toLocaleString()} {loadingPowerBiData ? "preview rows" : "rows"} ·{" "}
+          {data.rows.length.toLocaleString()} {data.loadStatus?.stale ? "previous rows" : data.loadStatus?.previewOnly ? "preview rows" : "rows"} ·{" "}
           {Object.keys(data.fields).length} fields
         </span>
         {layout.advanced && (

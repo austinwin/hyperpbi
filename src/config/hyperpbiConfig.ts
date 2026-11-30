@@ -3,11 +3,25 @@ import { parseJson } from "../utils/safeJson";
 import { ProviderConfiguration } from "../providers/providerTypes";
 import { defaultProviderConfig, validateProviderConfig } from "../providers/providerConfig";
 
+export type DataLoadingMode = "adaptive" | "onDemand" | "fullDataset";
+
+export interface DataLoadingConfig {
+    mode: DataLoadingMode;
+    maxLoadedRows?: number;
+    progressiveRendering?: boolean;
+}
+
+export function resolveDataLoading(config: HyperPbiConfig) {
+    const mode = config.dataLoading?.mode ?? "fullDataset";
+    return { mode, maxLoadedRows: config.dataLoading?.maxLoadedRows, progressiveRendering: config.dataLoading?.progressiveRendering ?? mode !== "fullDataset" };
+}
+
 export interface HyperPbiConfig {
     version: "1.0";
     bindings?: { map?: Partial<MapBindingKeys> };
     interactions?: { crossFilter?: boolean; multiSelect?: boolean; externalMode?: "auto" | "filter" | "selection" };
     renderer?: { showHeader?: boolean; showRowCount?: boolean; showStudioButton?: boolean; showDataLoadProgress?: boolean; profilePerformance?: boolean };
+    dataLoading?: DataLoadingConfig;
     security?: { cssMode?: "scoped" | "trusted"; htmlMode?: "sanitized" | "trusted"; svgMode?: "sanitized" | "trusted"; showSanitizerWarnings?: boolean };
     providers?: ProviderConfiguration;
     fields?: { aliases?: Record<string,string> };
@@ -20,6 +34,7 @@ export const defaultConfig: HyperPbiConfig = {
     bindings: { map: {} },
     interactions: { crossFilter: true, multiSelect: true, externalMode: "auto" },
     renderer: { showHeader: false, showRowCount: false, showStudioButton: true },
+    dataLoading: { mode: "adaptive" },
     security: { cssMode: "scoped", htmlMode: "sanitized", svgMode: "sanitized", showSanitizerWarnings: false },
     providers: defaultProviderConfig,
     fields: { aliases: {} },
@@ -35,8 +50,14 @@ export function parseConfig(text: string): { config?: HyperPbiConfig; errors: st
     const candidate = parsed.value as Partial<HyperPbiConfig>;
     if (candidate.version && candidate.version !== "1.0") return { errors: [`Unsupported configuration version: ${candidate.version}`] };
     const providers: ProviderConfiguration = { ...defaultConfig.providers, ...candidate.providers, basemap: { provider: candidate.providers?.basemap?.provider ?? defaultConfig.providers?.basemap?.provider ?? "none", enabled: candidate.providers?.basemap?.enabled ?? defaultConfig.providers?.basemap?.enabled ?? false, ...defaultConfig.providers?.basemap, ...candidate.providers?.basemap }, geocoder: { provider: candidate.providers?.geocoder?.provider ?? defaultConfig.providers?.geocoder?.provider ?? "none", enabled: candidate.providers?.geocoder?.enabled ?? defaultConfig.providers?.geocoder?.enabled ?? false, ...defaultConfig.providers?.geocoder, ...candidate.providers?.geocoder } };
-    const config: HyperPbiConfig = { ...defaultConfig, ...candidate, version: "1.0", bindings: { ...defaultConfig.bindings, ...candidate.bindings }, interactions: { ...defaultConfig.interactions, ...candidate.interactions }, renderer: { ...defaultConfig.renderer, ...candidate.renderer }, security: { ...defaultConfig.security, ...candidate.security }, fields:{...defaultConfig.fields,...candidate.fields,aliases:{...defaultConfig.fields?.aliases,...candidate.fields?.aliases}}, motion:{...defaultConfig.motion,...candidate.motion}, providers };
+    const config: HyperPbiConfig = { ...defaultConfig, ...candidate, version: "1.0", dataLoading: candidate.dataLoading, bindings: { ...defaultConfig.bindings, ...candidate.bindings }, interactions: { ...defaultConfig.interactions, ...candidate.interactions }, renderer: { ...defaultConfig.renderer, ...candidate.renderer }, security: { ...defaultConfig.security, ...candidate.security }, fields:{...defaultConfig.fields,...candidate.fields,aliases:{...defaultConfig.fields?.aliases,...candidate.fields?.aliases}}, motion:{...defaultConfig.motion,...candidate.motion}, providers };
     const errors = validateProviderConfig(config.providers);
+    const loading = config.dataLoading;
+    if (loading !== undefined) {
+        if (!loading || !["adaptive", "onDemand", "fullDataset"].includes(loading.mode)) errors.push("dataLoading.mode must be adaptive, onDemand, or fullDataset.");
+        if (loading?.maxLoadedRows !== undefined && (!Number.isSafeInteger(loading.maxLoadedRows) || loading.maxLoadedRows < 1)) errors.push("dataLoading.maxLoadedRows must be a positive integer. Omit it for unlimited loading.");
+        if (loading?.progressiveRendering !== undefined && typeof loading.progressiveRendering !== "boolean") errors.push("dataLoading.progressiveRendering must be a boolean.");
+    }
     if (config.renderer?.showDataLoadProgress !== undefined && typeof config.renderer.showDataLoadProgress !== "boolean") errors.push("renderer.showDataLoadProgress must be a boolean.");
     if (config.renderer?.profilePerformance !== undefined && typeof config.renderer.profilePerformance !== "boolean") errors.push("renderer.profilePerformance must be a boolean.");
     if (config.maps?.publishedMaps !== undefined && (!Array.isArray(config.maps.publishedMaps) || config.maps.publishedMaps.some(item => !item || typeof item.name !== "string" || typeof item.manifestUrl !== "string" || !/^https:\/\//i.test(item.manifestUrl)))) errors.push("maps.publishedMaps must contain named public HTTPS manifest URLs.");

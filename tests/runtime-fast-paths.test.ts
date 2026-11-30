@@ -8,6 +8,7 @@ import { parseDataView } from "../src/data/parseDataView";
 import { createComponentRowRouter } from "../src/interactions/componentInteraction";
 import type { InternalInteractionFilter } from "../src/interactions/interactionTypes";
 import { IncrementalData } from "../src/powerbi/IncrementalData";
+import { dashboardReducer, initialDashboardState } from "../src/render/stateStore";
 import { defaultRuntimeSettings } from "../src/runtime/runtimeSettings";
 
 describe("runtime fast paths", () => {
@@ -42,6 +43,25 @@ describe("runtime fast paths", () => {
         expect(resolveSourceRowIndicesForFilter("status", "=", "Open", rows)).toEqual([0, 2]);
         expect(resolveSourceRowIndicesForFilter("status", "=", "Open", incoming)).toEqual([1]);
         expect(scalarFilterKey("status", "in", Array(1))).toBeUndefined();
+    });
+
+    it("remaps visible selections by row key while retaining keys for undelivered windows", () => {
+        const state = {
+            ...initialDashboardState(),
+            selectedRows: [0, 1, 2],
+            selectedRowKeys: ["missing", "first", "later"],
+            componentSelectedRows: { records: [0, 1, 2] },
+            componentSelectedRowKeys: { records: ["missing", "first", "later"] },
+        };
+        const prefix = dashboardReducer(state, { type: "reconcileRowKeys", rowKeys: ["other", "first"], retainMissing: true });
+        expect(prefix.selectedRows).toEqual([1]);
+        expect(prefix.componentSelectedRows.records).toEqual([1]);
+        expect(prefix.selectedRowKeys).toBe(state.selectedRowKeys);
+        expect(prefix.componentSelectedRowKeys.records).toBe(state.componentSelectedRowKeys.records);
+        const complete = dashboardReducer(prefix, { type: "reconcileRowKeys", rowKeys: ["other", "first", "later"] });
+        expect(complete.selectedRows).toEqual([1, 2]);
+        expect(complete.componentSelectedRows.records).toEqual([1, 2]);
+        expect(complete.selectedRowKeys).toEqual(["first", "later"]);
     });
 
     it("defers lineage until requested and deduplicates source indices in original order", () => {

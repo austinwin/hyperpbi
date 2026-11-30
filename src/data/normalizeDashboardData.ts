@@ -110,6 +110,7 @@ export function appendDashboardRows(
     output: NormalizedDashboardData,
     offset: number,
     useHostRows = false,
+    end = input.count,
 ): void {
     const fields = dictionary.keys;
     const template = Object.fromEntries(fields.map(key => [key, null]));
@@ -117,7 +118,7 @@ export function appendDashboardRows(
     const packed = useHostRows && input.kind === "table" && fields.length >= 20
         ? readonlyRowFactory(fields, (values: powerbi.DataViewTableRow, _field, column) => normalizeValue(values[input.positions[column]]))
         : undefined;
-    for (let index = offset; index < input.count; index++) {
+    for (let index = offset; index < end; index++) {
         let row: DataRow;
         if (packed && input.kind === "table") {
             row = packed(input.rows[index]);

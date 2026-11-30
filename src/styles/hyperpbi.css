@@ -570,11 +570,11 @@
 .hp-dynamic-idle h3 { margin-top: 0; }
 .hp-table tr[tabindex="0"] { cursor: pointer; }
 
-.hp-dashboard-loading { min-height: 100%; }
 .hp-data-load-notice {
     display: flex;
     align-items: center;
     flex: 0 0 auto;
+    flex-wrap: wrap;
     gap: 8px;
     min-height: 30px;
     padding: 5px 10px;
@@ -584,7 +584,10 @@
     border-radius: 6px;
     font: 500 12px/1.4 "Segoe UI", Inter, sans-serif;
 }
-.hp-dashboard-loading > .hp-data-load-notice { margin: 8px; }
+.hp-data-load-notice button { flex: 0 0 auto; }
+.hp-data-scope { margin-bottom: 4px; }
+.hp-data-dependent-placeholder { display: grid; align-content: start; gap: 4px; padding: 8px; }
+.hp-data-scope, .hp-data-dependent-placeholder span { font-size: 11px; color: var(--hp-muted, #4b6077); }
 .hp-data-load-indicator {
     flex: 0 0 12px;
     height: 12px;

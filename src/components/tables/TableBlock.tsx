@@ -62,6 +62,7 @@ export function SimpleVirtualTable({ component }: { component: TableComponent })
     const sharedValue = policy.stateKey ? state.values[policy.stateKey] : undefined;
     const rows = getRowsForComponent(id);
     const [page, setPage] = useState(1);
+    const pendingPage = useRef<{ page: number; query?: number }>();
     const [sort, setSort] = useState<{ field: string; direction: "asc" | "desc" }>();
     const anonymousRowKeysRef = useRef(new WeakMap<object, string>());
     const anonymousRowKeySequenceRef = useRef(0);
@@ -119,7 +120,21 @@ export function SimpleVirtualTable({ component }: { component: TableComponent })
     const visible = prepared.slice(pageOffset + range.start, pageOffset + range.end);
 
     useEffect(() => setPage(current => Math.min(current, pages)), [pages]);
-    useEffect(() => { setPage(1); }, [needle, sort?.field, sort?.direction]);
+    useEffect(() => {
+        const pending = pendingPage.current;
+        if (!pending) return;
+        if (pending.query !== context.sourceQueryRevision) pendingPage.current = undefined;
+        else if (pages >= pending.page) {
+            pendingPage.current = undefined;
+            setPage(pending.page);
+        }
+    }, [pages, context.sourceQueryRevision]);
+    useEffect(() => { pendingPage.current = undefined; setPage(1); }, [needle, sort?.field, sort?.direction]);
+    const morePages = Boolean(context.loadMoreRows && displayedCount < maxRows);
+    const nextPage = () => {
+        if (currentPage < pages) setPage(currentPage + 1);
+        else if (context.loadMoreRows?.()) pendingPage.current = { page: currentPage + 1, query: context.sourceQueryRevision };
+    };
     useEffect(resetScroll, [currentPage, needle, sort?.field, sort?.direction]);
 
     const toggleSort = (field: string) =>
@@ -146,7 +161,8 @@ export function SimpleVirtualTable({ component }: { component: TableComponent })
     const exportedColumns = useMemo(() => tableExportColumns(columns, Object.fromEntries(Object.entries(data.fields).map(([field, definition]) => [field, definition.displayName]))), [columns, data.fields]);
     const runExport = (format: "csv" | "xlsx") => {
         const exportRows = rowsForTableExport(prepared, sourceRows, selectedExportIndices, exportScope);
-        downloadTableExport(format, exportConfig?.fileName ?? component.title ?? id, exportRows, exportedColumns);
+        const title = exportConfig?.fileName ?? component.title ?? id;
+        downloadTableExport(format, context.sourceReadiness === "partial" ? `${title}-loaded-rows` : title, exportRows, exportedColumns);
     };
     const toolbarVisible = (component.search ?? settings.table.search) || exportEnabled;
     const effectiveExportScope = exportScope === "selectedOrFiltered" ? selectedExportIndices.size ? "selected" : "filtered" : exportScope;
@@ -204,7 +220,7 @@ export function SimpleVirtualTable({ component }: { component: TableComponent })
             </table>
         </div> : component.slots?.empty ? <SlotRenderer component={component} name="empty" /> : <EmptyState title="No table data">Bind fields or clear active filters.</EmptyState>}
         {prepared.length > maxRows && <div class="hp-table-warning">Showing the first {maxRows.toLocaleString()} rows for performance.</div>}
-        {paginate && pages > 1 && <div class="hp-pagination"><button type="button" class="btn btn-sm" disabled={page <= 1} onClick={() => setPage(current => current - 1)}>Previous</button><span>Page {page} of {pages}</span><button type="button" class="btn btn-sm" disabled={page >= pages} onClick={() => setPage(current => current + 1)}>Next</button></div>}
+        {paginate && (pages > 1 || morePages) && <div class="hp-pagination"><button type="button" class="btn btn-sm" disabled={page <= 1} onClick={() => { pendingPage.current = undefined; setPage(current => current - 1); }}>Previous</button><span>Page {currentPage} of {pages}{context.sourceReadiness === "partial" ? " loaded" : ""}</span><button type="button" class="btn btn-sm" disabled={currentPage >= pages && !morePages} onClick={nextPage}>{currentPage >= pages && morePages ? "Load next page" : "Next"}</button></div>}
     </>;
 }
 

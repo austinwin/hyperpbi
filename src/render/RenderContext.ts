@@ -40,6 +40,9 @@ export interface RenderContextValue {
     executionMode?: "dashboard" | "fragment";
     remoteSourceHost?: "web" | "powerbi";
     data: NormalizedData;
+    sourceReadiness?: "ready" | "previewOnly" | "partial";
+    sourceQueryRevision?: number;
+    loadMoreRows?: () => boolean;
     rows: DataRow[];
     sourceRows: DataRow[];
     sourceRowKeys: string[];

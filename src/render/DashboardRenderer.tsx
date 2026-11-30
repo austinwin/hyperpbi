@@ -48,6 +48,37 @@ function sameRows(left: number[], right: number[]): boolean {
     return left === right || left.length === right.length && left.every((row, index) => row === right[index]);
 }
 
+const shellComponents = new Set([
+    "section", "leftPanel", "rightPanel", "grid", "flex", "toolbar", "split", "card", "tabs",
+    "accordion", "collapsible", "steps", "modal", "offcanvas", "dropdown", "popover",
+    "text", "markdown", "html", "divider", "spacer", "searchBox", "textInput", "numberInput",
+    "button", "buttonGroup", "toggle", "filterChips", "textarea", "checkbox", "inputGroup",
+    "icon", "iconButton", "avatar", "avatarGroup", "placeholder", "spinner",
+]);
+const recordComponents = new Set(["table", "dataGrid", "detailPanel"]);
+
+function needsCompleteData(component: DashboardComponent, context: RenderContextValue): boolean {
+    if (!context.sourceReadiness || context.sourceReadiness === "ready") return false;
+    let dataset = component.dataset;
+    const transformed = Boolean(dataset && dataset !== "powerbi");
+    const visited = new Set<string>();
+    while (dataset && !visited.has(dataset) && context.schema.data?.datasets?.[dataset]) {
+        visited.add(dataset);
+        dataset = context.schema.data.datasets[dataset].source;
+    }
+    if (dataset && dataset !== "powerbi" && !visited.has(dataset)) return false;
+    if (shellComponents.has(component.type) && !transformed) return false;
+    if (context.sourceReadiness !== "partial" || transformed) return true;
+    if (!recordComponents.has(component.type)) {
+        return !(component.type === "svgMarkup" && "svg" in component && !component.svg?.includes("{{") && component.svgBinding?.mode !== "data");
+    }
+    const calculatedFields = context.schema.calculations?.fields;
+    if (!calculatedFields?.length) return false;
+    if (component.type !== "table" || !("columns" in component) || !Array.isArray(component.columns) || !component.columns.length) return true;
+    const columns = new Set(component.columns.map(column => typeof column === "string" ? column : column.field));
+    return calculatedFields.some(field => columns.has(field.key));
+}
+
 /** Leaf boundaries opt in when all fields read during render are known.
  * Containers and context-dependent authored extensions keep full context. */
 function sameNode(previous: NodeProps, next: NodeProps): boolean {
@@ -55,6 +86,10 @@ function sameNode(previous: NodeProps, next: NodeProps): boolean {
     const before = previous.context;
     if (previous.component !== component || previous.index !== index) return false;
     if (before === context) return true;
+    const waiting = needsCompleteData(component, context);
+    const wasWaiting = needsCompleteData(component, before);
+    if (waiting || wasWaiting) return waiting === wasWaiting;
+    if (before.sourceReadiness !== context.sourceReadiness || component.type === "table" && (before.loadMoreRows !== context.loadMoreRows || before.sourceQueryRevision !== context.sourceQueryRevision)) return false;
     const chart = isChartComponent(component.type);
     const display = isDataDisplayComponent(component.type) && component.type !== "detailPanel";
     const table = component.type === "table";
@@ -158,6 +193,13 @@ const DashboardNode = memo(function DashboardNode({ component, index, context }:
         const { schema, config } = context;
         const componentId = component.id ?? `${component.type}-${index}`;
         const authoringOwnerId = context.ownerByRuntimeId?.[componentId] ?? componentId;
+        if (needsCompleteData(component, context)) {
+            return <div class={`hp-component hp-component-${component.type} hp-data-dependent-placeholder`} data-hp-id={componentId}
+                style={{ "--hp-span": component.span ?? 12 }}>
+                {component.title && <strong>{component.title}</strong>}
+                <span>Awaiting complete data</span>
+            </div>;
+        }
         const datasetResult=component.dataset?context.datasets?.get(component.dataset):undefined;
         const fragmentDatasetRoot = context.executionMode === "fragment" && datasetResult?.sourceId
             ? context.datasets?.get(datasetResult.sourceId)?.data : undefined;
@@ -165,6 +207,7 @@ const DashboardNode = memo(function DashboardNode({ component, index, context }:
         const hasPowerBiLineage = datasetResult?.sourceId === "powerbi";
         const componentContext: RenderContextValue = datasetResult ? {
             ...context,
+            loadMoreRows: component.dataset === "powerbi" ? context.loadMoreRows : undefined,
             data: datasetResult.data,
             rows: datasetResult.data.rows,
             sourceRows: datasetResult.data.rows,
@@ -286,6 +329,8 @@ const componentClasses = [
         >
             <style>{scoped.css}</style>
             <RenderContext.Provider value={componentContext}>
+                {context.sourceReadiness === "partial" && recordComponents.has(component.type) &&
+                    (!component.dataset || component.dataset === "powerbi") && <div class="hp-data-scope">Loaded rows only</div>}
                 <SlotRenderer component={component} name="header" />
                 <SlotRenderer component={component} name="subheader" />
                 <SlotRenderer component={component} name="actions" />

@@ -19,3 +19,32 @@ describe("Runtime Config GUI",()=>{
     it("keeps GUI state unchanged when JSON is invalid",()=>{const changed=vi.fn();const host=document.createElement("div");act(()=>render(<Harness changed={changed}/>,host));const textarea=host.querySelector('textarea[aria-label="Advanced runtime configuration JSON"]') as HTMLTextAreaElement;act(()=>{textarea.value="{bad";textarea.dispatchEvent(new Event("input",{bubbles:true}));});act(()=>click(host,"Apply JSON"));const header=Array.from(host.querySelectorAll("label")).find(item=>item.textContent?.includes("Show dashboard header"))?.querySelector("input") as HTMLInputElement;expect(header.checked).toBe(false);expect(host.textContent).toContain("GUI values are unchanged");expect(changed).not.toHaveBeenCalled();});
     it("round-trips renderer, security, providers, bindings, and ArcGIS options",()=>{const normalized=normalizeRuntimeConfig(defaultConfigJson).config!;const form=runtimeConfigToForm(normalized);const result=formToRuntimeConfig({...form,showHeader:true,cssMode:"trusted",packageMode:"maps",geocoderProvider:"arcgis",geocoderEnabled:true,endpoint:"https://example.test/GeocodeServer",minScore:91,token:"token",countryCode:"USA",category:"Address",map:{address:"status",tooltip:["status"],details:["status"]}},normalized);expect(runtimeConfigToForm(result)).toMatchObject({showHeader:true,cssMode:"trusted",packageMode:"maps",geocoderProvider:"arcgis",geocoderEnabled:true,minScore:91,token:"token",countryCode:"USA",category:"Address",map:{address:"status",tooltip:["status"],details:["status"]}});});
 });
+
+describe("Data Loading compatibility", () => {
+    it("defaults new reports to Adaptive and preserves Full Dataset for saved configurations without a loading mode", () => {
+        expect(runtimeConfigToForm(parseConfig(defaultConfigJson).config!).loadingMode).toBe("adaptive");
+        const legacy = parseConfig('{"version":"1.0"}').config!;
+        const form = runtimeConfigToForm(legacy);
+        expect(form).toMatchObject({ loadingMode: "fullDataset", progressiveRendering: false });
+        expect(runtimeConfigToForm(formToRuntimeConfig({ ...form, showHeader: true }, legacy))).toMatchObject({ loadingMode: "fullDataset", progressiveRendering: false });
+    });
+
+    it("validates the loading policy without imposing a visual row ceiling", () => {
+        expect(parseConfig('{"dataLoading":{"mode":"onDemand","maxLoadedRows":1048576,"progressiveRendering":true}}').errors).toEqual([]);
+        expect(parseConfig('{"dataLoading":{"mode":"other","maxLoadedRows":0,"progressiveRendering":"yes"}}').errors).toHaveLength(3);
+    });
+
+    it("applies the mode and row limit directly from the GUI", () => {
+        const changed = vi.fn();
+        const host = document.createElement("div");
+        act(() => render(<Harness changed={changed} />, host));
+        const select = Array.from(host.querySelectorAll("label")).find(label => label.textContent?.startsWith("Loading mode"))!.querySelector("select")!;
+        const input = host.querySelector<HTMLInputElement>('input[placeholder="Unlimited"]')!;
+        act(() => { select.value = "onDemand"; select.dispatchEvent(new Event("input", { bubbles: true })); });
+        expect(parseConfig(changed.mock.lastCall?.[0]).config?.dataLoading?.mode).toBe("onDemand");
+        act(() => { input.value = "50001"; input.dispatchEvent(new Event("change", { bubbles: true })); });
+        expect(parseConfig(changed.mock.lastCall?.[0]).config?.dataLoading).toMatchObject({ mode: "onDemand", maxLoadedRows: 50_001, progressiveRendering: true });
+        act(() => { input.value = ""; input.dispatchEvent(new Event("change", { bubbles: true })); });
+        expect(parseConfig(changed.mock.lastCall?.[0]).config?.dataLoading?.maxLoadedRows).toBeUndefined();
+    });
+});
