@@ -1,148 +1,95 @@
 {
   "schemaVersion": 1,
-  "releaseVersion": "1.0.6",
-  "powerBiVersion": "1.0.6.0",
+  "releaseVersion": "1.7.0",
+  "powerBiVersion": "1.7.0.0",
   "activeComponents": 85,
-  "sourceRevision": "899d6ece0652e689f37329bde5c6313f26c2dbcc",
-  "baselineRevision": "a3d8c0ebad538504af3309192eb23645d9641743",
-  "builtAt": "2026-11-25T21:59:24.439Z",
+  "sourceRevision": "597394b1b3a64d20f95b64c832e624de8f8402dd",
+  "baselineRevision": "42c6d9bdbace0932b295632ce03d47d57a0836f6",
+  "builtAt": "2026-11-30T00:40:33.637693+00:00",
   "verification": {
-    "unitTests": 913,
-    "runtimeBrowserTests": 68,
+    "unitTests": 939,
+    "unitFiles": 180,
+    "runtimeBrowserTests": 69,
+    "runtimeBrowserRecheckTests": 6,
     "playgroundBrowserTests": 15,
-    "packagedVisualBrowserTests": 9,
-    "syntheticLargeDataCases": 12,
-    "denseComponentCases": 5,
-    "packageCapabilities": "passed",
-    "windowsPowerBiDesktop": "pending",
-    "steps": [
-      {
-        "name": "types:runtime",
-        "exitCode": 0
-      },
-      {
-        "name": "types:web",
-        "exitCode": 0
-      },
-      {
-        "name": "types:playground",
-        "exitCode": 0
-      },
-      {
-        "name": "lint",
-        "exitCode": 0
-      },
-      {
-        "name": "unit",
-        "exitCode": 0
-      },
-      {
-        "name": "docs",
-        "exitCode": 0
-      },
-      {
-        "name": "content",
-        "exitCode": 0
-      },
-      {
-        "name": "browser:runtime",
-        "exitCode": 0
-      },
-      {
-        "name": "browser:playground",
-        "exitCode": 0
-      },
-      {
-        "name": "build:playground",
-        "exitCode": 0
-      },
-      {
-        "name": "build:website-worker",
-        "exitCode": 0
-      },
-      {
-        "name": "package:core",
-        "exitCode": 0
-      },
-      {
-        "name": "package:maps",
-        "exitCode": 0
-      },
-      {
-        "name": "package:capabilities",
-        "exitCode": 0
-      },
-      {
-        "name": "browser:packaged-visuals",
-        "exitCode": 0
-      },
-      {
-        "name": "benchmark:powerbi",
-        "exitCode": 0
-      },
-      {
-        "name": "benchmark:dense-runtime",
-        "exitCode": 0
-      }
-    ]
-  },
-  "packageSizes": {
-    "core": {
-      "before": 2283127,
-      "after": 2289903,
-      "increase": 6776
-    },
-    "maps": {
-      "before": 2284066,
-      "after": 2290913,
-      "increase": 6847
+    "packagedVisualBrowserTests": 14,
+    "optionalBaselineComparisonsSkipped": 1,
+    "typeChecks": [
+      "runtime",
+      "web runtime",
+      "web application",
+      "Playground"
+    ],
+    "lint": "passed",
+    "documentation": "passed",
+    "productionBuilds": [
+      "Core PBIVIZ",
+      "Maps PBIVIZ",
+      "Playground",
+      "web runtime",
+      "Next.js",
+      "OpenNext Worker with dry-run packaging"
+    ],
+    "packageVersionAndImplementation": "passed",
+    "windowsPowerBiDesktop": {
+      "edition": "Core",
+      "version": "1.7.0.0",
+      "import": "passed",
+      "welcome": "passed",
+      "nativeRowsWithWorkOrderId": 249515,
+      "relatedTableFields": 2,
+      "studioWhileLoading": "passed",
+      "initialHostFailure": "QuerySystemError: not enough memory",
+      "fullOriginalBindingQuery": "not certified; host resource limits remain",
+      "relatedTableQuery": "HOST_TIMEOUT after 30,000 rows; both fields synchronized; analytics paused",
+      "nativeRetry": "Host refresh requested; no replacement query delivered within 60 seconds; HOST_TIMEOUT reported."
     }
   },
   "artifacts": [
     {
-      "path": "apps/playground/dist/assets/GLTFLoader-7QOjtVdV.js",
-      "bytes": 47171,
-      "sha256": "4c532c49bdb6212b7e5e973469adb861b2391db833623ed1874cc5803e5e1565"
-    },
-    {
-      "path": "apps/playground/dist/assets/GLTFLoader-7QOjtVdV.js.map",
-      "bytes": 251630,
-      "sha256": "7dc2953809e043f2903d1c879d1e3e472d74e24ad22f58157677ef593e6581d1"
-    },
-    {
-      "path": "apps/playground/dist/assets/charts-DtYNkKxi.js",
+      "path": "apps/playground/dist/assets/charts-DHi2Ytw7.js",
       "bytes": 1083831,
-      "sha256": "776a4190b39c4b4c7a2f5a58a153e82c4e856e771382e66b7763d5d804c6bd4b"
+      "sha256": "993aaa71af3223e07906babe900e788d5b3c677c3def62b04739cf2e5585d3ee"
     },
     {
-      "path": "apps/playground/dist/assets/charts-DtYNkKxi.js.map",
+      "path": "apps/playground/dist/assets/charts-DHi2Ytw7.js.map",
       "bytes": 6327600,
-      "sha256": "a371fcaa892f6f347e0c659da38c8cabd13530e9b811e75724fdf869d84478c7"
+      "sha256": "149c9db1f302097a37415e0955daae098f39c6db1a05a1bca069d9748c36288b"
     },
     {
-      "path": "apps/playground/dist/assets/fileParser.worker-CLDf5wpr.js",
-      "bytes": 382042,
-      "sha256": "19a651868521530f511bc192da1f3caf779bae50ae15a0c1435972d2ced3bdc8"
+      "path": "apps/playground/dist/assets/fileParser.worker-DvcMietI.js",
+      "bytes": 382749,
+      "sha256": "fb36cc6b04fe3e62d6720ee5aebe8932279dc6009943d1c037a1b489e235eb0c"
     },
     {
-      "path": "apps/playground/dist/assets/fileParser.worker-CLDf5wpr.js.map",
-      "bytes": 1773926,
-      "sha256": "a642bf756576cfd296af9873663d1216b5aa9e4244bce6f314e197218771024b"
+      "path": "apps/playground/dist/assets/fileParser.worker-DvcMietI.js.map",
+      "bytes": 1783907,
+      "sha256": "e2b4b1db5f3a7edd973bab321a325f89f17a50e8bfd140b6e7b73df479f93293"
     },
     {
-      "path": "apps/playground/dist/assets/index-BhIa9stq.css",
-      "bytes": 833555,
-      "sha256": "3456a1b480f0e9a9364c848dd44932bf0b9ffb6d943600340536ceb1f0ce979b"
+      "path": "apps/playground/dist/assets/GLTFLoader-DToqvyL7.js",
+      "bytes": 47171,
+      "sha256": "ff19703442e5ab3cc18d0bce5b52622d1b88831d8ada416c76811abd5c36e7e3"
     },
     {
-      "path": "apps/playground/dist/assets/index-DUpIiyrt.js",
-      "bytes": 2212724,
-      "sha256": "275c9372056ce23fefe30293cc7cf9b4dc1386fc5452e59081b9dfbb4507f2ed"
+      "path": "apps/playground/dist/assets/GLTFLoader-DToqvyL7.js.map",
+      "bytes": 251630,
+      "sha256": "3d76cceb9c7ad04a5eb948b7f06945e8713efa9b81e9e1aa062e140e071c3360"
     },
     {
-      "path": "apps/playground/dist/assets/index-DUpIiyrt.js.map",
-      "bytes": 7431410,
-      "sha256": "023f26101230b2f8c747c178d7c92039842a7e0697e832ab32021cf021ff8c90"
+      "path": "apps/playground/dist/assets/index-B_SUGM4f.css",
+      "bytes": 831075,
+      "sha256": "673f508caf19186e6aafe7d68b413f34154a897fb8a297340a89b5f93d6f733a"
+    },
+    {
+      "path": "apps/playground/dist/assets/index-BwGJxduD.js",
+      "bytes": 2249620,
+      "sha256": "3f75e97e9c1026d1a956ea9590b4d556a86ea612346ef64d44a74b6dff216934"
+    },
+    {
+      "path": "apps/playground/dist/assets/index-BwGJxduD.js.map",
+      "bytes": 7594334,
+      "sha256": "096212033901e84f571c0f652e2827edf52c8bac0960ef5499dd11bd2b720cba"
     },
     {
       "path": "apps/playground/dist/assets/maps-DMH1-Xw5.js",
@@ -215,14 +162,14 @@
       "sha256": "cd13b39a9961500aba97ee929ab43f8e79a77a51b0fd9e66b1291fd47f05ba58"
     },
     {
-      "path": "apps/playground/dist/assets/sceneRuntime-DNiUCLTm.js",
+      "path": "apps/playground/dist/assets/sceneRuntime-CmRhOw1F.js",
       "bytes": 636148,
-      "sha256": "0e47c6c6e26dc189185d8ddbe82be6f40eef73a3fc354b3d78436d439b90b0eb"
+      "sha256": "572c294b5c806b510e048d4b94e35cd1fee8896dae9453d49d00de451545c2ec"
     },
     {
-      "path": "apps/playground/dist/assets/sceneRuntime-DNiUCLTm.js.map",
+      "path": "apps/playground/dist/assets/sceneRuntime-CmRhOw1F.js.map",
       "bytes": 3081123,
-      "sha256": "831b08f021e286190ade435f5375c4ba08a4755616e0c9e25cd40a1ecfb45220"
+      "sha256": "4e77366e388ba48476e090ac3c97faf9b490494bfda2c699924c45f0ccdcf952"
     },
     {
       "path": "apps/playground/dist/assets/spreadsheet-BW32yMZ9.js",
@@ -237,47 +184,37 @@
     {
       "path": "apps/playground/dist/index.html",
       "bytes": 816,
-      "sha256": "eda9e42b626f98f81635e14fe077bec9e5bb618fa713102ed490ceff5de583be"
+      "sha256": "60674d0f7c471a6835511fdd43bff21d7853dd2ce4023821cad354f432c738e2"
     },
     {
-      "path": "apps/web/public/images/groundwater-supply-distribution.webp",
-      "bytes": 31156,
-      "sha256": "8a71fff573b0873375862a0885e633be5031f78b5f48fa54444557e341b02cfb"
+      "path": "apps/web/public/runtime/assets/fileParser.worker-C7WcxevG.js",
+      "bytes": 619427,
+      "sha256": "62c401cbdee0b6be984c53bbf6f0159e63f747b0c284b0cc842c85d28b36de3a"
     },
     {
-      "path": "apps/web/public/images/pump-station-monitoring.webp",
-      "bytes": 23214,
-      "sha256": "c1cf56216f29b670b29a255b7a8a1aca7db172d4dc058dfcc2d6a16ebb5de4d7"
-    },
-    {
-      "path": "apps/web/public/runtime/GLTFLoader-Bw6f0xcI.mjs",
-      "bytes": 69208,
-      "sha256": "b2d39cadefc782cc30eb874dcdaab9ff8de3fe96475b076b9149469a550c6cf3"
-    },
-    {
-      "path": "apps/web/public/runtime/assets/fileParser.worker-DlgPI3_3.js",
-      "bytes": 618383,
-      "sha256": "bcee9f1ce11abfddd1dee160112fd572d50cf3c1135c6396ddb96aea75ff1158"
-    },
-    {
-      "path": "apps/web/public/runtime/charts-B4Rh9tRM.mjs",
+      "path": "apps/web/public/runtime/charts-BrMX1big.mjs",
       "bytes": 1587520,
-      "sha256": "36b2b52450a8fbca75e24f44466045f885da5c663b5680b4b738ca03d497ae7e"
+      "sha256": "ae391910599a76588e958165f0b4d840af4f1c1522c6fd1ca73527ec7c1e5874"
+    },
+    {
+      "path": "apps/web/public/runtime/GLTFLoader-DkDXXWtb.mjs",
+      "bytes": 69208,
+      "sha256": "bc63b0909dc5c634dd3925459a07f5e3607ded10c5352687481b1c90d1f171aa"
     },
     {
       "path": "apps/web/public/runtime/hyperpbi-island.css",
-      "bytes": 1034544,
-      "sha256": "0ac06cbb71f1457e54cd1d41e25b770ec4b66363b46654abd430a7b8f29f6d72"
+      "bytes": 1031443,
+      "sha256": "c2f3d633ec49dbd56b8ad2481ea0432d04e5becc0ff81abbdb0af88e7c1d547e"
     },
     {
       "path": "apps/web/public/runtime/hyperpbi-island.js",
       "bytes": 168,
-      "sha256": "13fa2ca6e70208c56cc38a10e9aaa3e0364d96c874e338c407e5b2d326baf657"
+      "sha256": "2afb034dfd72b6305c8fe16df1ecdcab48b35a0617b723647acb14c99c0e29dd"
     },
     {
-      "path": "apps/web/public/runtime/index-B6ILhold.mjs",
-      "bytes": 3147088,
-      "sha256": "effe7958c78a0834c6384827eec341a785a204c1305f1e835700954cd814ce62"
+      "path": "apps/web/public/runtime/index-B-0jKMKu.mjs",
+      "bytes": 3197208,
+      "sha256": "bf7ebbc36fec3fc5bc88c0f1f527d86f1b922185b93f537c8d8622b5d206b8c1"
     },
     {
       "path": "apps/web/public/runtime/maps-CWfhSxLk.mjs",
@@ -290,9 +227,9 @@
       "sha256": "4ee12373a3033519316fdd445a2ac618906e75a9af183ef71a6594e5c970fd1d"
     },
     {
-      "path": "apps/web/public/runtime/sceneRuntime-BRlm3aJ8.mjs",
+      "path": "apps/web/public/runtime/sceneRuntime-B0W6IOc8.mjs",
       "bytes": 1066795,
-      "sha256": "c757a626fea30e02f648cfe8eed920bfb51f416880dfd4feccf4c44310744f8f"
+      "sha256": "656808ffe0c6322946b9479e1ec20283f2d11dd0b51da6d44703898938d12dda"
     },
     {
       "path": "apps/web/public/runtime/spreadsheet-BHMLTf8C.mjs",
@@ -301,8 +238,23 @@
     },
     {
       "path": "dist/hyperpbi-web-sites.zip",
-      "bytes": 27457659,
-      "sha256": "7fb591af304deb7c015cd8457350f64304301fbc1be49426379b713f7e123365"
+      "bytes": 27840227,
+      "sha256": "9406be5628a1fba3eca0a180ba2b3e4e76d35a8034a85ca450dae94023bdc005"
+    },
+    {
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.7.0.0-core.pbiviz",
+      "bytes": 2294755,
+      "sha256": "5e89a04168d7638e8fb254aa8ffc22ebfa30a913ddafd66037e8e1ba40d0dafe"
+    },
+    {
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.7.0.0-maps.pbiviz",
+      "bytes": 2295784,
+      "sha256": "af5a7245620dcc4f1f401493e5bc7ee3b331888fd1a2d35926fee011d7bed905"
+    },
+    {
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.7.0.0.pbiviz",
+      "bytes": 2295784,
+      "sha256": "af5a7245620dcc4f1f401493e5bc7ee3b331888fd1a2d35926fee011d7bed905"
     },
     {
       "path": "dist/package-capability-profiles.json",
@@ -312,45 +264,13 @@
     {
       "path": "dist/package.json",
       "bytes": 649,
-      "sha256": "96c970aec6e6fb510837a811d00573cee9c27c07d8c9b26ed053a2c93e3a5a18"
-    },
-    {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.0.6.1-core.pbiviz",
-      "bytes": 2292084,
-      "sha256": "2395a72958526e9221b40985b9c065250999127620c445a5ec0865d4a5c87406"
-    },
-    {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.0.6.1-maps.pbiviz",
-      "bytes": 2293094,
-      "sha256": "b7675f24e59563e02d80525014befb9e73940d3ffbe0de62a3c1e64e206877a2"
-    },
-    {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.0.6.1.pbiviz",
-      "bytes": 2293094,
-      "sha256": "b7675f24e59563e02d80525014befb9e73940d3ffbe0de62a3c1e64e206877a2"
+      "sha256": "1681647286079e092933615941eb1f45992cc5da89be38853cffc3dde79ac79a"
     }
   ],
+  "sourceTree": "c93d5848b11b8082ef28d555817f47f6dcb3a7cf",
   "webDistribution": {
-    "releaseVersion": "1.0.3",
-    "sourceRevision": "fabf37960af0a55e1b173127104ddf32e38b840a",
-    "builtAt": "2026-11-12T17:11:02.989Z"
-  },
-  "mainBranchPowerBiBuild": {
-    "powerBiVersion": "1.0.6.1",
-    "sourceRevision": "126f7d1a63272edcf321128785914e4ccc7fa2e4",
-    "baselineRevision": "77facc6160a8d37fdd45f4518b4252436874c458",
-    "packagedAt": "2026-11-25T23:01:00.351Z",
-    "verification": {
-      "full": "passed",
-      "unitTests": 918,
-      "runtimeBrowserTests": 69,
-      "playgroundBrowserTests": 15,
-      "packagedVisualBrowserTests": 9,
-      "packagedStressTests": 15,
-      "packagedStressDataCases": 12,
-      "mixedDashboardBenchmarkCases": 3,
-      "packageCapabilities": "passed",
-      "windowsPowerBiDesktop": "pending"
-    }
+    "releaseVersion": "1.7.0",
+    "sourceRevision": "597394b1b3a64d20f95b64c832e624de8f8402dd",
+    "builtAt": "2026-11-30T00:40:33.637693+00:00"
   }
 }

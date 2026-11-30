@@ -61,9 +61,9 @@ const tabsSpecification = JSON.stringify({
     ],
 });
 
-async function mountVisual(page: Page, width: number, { directory = "dist", hostLatency = 0 } = {}) {
-    const archive = (await readdir(directory)).find(name => name.endsWith("-core.pbiviz"));
-    if (!archive) throw new Error("Build the Core PBIVIZ first.");
+async function mountVisual(page: Page, width: number, { directory = "dist", hostLatency = 0, profile = "core" } = {}) {
+    const archive = (await readdir(directory)).find(name => name.endsWith(`-${profile}.pbiviz`));
+    if (!archive) throw new Error(`Build the ${profile} PBIVIZ first.`);
     const entries = await readZipEntries(`${directory}/${archive}`);
     const manifest = JSON.parse([...entries].find(([path]) => path.endsWith(".pbiviz.json"))![1].toString("utf8"));
     const windowRows: number = manifest.capabilities.dataViewMappings[0].table.rows.dataReductionAlgorithm.window.count;
@@ -195,9 +195,9 @@ async function deliverLifecycle(page: Page, { fields = 19, count = 2, more = fal
     }, { fields, count, more, operation, metadataOnly, studio, specification: lifecycleSpec, configuration: defaultConfigJson });
 }
 
-test("packaged query lifecycle synchronizes metadata, ignores stale segments and preserves Studio drafts", async ({ page }) => {
+for (const profile of ["core", "maps"]) test(`packaged ${profile} query lifecycle synchronizes metadata, ignores stale segments and preserves Studio drafts`, async ({ page }) => {
     const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
-    await mountVisual(page, 8);
+    await mountVisual(page, 8, { profile });
     await page.evaluate(() => { window.hpWorkload.hold = true; });
     await refresh(page, 100_003, lifecycleSpec);
     await expect.poll(() => page.evaluate(() => window.hpWorkload.requests)).toBe(1);
@@ -414,7 +414,8 @@ test("packaged welcome identifies the build and saved progress can be hidden", a
 
     await refresh(page, 54_990, tabsSpecification, 0);
     await expect(page.getByRole("alert")).toContainText("Incomplete data");
-    await expect(total).toHaveText(countText(windowRows));
+    await expect(total).toHaveCount(0);
+    await expect(page.getByRole("alert")).toContainText("HOST_FETCH_REJECTED");
 });
 
 const baselineDirectory = process.env.HYPERPBI_BASELINE_PACKAGE_DIR;

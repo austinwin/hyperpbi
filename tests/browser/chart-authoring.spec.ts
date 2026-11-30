@@ -19,7 +19,10 @@ test("visual chart controls configure secondary axes, dates, precision, live pre
     await panel.getByLabel("Chart axis",{exact:true}).selectOption("xAxis:0");await panel.getByLabel("Date format",{exact:true}).selectOption("iso");
     await expect.poll(()=>page.evaluate(()=>window.chartAuthoring.option().yAxis[0].axisLabel.formatter(53.126))).toBe("53.13");
     await expect.poll(()=>page.evaluate(()=>window.chartAuthoring.option().xAxis[0].axisLabel.formatter("2026-11-06"))).toBe("2026-11-06");
-    if(process.platform==="win32")await expect(page).toHaveScreenshot("advanced-chart-axes.png",{animations:"disabled"});
+    if(process.platform==="win32"){
+        await panel.getByLabel("Date format",{exact:true}).focus();
+        await expect(page).toHaveScreenshot("advanced-chart-axes.png",{animations:"disabled"});
+    }
     await page.getByRole("button",{name:"Save & return",exact:true}).click();await expect.poll(()=>page.evaluate(()=>window.chartAuthoring.saved.length)).toBeGreaterThan(0);
     await page.goto("/tests/browser/chart-authoring.html?saved=1");await expect.poll(()=>page.evaluate(()=>window.chartAuthoring.option()?.series.length)).toBe(2);
     await page.getByLabel("Report date slicer",{exact:true}).selectOption("2026-11");await expect.poll(()=>page.evaluate(()=>window.chartAuthoring.option().xAxis[0].data.length)).toBe(14);

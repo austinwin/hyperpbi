@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0 — Field synchronization and reliable Power BI ingestion
+## 1.7.0 â€” Field synchronization and reliable Power BI ingestion
 
 - Synchronize all delivered field metadata before row completion, map physical result positions explicitly, and preserve collision keys across binding changes.
 - Remove the Values field-count ceiling; retain the host-supported 30,000-row window and consume every continuation.
