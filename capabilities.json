@@ -47,7 +47,7 @@
     }
   },
   "dataViewMappings": [{
-    "conditions": [{ "values": { "max": 50 } }],
+    "conditions": [{ "values": { "min": 1 } }],
     "table": {
       "rows": {
         "select": [{ "for": { "in": "values" } }],

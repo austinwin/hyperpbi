@@ -5,7 +5,7 @@ import { DataRow, NormalizedField, Primitive } from "./normalizeData";
 
 export interface NormalizedDashboardData { fields: Record<string, NormalizedField>; rows: DataRow[]; rowKeys: string[]; schemaFromField?: string; }
 
-function normalizeValue(value: powerbi.PrimitiveValue): Primitive {
+function normalizeValue(value: powerbi.PrimitiveValue | undefined): Primitive {
     if (value == null) return null;
     if (value instanceof Date) return value;
     if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return value;
@@ -14,16 +14,44 @@ function normalizeValue(value: powerbi.PrimitiveValue): Primitive {
 
 export function dataViewRows(dataView?: powerbi.DataView) {
     const table = dataView?.table;
-    if (table?.columns?.length) {
+    if (table) {
         const rows = table.rows ?? [];
-        return { kind: "table", columns: table.columns, count: rows.length, rows, value: (row: number, column: number) => rows[row][column] } as const;
+        const physical = table.columns ?? [];
+        const { columns, positions } = reconcileColumns(dataView?.metadata.columns ?? [], physical);
+        return { kind: "table", columns, positions, missingColumns: positions.some(position => position < 0), count: rows.length, rows,
+            value: (row: number, column: number) => positions[column] < 0 ? undefined : rows[row]?.[positions[column]] } as const;
     }
     const categorical = dataView?.categorical;
     const categories = categorical?.categories ?? [];
     const measures = Array.from(categorical?.values ?? []);
-    const columns = [...categories, ...measures].map(item => item.source);
+    const physical = [...categories, ...measures].map(item => item.source);
+    const { columns, positions } = reconcileColumns(dataView?.metadata.columns ?? [], physical);
     const values = [...categories, ...measures].map(item => item.values);
-    return { kind: "categorical", columns, count: values.reduce((count, column) => Math.max(count, column.length), 0), value: (row: number, column: number) => values[column]?.[row] } as const;
+    return { kind: "categorical", columns, positions, missingColumns: positions.some(position => position < 0), count: values.reduce((count, column) => Math.max(count, column.length), 0), value: (row: number, column: number) => values[positions[column]]?.[row] } as const;
+}
+
+/** Metadata is available before row delivery, and is not necessarily in the
+ * physical table order. Never use a metadata ordinal as a cell ordinal. */
+function reconcileColumns(metadata: powerbi.DataViewMetadataColumn[], physical: powerbi.DataViewMetadataColumn[]) {
+    const columns = metadata.length ? metadata.map(column => ({ ...column })) : physical.map(column => ({ ...column }));
+    const used = new Set<number>();
+    const positions = columns.map(column => {
+        const position = physical.findIndex((candidate, index) => !used.has(index) && (
+            column.queryName ? candidate.queryName === column.queryName
+                : candidate.queryName === undefined && (column.index !== undefined && candidate.index !== undefined
+                    ? column.index === candidate.index : column.displayName === candidate.displayName)
+        ));
+        if (position >= 0) {
+            used.add(position);
+            Object.assign(column, { ...physical[position], ...column });
+        }
+        return position;
+    });
+    // Some hosts omit a physical column from metadata. It is still real metadata.
+    physical.forEach((column, index) => {
+        if (!used.has(index)) { columns.push(column); positions.push(index); }
+    });
+    return { columns, positions };
 }
 
 type FieldDictionary = ReturnType<typeof buildFieldDictionary>;
@@ -51,8 +79,8 @@ export class DashboardRowKeys {
         return this.fingerprint();
     }
 
-    nextTableRow(row: powerbi.DataViewTableRow): string {
-        for (let index = 0; index < this.positions.length; index++) this.values[index] = normalizeValue(row[this.positions[index]]);
+    nextTableRow(row: powerbi.DataViewTableRow, positions: readonly number[]): string {
+        for (let index = 0; index < this.positions.length; index++) this.values[index] = normalizeValue(row[positions[this.positions[index]]]);
         return this.fingerprint();
     }
 
@@ -87,7 +115,7 @@ export function appendDashboardRows(
     const template = Object.fromEntries(fields.map(key => [key, null]));
     const schemaKey = fields.find(key => dictionary.fields[key].type === "schema");
     const packed = useHostRows && input.kind === "table" && fields.length >= 20
-        ? readonlyRowFactory(fields, (values: powerbi.DataViewTableRow, _field, column) => normalizeValue(values[column]))
+        ? readonlyRowFactory(fields, (values: powerbi.DataViewTableRow, _field, column) => normalizeValue(values[input.positions[column]]))
         : undefined;
     for (let index = offset; index < input.count; index++) {
         let row: DataRow;
@@ -98,7 +126,7 @@ export function appendDashboardRows(
             for (let column = 0; column < fields.length; column++) row[fields[column]] = normalizeValue(input.value(index, column));
         }
         output.rows.push(row);
-        output.rowKeys.push(input.kind === "table" ? keys.nextTableRow(input.rows[index]) : keys.next(row));
+        output.rowKeys.push(input.kind === "table" ? keys.nextTableRow(input.rows[index], input.positions) : keys.next(row));
         if (schemaKey && !output.schemaFromField && row[schemaKey]) output.schemaFromField = String(row[schemaKey]);
     }
 }

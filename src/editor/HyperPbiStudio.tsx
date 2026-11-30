@@ -198,8 +198,10 @@ export function HyperPbiStudio({
   webAccessAvailable = false,
   providerAccess,
   remoteSourceHost = "web",
+  onRetryData,
 }: {
   instanceId: string;
+  onRetryData?: () => void;
   data: NormalizedData;
   dataWorkspace?: DataWorkspace;
   settings: RuntimeSettings;
@@ -273,6 +275,7 @@ export function HyperPbiStudio({
   const [issueSource, setIssueSource] = useState<{
     specification: string;
     configuration: string;
+    fields: NormalizedData["fields"];
   }>();
   const [publishedPreview, setPreview] = useState<{
     schema: HyperPbiSchema;
@@ -306,7 +309,7 @@ export function HyperPbiStudio({
     () => validateAuthoringData(specification, configuration, data, dataWorkspace),
     [specification, configuration, data.fields, dataWorkspace],
   );
-  const loadingPowerBiData = remoteSourceHost === "powerbi" && data.loadStatus?.completeness === "loading";
+  const loadingPowerBiData = remoteSourceHost === "powerbi" && Boolean(data.loadStatus?.completeness && data.loadStatus.completeness !== "complete");
   const preview = useMemo(() => {
     if (!publishedPreview) return undefined;
     if (loadingPowerBiData) return { ...publishedPreview, data };
@@ -318,14 +321,14 @@ export function HyperPbiStudio({
     if (editorTab === "mapStudio") return evaluateAuthoringData(structure, data, dataWorkspace, "lazy", mapDatasetCache.current);
     mapDatasetCache.current.clear();
     return structure;
-  }, [editorTab, structure, data.rows, data.fields, data.rowKeys, dataWorkspace]);
+  }, [editorTab, structure, data.rows, data.fields, data.rowKeys, data.loadStatus?.completeness, dataWorkspace]);
   const validateCandidate = useCallback(
     (candidateSpecificationJson: string) => validateAuthoringData(candidateSpecificationJson, configuration, data, dataWorkspace),
     [configuration, data.fields, dataWorkspace],
   );
   const issuesAreCurrent =
     issueSource?.specification === specification &&
-    issueSource.configuration === configuration;
+    issueSource.configuration === configuration && issueSource.fields === data.fields;
   const visibleErrors = issuesAreCurrent ? errors : structure.errors;
   const visibleWarnings = issuesAreCurrent ? warnings : [];
   const issueCount = visibleErrors.length + visibleWarnings.length;
@@ -478,7 +481,7 @@ export function HyperPbiStudio({
       const result = validationResult(structure);
       setErrors(result.errors);
       setWarnings(result.warnings);
-      setIssueSource({ specification, configuration });
+      setIssueSource({ specification, configuration, fields: data.fields });
       if (result.errors.length) {
         result.errors.forEach((message) => appendLog(message, "error"));
         setBottomTab("errors");
@@ -496,7 +499,7 @@ export function HyperPbiStudio({
       const message = `Validation failed unexpectedly: ${error instanceof Error ? error.message : String(error)}`;
       setErrors([message]);
       setWarnings([]);
-      setIssueSource({ specification, configuration });
+      setIssueSource({ specification, configuration, fields: data.fields });
       appendLog(message, "error");
       setBottomTab("errors");
       return { errors: [message], warnings: [] };
@@ -516,6 +519,7 @@ export function HyperPbiStudio({
       setIssueSource({
         specification: candidate,
         configuration: candidateConfig,
+        fields: data.fields,
       });
       if (
         result.errors.length ||
@@ -552,6 +556,7 @@ export function HyperPbiStudio({
       setIssueSource({
         specification: candidate,
         configuration: candidateConfig,
+        fields: data.fields,
       });
       appendLog(message, "error");
       setBottomTab("errors");
@@ -581,7 +586,7 @@ export function HyperPbiStudio({
       const message = `Cannot format invalid ${target} JSON: ${error instanceof Error ? error.message : String(error)}`;
       setErrors([message]);
       setWarnings([]);
-      setIssueSource({ specification, configuration });
+      setIssueSource({ specification, configuration, fields: data.fields });
       appendLog(message, "error");
       setBottomTab("errors");
     }
@@ -867,6 +872,7 @@ export function HyperPbiStudio({
                     webAccessAvailable={webAccessAvailable}
                     providerAccess={providerAccess}
                     remoteSourceHost={remoteSourceHost}
+                    onRetryData={onRetryData}
                     mapCommands={editorTab === "mapStudio" ? mapCommands : undefined}
                     ownerByRuntimeId={preview.ownerByRuntimeId}
                     componentPathById={preview.componentPathById}
@@ -1438,7 +1444,7 @@ export function HyperPbiStudio({
               ? " · Preview out of date"
               : " · Not previewed"}
         </span>
-        <DataLoadNotice status={data.loadStatus} />
+        <DataLoadNotice status={data.loadStatus} onRetry={onRetryData} />
         <span class="hp-studio-data-status">
           {data.rows.length.toLocaleString()} {loadingPowerBiData ? "preview rows" : "rows"} ·{" "}
           {Object.keys(data.fields).length} fields

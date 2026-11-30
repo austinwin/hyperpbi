@@ -143,19 +143,36 @@ export function fieldType(source: powerbi.DataViewMetadataColumn, parsed: Parsed
     return "dimension";
 }
 
-export function buildFieldDictionary(columns: powerbi.DataViewMetadataColumn[]): { fields: Record<string, NormalizedField>; keys: string[] } {
+export function buildFieldDictionary(columns: powerbi.DataViewMetadataColumn[], previous?: { fields: Record<string, NormalizedField>; keys: string[] }): { fields: Record<string, NormalizedField>; keys: string[] } {
     const fields: Record<string, NormalizedField> = {};
     const keys: string[] = [];
     const used = new Set<string>();
-    for (const source of columns) {
-        const parsed = parseQueryName(source.queryName);
+    const assigned = new Map<number, string>();
+    // Preserve existing bindings when a colliding field is added or removed.
+    const available = [...(previous?.keys ?? [])];
+    columns.forEach((source, index) => {
+        const position = available.findIndex(key => source.queryName
+            ? previous!.fields[key].queryName === source.queryName
+            : !previous!.fields[key].queryName && previous!.fields[key].displayName === source.displayName);
+        if (position >= 0) { const [key] = available.splice(position, 1); assigned.set(index, key); used.add(key); }
+    });
+    // Allocate collisions deterministically, regardless of field-well order.
+    const ordered = columns.map((source, index) => ({ source, index, parsed: parseQueryName(source.queryName) }))
+        .sort((a, b) => Number(Boolean(a.parsed.queryAggregation)) - Number(Boolean(b.parsed.queryAggregation)) ||
+            (a.source.queryName ?? a.source.displayName).localeCompare(b.source.queryName ?? b.source.displayName));
+    for (const { source, index, parsed } of ordered) {
+        if (assigned.has(index)) continue;
         const base = parsed.sourceTable && parsed.sourceColumn
             ? `${slugFieldIdentifier(parsed.sourceTable)}_${slugFieldIdentifier(parsed.sourceColumn)}`
             : slugFieldIdentifier(source.queryName || source.displayName || "field");
         let key = base;
         if (used.has(key) && parsed.queryAggregation) key = `${base}_${parsed.queryAggregation.toLowerCase()}`;
         const aggregationKey = key; let suffix = 2; while (used.has(key)) { key = `${aggregationKey}_${suffix}`; suffix += 1; }
-        used.add(key);
+        used.add(key); assigned.set(index, key);
+    }
+    for (const [index, source] of columns.entries()) {
+        const parsed = parseQueryName(source.queryName);
+        const key = assigned.get(index)!;
         keys.push(key);
         const normalizedType=fieldType(source, parsed);
         const kind: NormalizedField["kind"] = source.isMeasure === true ? "measure" : normalizedType === "schema" ? "unknown" : "column";

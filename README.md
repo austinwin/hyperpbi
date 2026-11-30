@@ -389,3 +389,5 @@ Dataset contracts come from `src/data/datasets.ts` and `src/data/datasetSchema.t
 ## Dynamic Content
 
 Use `dynamicContent` to load interactive details from a public HTTPS API in a card, panel, modal, or dashboard region. Map feature popups use the same renderer. Both examples use MiniUp and open as editable projects. [Dynamic GIS Analytics](https://hyperpbi.com/examples/dynamic-gis-analytics) · [Universal Dynamic Content](https://hyperpbi.com/examples/universal-dynamic-content) · [Dynamic Content guide](docs/remote-fragments.md)
+
+Current release: **1.7.0** (Power BI **1.7.0.0**). See [release notes](docs/releases/v1.7.0.md) for field synchronization, segmented loading, recovery, and host query diagnostics.

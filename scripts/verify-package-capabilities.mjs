@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { readPackagedCapabilities, webAccessParameters } from "./package-profile-utils.mjs";
+import { readPackagedCapabilities, readZipEntries, webAccessParameters } from "./package-profile-utils.mjs";
 
 const dist = join(process.cwd(), "dist");
 const files = await readdir(dist);
@@ -8,15 +8,25 @@ const profileManifest = JSON.parse(await readFile(join(dist, "package-capability
 const requiredDataRoles = [{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }];
 
 const profiles = ["core", "maps"];
+const release = JSON.parse(await readFile("package.json", "utf8"));
+const visual = JSON.parse(await readFile("pbiviz.json", "utf8"));
+if (visual.visual.version !== `${release.version}.0` || visual.version !== visual.visual.version) throw new Error("Release and Power BI versions differ.");
 for (const profile of profiles) {
     const archives = files.filter(file => file.endsWith(`-${profile}.pbiviz`));
     if (archives.length !== 1) {
         throw new Error(`Expected one ${profile} PBIVIZ archive, found ${archives.length}.`);
     }
     const archive = join(dist, archives[0]);
+    const entries = await readZipEntries(archive);
+    const manifest = JSON.parse([...entries].find(([name]) => name.endsWith(".pbiviz.json"))[1].toString("utf8"));
+    if (manifest.visual.version !== visual.visual.version || !archives[0].includes(`.${visual.visual.version}-`)) throw new Error(`${profile} package version does not match release ${visual.visual.version}.`);
+    for (const marker of ["HOST_METADATA_MISMATCH", "HOST_FETCH_REJECTED", "HOST_TIMEOUT", "RUNTIME_INGESTION_FAILED", "Retry data query"]) {
+        if (!manifest.content.js.includes(marker)) throw new Error(`${profile} package is missing the updated implementation: ${marker}.`);
+    }
     const capabilities = await readPackagedCapabilities(archive);
     const window = capabilities.dataViewMappings?.[0]?.table?.rows?.dataReductionAlgorithm?.window?.count;
     if (window !== 30000) throw new Error(`${profile} package must request 30,000-row Power BI windows. Received ${String(window)}.`);
+    if (capabilities.dataViewMappings[0].conditions?.some(condition => condition.values?.max !== undefined)) throw new Error(`${profile} package imposes an arbitrary field count limit.`);
     const packagedRoles = capabilities.dataRoles ?? [];
     if (JSON.stringify(packagedRoles) !== JSON.stringify(requiredDataRoles)) {
         throw new Error(`${profile} package must expose the shared Values-only data-role contract; received ${JSON.stringify(packagedRoles)}.`);

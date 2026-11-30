@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0 — Field synchronization and reliable Power BI ingestion
+
+- Synchronize all delivered field metadata before row completion, map physical result positions explicitly, and preserve collision keys across binding changes.
+- Remove the Values field-count ceiling; retain the host-supported 30,000-row window and consume every continuation.
+- Isolate query generations, reject known duplicate/stale callbacks, support cumulative Append and overlapping Segment delivery, and yield between requests for Studio input.
+- Classify host rejection, query unavailability, metadata mismatches, timeouts and HyperPBI ingestion failures with actionable diagnostics. Restart failed queries through the host; allow late timeout recovery without duplicate requests.
+- Pause incomplete dashboard KPIs and row analytics while keeping metadata validation and Studio available. Invalidate stale field-validation results.
+- Ship Core and Maps packages as 1.7.0.0; dashboard schema remains 2.0 and saved Runtime Configuration keeps its independent version.
+
 ## Power BI build 1.0.6.1 â€” Mixed dashboard performance
 
 - Route scoped updates through shared row views and component boundaries for tables, charts, controls, text and static SVG.

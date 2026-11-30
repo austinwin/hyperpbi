@@ -63,7 +63,8 @@ export function DataPreview({ data }: { data: NormalizedData }) {
       )}
       <footer class="hp-studio-data-footer">
         <span>
-          {data.rows.length.toLocaleString()} rows loaded
+          {(data.loadStatus?.loadedRowCount ?? data.rows.length).toLocaleString()} rows received
+          {data.loadStatus?.completeness === "loading" && ` · ${data.rows.length.toLocaleString()} preview rows`}
           {data.loadStatus?.moreRowsAvailable ? " · more available" : ""}
         </span>
         <label>

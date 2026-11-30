@@ -58,6 +58,9 @@ export function prepareRuntimeData(
   specification: HyperPbiSchema,
   config: HyperPbiConfig,
 ): PreparedRuntimeData {
+  // Metadata validation and authoring continue; row analytics must never turn
+  // a bounded loading sample or a failed host result into apparent totals.
+  if (data.loadStatus?.completeness && data.loadStatus.completeness !== "complete") return { data, errors: [], warnings: [] };
   const calculationKey = JSON.stringify(specification.calculations ?? {});
   let entry = runtimeCache.get(data.rows);
   if (!entry || entry.fields !== data.fields || entry.rowKeys !== data.rowKeys || entry.calculationKey !== calculationKey) {
@@ -159,6 +162,7 @@ export function evaluateAuthoringData(
 ): PreparedAuthoringData {
   const { specification, config } = base;
   if (!specification || !config) return base;
+  if (data.loadStatus?.completeness && data.loadStatus.completeness !== "complete") return { ...base, configuredData: data };
   const runtime = prepareRuntimeData(data, specification, config);
   const errors = [...base.errors, ...runtime.errors];
   const warnings = [...base.warnings, ...runtime.warnings];

@@ -16,6 +16,9 @@ interface Workload {
     refresh(rows: number, specification: string, rejectAfter?: number, omitEditMode?: boolean): void;
     edit(studio: boolean): void;
     destroy(): void;
+    hostUpdate(options: unknown): void;
+    retry(): void;
+    hold: boolean;
 }
 declare global { interface Window { hpWorkload: Workload } }
 
@@ -86,7 +89,7 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
         const viewport = { width: 1260, height: 810 };
         let dataStart = 0, revision = -1, activeSpecification = "", reject = Infinity, requestId = 0, queryStart = 0;
         const state: Workload = {
-            total: 0, requests: 0, selections: 0, builderCalls: 0, mode: 0, peakHeap: 0, windowMs: 0, configuration,
+            total: 0, requests: 0, selections: 0, builderCalls: 0, mode: 0, peakHeap: 0, windowMs: 0, configuration, hold: false,
             refresh(rows, specification, rejectAfter, omitEditMode) {
                 queryStart = performance.now();
                 requestId++;
@@ -105,6 +108,8 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
                 visual.update({ type: 8, editMode: state.mode, viewport, dataViews: [{ metadata: metadata(false) }] });
             },
             destroy() { requestId++; visual.destroy(); },
+            hostUpdate(options) { visual.update(options); },
+            retry() { state.refresh(state.total, activeSpecification); },
         };
         const metadata = (more: boolean) => ({
             columns: state.total === 0 ? [] : columns,
@@ -145,6 +150,7 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
                     state.configuration = properties.configuration;
                 },
                 switchFocusModeState: (enabled: boolean) => { state.mode = enabled ? 1 : 0; },
+                refreshHostData: () => state.retry(),
                 createSelectionManager: () => ({
                     clear: async () => [],
                     select: async (ids: unknown[]) => { state.selections += ids.length; return ids; },
@@ -159,6 +165,7 @@ async function mountVisual(page: Page, width: number, { directory = "dist", host
                 fetchMoreData: (accumulated: boolean) => {
                     if (accumulated !== false) throw new Error("Visual requested accumulated segments.");
                     if (++state.requests > reject) return false;
+                    if (state.hold) return true;
                     const current = requestId;
                     setTimeout(() => { if (requestId === current) send(true); }, hostLatency);
                     return true;
@@ -178,7 +185,79 @@ async function refresh(page: Page, rows: number, specification = tabsSpecificati
 const countText = (count: number) => count.toLocaleString("en-US");
 const cases = benchmark
     ? [...[10_000, 50_000, 100_000, 250_000, 500_000].flatMap(rows => [25, 50].map(fields => [rows, fields])), [35_813, 21], [54_990, 21]]
-    : [[10_000, 25]];
+    : [[10_000, 8], [35_813, 19], [100_003, 50]];
+
+const lifecycleSpec = JSON.stringify({ version: "2.0", calculations: { metrics: [{ key: "n", aggregation: "count" }] }, components: [{ id: "count", type: "metricGrid", metrics: [{ title: "Records", metric: "n" }] }] });
+async function deliverLifecycle(page: Page, { fields = 19, count = 2, more = false, operation = 0, metadataOnly = false, studio = true } = {}) {
+    await page.evaluate(({ fields, count, more, operation, metadataOnly, studio, specification, configuration }) => {
+        const columns = Array.from({ length: fields }, (_, index) => ({ displayName: `Field ${index}`, queryName: `${index % 2 ? "Equipment" : "Orders"}.Field${index}`, index, roles: { values: true }, isMeasure: index % 3 === 1, type: { numeric: true } }));
+        window.hpWorkload.hostUpdate({ type: metadataOnly ? 8 : 2, editMode: studio ? 1 : 0, viewport: { width: 1260, height: 810 }, operationKind: metadataOnly ? undefined : operation, dataViews: [{ metadata: { columns, segment: more ? {} : undefined, objects: { hyperpbiState: { specification, configuration } } }, ...(metadataOnly ? {} : { table: { columns, rows: Array.from({ length: count }, (_, row) => columns.map((_, column) => row + column)) } }) }] });
+    }, { fields, count, more, operation, metadataOnly, studio, specification: lifecycleSpec, configuration: defaultConfigJson });
+}
+
+test("packaged query lifecycle synchronizes metadata, ignores stale segments and preserves Studio drafts", async ({ page }) => {
+    const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
+    await mountVisual(page, 8);
+    await page.evaluate(() => { window.hpWorkload.hold = true; });
+    await refresh(page, 100_003, lifecycleSpec);
+    await expect.poll(() => page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+    await deliverLifecycle(page, { metadataOnly: true });
+    await expect(page.locator(".hp-studio-data-status")).toContainText("19 fields");
+    await expect(page.getByRole("alert")).toContainText("HOST_QUERY_UNAVAILABLE");
+    await deliverLifecycle(page, { more: true });
+    await expect(page.locator(".hp-studio-data-status")).toContainText("19 fields");
+    const editor = page.locator(".hp-ai-import textarea");
+    await editor.fill(lifecycleSpec.replace("Records", "Draft records"));
+    await page.getByRole("button", { name: "Validate response & preview" }).click();
+    await expect(page.locator(".hp-import-message")).toContainText("synchronized with the working JSON");
+    await expect.poll(() => page.evaluate(() => window.hpWorkload.requests)).toBe(2);
+    await deliverLifecycle(page, { fields: 8, operation: 2 });
+    await expect(page.locator(".hp-studio-data-status")).toContainText("19 fields");
+    await expect(editor).toHaveValue(/Draft records/);
+    await deliverLifecycle(page, { operation: 2 });
+    await expect(page.locator(".hp-studio-data-status")).toContainText("4 rows");
+    for (let index = 0; index < 3; index++) {
+        await deliverLifecycle(page, { metadataOnly: true, studio: false });
+        await expect(page.locator(".hp-studio")).toHaveCount(0);
+        await deliverLifecycle(page, { metadataOnly: true });
+        await expect(page.locator(".hp-studio-data-status")).toContainText("19 fields");
+    }
+    await deliverLifecycle(page, { fields: 50, metadataOnly: true });
+    await expect(page.locator(".hp-studio-data-status")).toContainText("50 fields");
+    await deliverLifecycle(page, { fields: 8, metadataOnly: true });
+    await expect(page.locator(".hp-studio-data-status")).toContainText("8 fields");
+    await page.evaluate(() => window.hpWorkload.destroy());
+    expect(errors).toEqual([]);
+});
+
+test("packaged timeout blocks KPIs, accepts a late continuation and retries a rejected host query", async ({ page }) => {
+    await mountVisual(page, 19);
+    await page.clock.install();
+    await page.evaluate(() => { window.hpWorkload.hold = true; });
+    await refresh(page, 100_003, lifecycleSpec);
+    await page.clock.runFor(20);
+    await expect.poll(() => page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+    await page.clock.fastForward(60_001);
+    await expect(page.getByRole("alert")).toContainText("HOST_TIMEOUT");
+    await expect(page.locator(".hp-metric-value")).toHaveCount(0);
+    // Matching original host fields for this continuation.
+    await page.evaluate(() => {
+        const names = ["WorkOrder", "Status", "District", "Amount", "Northing", "Easting"];
+        const columns = Array.from({ length: 19 }, (_, index) => ({ displayName: names[index] ?? `Field${index + 1}`, queryName: `Orders.${names[index] ?? `Field${index + 1}`}`, index, roles: { values: true }, isMeasure: index >= 3, type: index >= 3 ? { numeric: true } : { text: true } }));
+        window.hpWorkload.hostUpdate({ type: 2, operationKind: 2, viewport: { width: 1260, height: 810 }, dataViews: [{ metadata: { columns }, table: { columns, rows: [["LAST", "Open", "District 1", ...Array.from({ length: 16 }, () => 1)]] } }] });
+    });
+    await expect(page.locator('[data-hp-id="count"] .hp-metric-value')).toHaveText("30,001");
+    await refresh(page, 100_003, lifecycleSpec, 0);
+    await page.clock.runFor(20);
+    await expect(page.getByRole("alert")).toContainText("HOST_FETCH_REJECTED");
+    await expect(page.locator(".hp-metric-value")).toHaveCount(0);
+    await page.getByRole("button", { name: "Retry data query" }).click();
+    await page.clock.runFor(20);
+    await page.evaluate(() => { window.hpWorkload.hold = false; window.hpWorkload.refresh(31_003, JSON.stringify({version:"2.0",calculations:{metrics:[{key:"n",aggregation:"count"}]},components:[{id:"count",type:"metricGrid",metrics:[{title:"Records",metric:"n"}]}]})); });
+    await page.clock.runFor(30);
+    await expect(page.locator('[data-hp-id="count"] .hp-metric-value')).toHaveText("31,003");
+    await page.evaluate(() => window.hpWorkload.destroy());
+});
 
 for (const [rows, fields] of cases) {
     test(`Power BI large data · ${rows} rows × ${fields} fields`, async ({ page }, testInfo) => {

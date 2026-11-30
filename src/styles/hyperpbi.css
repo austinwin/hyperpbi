@@ -596,6 +596,8 @@
 }
 .hp-data-load-count { color: var(--hp-muted, #4b6077); font-variant-numeric: tabular-nums; }
 .hp-data-load-warning { display: block; color: #684505; background: #fff5d8; border-color: #ebd4a1; }
+.hp-data-load-warning code { display: block; overflow-wrap: anywhere; margin: 4px 0; font-size: 11px; }
+.hp-data-load-warning button { margin: 4px 0; cursor: pointer; }
 .hp-studio-status > .hp-data-load-notice { min-height: 0; white-space: normal; padding: 2px 5px; }
 @keyframes hp-data-load-spin { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .hp-data-load-indicator { animation: none; } }

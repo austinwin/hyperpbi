@@ -33,6 +33,7 @@ import { shouldRenderLandingPage } from "./powerbi/visualRuntimeMode";
 import { PowerBiHostBridge } from "./powerbi/PowerBiHostBridge";
 import { configuredRemoteDataEndpoints } from "./data/remoteDataSources";
 import type { RuntimePhase } from "./data/runtimePerformance";
+import { DataLoadNotice } from "./components/system/DataLoadNotice";
 
 import VisualConstructorOptions = powerbi.extensibility.visual.VisualConstructorOptions;
 import VisualUpdateOptions = powerbi.extensibility.visual.VisualUpdateOptions;
@@ -63,13 +64,14 @@ export class Visual implements IVisual {
     private providerAccess:ProviderAccessState={tiles:{allowed:false,reason:"Provider access has not been checked."},geocoder:{allowed:false,reason:"Provider access has not been checked."}};
     private providerAccessSequence=0;private providerAccessSignature="";
     private interactionDiagnostics: InteractionDiagnostics = createInteractionDiagnostics(false, false, 0);
-    private nextFetchQueued = false;
+    private nextFetchQueued?: ReturnType<typeof setTimeout>;
     private fetchTimeout?: ReturnType<typeof setTimeout>;
     private destroyed = false;
     private parsedSpecification?: { text: string; configuration: string; fields: NormalizedData["fields"]; result: ReturnType<Visual["parseSpecification"]> };
     private configCache?: { text: string; result: ReturnType<typeof parseConfig> };
     private referenceCache?: { schema: HyperPbiSchema; fields: NormalizedData["fields"]; warnings: string[] };
     private providerInput?: { specification: string; configuration: string };
+    private lastDataView?: powerbi.DataView;
 
     constructor(options?: VisualConstructorOptions) {
         if (!options) throw new Error("HyperPBI requires Power BI visual constructor options.");
@@ -80,6 +82,17 @@ export class Visual implements IVisual {
     }
 
     public update(options: VisualUpdateOptions): void {
+        try { this.updateFromHost(options); }
+        catch (error) {
+            this.clearFetchTimeout();
+            this.ingestion.markIncomplete("HyperPBI could not process the host update. Refresh and capture RUNTIME_INGESTION_FAILED for support.", "RUNTIME_INGESTION_FAILED");
+            this.data = this.ingestion.data;
+            render(h(DataLoadNotice, { status: this.data.loadStatus, onRetry: this.retryData }), this.target);
+            this.host.eventService?.renderingFailed(options, error instanceof Error ? error.message : "HyperPBI runtime failure");
+        }
+    }
+
+    private updateFromHost(options: VisualUpdateOptions): void {
         if (this.destroyed) return;
         const started = performance.now(); this.host.eventService?.renderingStarted(options);
         const dataView = options.dataViews?.[0];
@@ -98,8 +111,13 @@ export class Visual implements IVisual {
         const resizeMask = powerbi.VisualUpdateType.Resize | powerbi.VisualUpdateType.ResizeEnd;
         if (operation === "replace" && options.operationKind === undefined && nextEditMode === previousEditMode &&
             (options.type & resizeMask) !== 0 && (options.type & ~resizeMask) === 0 && this.target.firstChild) {
-            this.finishHostUpdate(options, started, "hostResize");
-            return;
+            if (!this.ingestion.syncMetadata(dataView)) {
+                this.finishHostUpdate(options, started, "hostResize");
+                return;
+            }
+            if (!this.ingestion.fetchPending) this.clearFetchTimeout();
+            this.data = this.ingestion.data;
+            this.hostBridge.dataUpdated();
         }
         if (dataView) {
             this.formattingSettings = this.formattingSettingsService.populateFormattingSettingsModel(VisualFormattingSettingsModel, dataView);
@@ -122,11 +140,16 @@ export class Visual implements IVisual {
         }
         const dataUpdate = (options.type & powerbi.VisualUpdateType.Data) !== 0 || options.operationKind !== undefined;
         if (dataUpdate) {
-            if (this.ingestion.accept(dataView, operation)) {
+            if (!(options.operationKind === undefined && dataView && dataView === this.lastDataView) && this.ingestion.accept(dataView, operation)) {
                 if (operation === "replace") this.hostBridge.dataUpdated();
                 this.clearFetchTimeout();
                 this.data = this.ingestion.data;
+                this.lastDataView = dataView;
             }
+        } else if (this.ingestion.syncMetadata(dataView)) {
+            if (!this.ingestion.fetchPending) this.clearFetchTimeout();
+            this.hostBridge.dataUpdated();
+            this.data = this.ingestion.data;
         }
         this.editMode = nextEditMode;
         void this.checkProviderAccess();
@@ -175,7 +198,12 @@ export class Visual implements IVisual {
         if (this.editMode === powerbi.EditMode.Advanced) {
             this.viewerRenderStability.reset();
             const initialSpec = this.specification || JSON.stringify(createDefaultSchema(this.data), null, 2);
-            render(h(HyperPbiStudio, { instanceId: this.instanceId, data: this.data, settings, initialSpecification: initialSpec, initialConfiguration: this.configuration || defaultConfigJson, initialDraftSpecification: this.draftSpecification, initialDraftConfiguration: this.draftConfiguration, initialLayout: this.studioLayout, onSave: this.saveAndCloseStudio, onDraftChange: this.captureDraft, onLayoutChange: this.saveStudioLayout, selectionIdentityCount: this.ingestion.selectionCount, hostAllowsInteractions: this.host.hostCapabilities.allowInteractions === true, initialInteractionDiagnostics: this.interactionDiagnostics, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, initialEditorTab: "ai", webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi" }), this.target);
+            render(h(HyperPbiStudio, { instanceId: this.instanceId, data: this.data, onRetryData: this.retryData, settings, initialSpecification: initialSpec, initialConfiguration: this.configuration || defaultConfigJson, initialDraftSpecification: this.draftSpecification, initialDraftConfiguration: this.draftConfiguration, initialLayout: this.studioLayout, onSave: this.saveAndCloseStudio, onDraftChange: this.captureDraft, onLayoutChange: this.saveStudioLayout, selectionIdentityCount: this.ingestion.selectionCount, hostAllowsInteractions: this.host.hostCapabilities.allowInteractions === true, initialInteractionDiagnostics: this.interactionDiagnostics, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, initialEditorTab: "ai", webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi" }), this.target);
+            return;
+        }
+        if (this.data.loadStatus?.completeness === "incomplete") {
+            this.viewerRenderStability.reset();
+            render(h(DataLoadNotice, { status: this.data.loadStatus, onRetry: this.retryData }), this.target);
             return;
         }
         if (shouldRenderLandingPage(this.data, this.specification)) {
@@ -384,16 +412,16 @@ export class Visual implements IVisual {
     private reportInteraction = (details: InteractionDetails, reason: ExternalSelectionFailureReason = "component did not call selectExternal", rowIndices: number[] = []): void => this.updateInteractionDiagnostics(rowIndices, details, { sent: false, reason });
 
     private scheduleFetch(): void {
-        if (!this.ingestion.canFetch || this.nextFetchQueued || this.destroyed) return;
-        this.nextFetchQueued = true;
-        // Avoid the per-window timer delay and stay outside any synchronous
-        // update callback the host might make while accepting a request.
-        queueMicrotask(() => {
-            this.nextFetchQueued = false;
+        if (!this.ingestion.canFetch || this.nextFetchQueued !== undefined || this.destroyed) return;
+        const revision = this.ingestion.generation;
+        // Yield to paint/input between windows, including synchronous hosts.
+        this.nextFetchQueued = setTimeout(() => {
+            this.nextFetchQueued = undefined;
+            if (revision !== this.ingestion.generation) { this.scheduleFetch(); return; }
             if (!this.ingestion.canFetch || this.destroyed) return;
             this.fetchTimeout = setTimeout(() => {
                 this.fetchTimeout = undefined;
-                this.ingestion.markIncomplete("Power BI did not finish sending data. Refresh the visual to retry.");
+                if (!this.ingestion.timeout(revision) || this.destroyed) return;
                 this.data = this.ingestion.data;
                 this.renderCurrent();
             }, 60_000);
@@ -402,8 +430,35 @@ export class Visual implements IVisual {
                 this.data = this.ingestion.data;
                 this.renderCurrent();
             }
-        });
+        }, 0);
     }
+
+    private retryData = (): void => {
+        if (this.destroyed || this.data.loadStatus?.completeness !== "incomplete") return;
+        this.clearFetchTimeout();
+        clearTimeout(this.nextFetchQueued);
+        this.nextFetchQueued = undefined;
+        this.ingestion.beginRefresh();
+        this.lastDataView = undefined;
+        this.data = this.ingestion.data;
+        this.renderCurrent();
+        const revision = this.ingestion.generation;
+        this.fetchTimeout = setTimeout(() => {
+            this.fetchTimeout = undefined;
+            if (this.destroyed || revision !== this.ingestion.generation) return;
+            this.ingestion.markIncomplete("Power BI did not deliver the requested replacement query. Inspect the visual's See details and Performance Analyzer, then refresh the report.", "HOST_TIMEOUT");
+            this.data = this.ingestion.data;
+            this.renderCurrent();
+        }, 60_000);
+        try { this.host.refreshHostData(); }
+        catch {
+            if (revision !== this.ingestion.generation) return;
+            this.clearFetchTimeout();
+            this.ingestion.markIncomplete("Power BI could not restart this query. Refresh the report and inspect See details for query, relationship or resource errors.", "HOST_FETCH_FAILED");
+            this.data = this.ingestion.data;
+            this.renderCurrent();
+        }
+    };
 
     private clearFetchTimeout(): void {
         clearTimeout(this.fetchTimeout);
@@ -416,6 +471,8 @@ export class Visual implements IVisual {
         if (this.progressFrame !== undefined) cancelAnimationFrame(this.progressFrame);
         this.progressFrame = undefined;
         this.clearFetchTimeout();
+        clearTimeout(this.nextFetchQueued);
+        this.nextFetchQueued = undefined;
         this.viewerRenderStability.dispose();
         this.hostBridge.dispose();
         render(null, this.target);
@@ -424,5 +481,6 @@ export class Visual implements IVisual {
         this.parsedSpecification = undefined;
         this.referenceCache = undefined;
         this.configCache = undefined;
+        this.lastDataView = undefined;
     }
 }

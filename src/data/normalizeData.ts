@@ -141,6 +141,11 @@ export interface DataLoadStatus {
     completeness?: "loading" | "complete" | "incomplete";
     segments?: number;
     message?: string;
+    diagnosticCode?: "HOST_QUERY_UNAVAILABLE" | "HOST_FETCH_REJECTED" | "HOST_FETCH_FAILED" | "HOST_TIMEOUT" | "HOST_METADATA_MISMATCH" | "HOST_SEGMENT_INVALID" | "RUNTIME_INGESTION_FAILED";
+    failureSource?: "powerbi" | "hyperpbi";
+    queryRevision?: number;
+    fieldCount?: number;
+    ignoredSegments?: number;
 }
 
 export interface NormalizedData {

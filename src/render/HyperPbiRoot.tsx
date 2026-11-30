@@ -124,6 +124,7 @@ interface HyperPbiRootProps {
   mapCommands?: import("../maps/interactions/mapStudioCommands").MapCommandChannel;
   onMapViewportChange?: (mapId: string, viewport: MapViewportState) => void;
   remoteSourceHost?: "web" | "powerbi";
+  onRetryData?: () => void;
 }
 
 export function HyperPbiRoot(props: HyperPbiRootProps) {
@@ -134,9 +135,9 @@ export function HyperPbiRoot(props: HyperPbiRootProps) {
   );
   // Keep report controls and selection state across native slicer refreshes,
   // while releasing the previous dataset and mounted dashboard resources.
-  if (remoteSourceHost === "powerbi" && executionMode !== "fragment" && data.loadStatus?.completeness === "loading") {
+  if (remoteSourceHost === "powerbi" && executionMode !== "fragment" && data.loadStatus?.completeness && data.loadStatus.completeness !== "complete") {
     return <div class="hp-dashboard-loading" aria-busy={config?.renderer?.showDataLoadProgress === false || undefined}>
-      <DataLoadNotice status={data.loadStatus} showProgress={config?.renderer?.showDataLoadProgress} />
+      <DataLoadNotice status={data.loadStatus} showProgress={config?.renderer?.showDataLoadProgress} onRetry={props.onRetryData} />
     </div>;
   }
   return <EvaluatedDashboard {...props} state={state} dispatch={dispatch} />;

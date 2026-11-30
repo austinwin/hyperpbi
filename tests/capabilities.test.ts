@@ -9,7 +9,7 @@ describe("Power BI capability contract", () => {
     it("exposes exactly one flexible Values role", () => {
         expect(capabilities.dataRoles).toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
         expect(capabilities.dataViewMappings[0].table.rows.select).toEqual([{ for: { in: "values" } }]);
-        expect(capabilities.dataViewMappings[0].conditions).toEqual([{ values: { max: 50 } }]);
+        expect(capabilities.dataViewMappings[0].conditions).toEqual([{ values: { min: 1 } }]);
     });
 
     it("contains no fixed map role contract", () => {
