@@ -1,554 +1,122 @@
 {
   "schemaVersion": 1,
-  "releaseVersion": "1.8.0",
-  "powerBiVersion": "1.8.0.0",
+  "releaseVersion": "1.9.0",
+  "powerBiVersion": "1.9.0.0",
   "activeComponents": 85,
-  "sourceRevision": "26653c0ffc21ffd25ecf6e7f313f58066cdc83d4",
-  "baselineRevision": "5d4452732d637022c3d83325a8d78072f23456b0",
-  "builtAt": "2026-11-30T14:44:15.280781+00:00",
+  "sourceRevision": "94d998683992cf72660df8b90c9d6c55d49fe99f",
+  "baselineRevision": "83b92aabf2c50c01f79f785999874e40ee5455e5",
+  "builtAt": "2026-12-08T05:28:39.010422+00:00",
   "verification": {
-    "unitTests": 947,
-    "unitFiles": 180,
-    "contentTests": 32,
-    "runtimeBrowserTests": 69,
-    "playgroundBrowserTests": 15,
-    "playgroundProductionBrowserTests": 15,
-    "packagedVisualBrowserTests": 21,
-    "steps": [
-      {
-        "name": "types:runtime",
-        "seconds": 6.05,
-        "exitCode": 0
-      },
-      {
-        "name": "types:web",
-        "seconds": 6.59,
-        "exitCode": 0
-      },
-      {
-        "name": "types:playground",
-        "seconds": 5.23,
-        "exitCode": 0
-      },
-      {
-        "name": "lint",
-        "seconds": 0.48,
-        "exitCode": 0
-      },
-      {
-        "name": "unit",
-        "seconds": 16.93,
-        "exitCode": 0
-      },
-      {
-        "name": "docs",
-        "seconds": 0.46,
-        "exitCode": 0
-      },
-      {
-        "name": "content",
-        "seconds": 1.15,
-        "exitCode": 0
-      },
-      {
-        "name": "browser:runtime",
-        "seconds": 34.4,
-        "exitCode": 0
-      },
-      {
-        "name": "browser:playground",
-        "seconds": 36.66,
-        "exitCode": 0
-      },
-      {
-        "name": "build:playground",
-        "seconds": 11.52,
-        "exitCode": 0
-      },
-      {
-        "name": "build:website-worker",
-        "seconds": 22.96,
-        "exitCode": 0
-      },
-      {
-        "name": "package:core",
-        "seconds": 47.78,
-        "exitCode": 0
-      },
-      {
-        "name": "package:maps",
-        "seconds": 46.2,
-        "exitCode": 0
-      },
-      {
-        "name": "package:capabilities",
-        "seconds": 0.26,
-        "exitCode": 0
-      },
-      {
-        "name": "browser:packaged-visuals",
-        "seconds": 62.82,
-        "exitCode": 0
-      }
-    ],
-    "windowsPowerBiDesktop": "unverified",
-    "repeated500KStressTests": 2
-  },
-  "adaptiveBenchmark": {
-    "platform": "Chromium on macOS, Apple M1 Max",
-    "simulatedContinuationDelayMs": 30,
-    "cases": [
-      {
-        "rows": 30000,
-        "fields": 25,
-        "initialRequests": 0,
-        "initialPaint": 103,
-        "filterMs": 42,
-        "tabMs": 42.60000002384186,
-        "fullFilterMs": 16.100000023841858,
-        "fullTabMs": 22.200000047683716,
-        "baseHeap": 7.935577392578125,
-        "initialHeap": 19.12999725341797,
-        "afterOneHeap": 21.092185974121094,
-        "finalHeap": 21.111038208007812,
-        "peakHeapMiB": 29.579020500183105,
-        "runtimeWindows": [
-          52.59999990463257
-        ],
-        "fixtureWindows": [
-          11
-        ],
-        "hostWaitWindows": []
-      },
-      {
-        "rows": 50000,
-        "fields": 25,
-        "initialRequests": 0,
-        "initialPaint": 113.89999997615814,
-        "filterMs": 41.09999990463257,
-        "tabMs": 9.200000047683716,
-        "fullFilterMs": 90.10000002384186,
-        "fullTabMs": 62.299999952316284,
-        "loadMoreMs": 110,
-        "baseHeap": 7.935527801513672,
-        "initialHeap": 19.79163360595703,
-        "afterOneHeap": 26.774581909179688,
-        "finalHeap": 26.793991088867188,
-        "peakHeapMiB": 41.785850524902344,
-        "runtimeWindows": [
-          53.39999997615814,
-          29.299999952316284
-        ],
-        "fixtureWindows": [
-          11.199999928474426,
-          7.899999976158142
-        ],
-        "hostWaitWindows": [
-          31.100000023841858
-        ]
-      },
-      {
-        "rows": 100000,
-        "fields": 25,
-        "initialRequests": 0,
-        "initialPaint": 101.20000004768372,
-        "filterMs": 41.300000071525574,
-        "tabMs": 10.299999952316284,
-        "fullFilterMs": 154.10000002384186,
-        "fullTabMs": 73.5,
-        "loadMoreMs": 110,
-        "loadRemainingMs": 221,
-        "baseHeap": 7.935909271240234,
-        "initialHeap": 19.792320251464844,
-        "afterOneHeap": 31.417213439941406,
-        "finalHeap": 43.033103942871094,
-        "peakHeapMiB": 58.595890045166016,
-        "runtimeWindows": [
-          53.199999928474426,
-          39.700000047683716,
-          45.200000047683716,
-          15
-        ],
-        "fixtureWindows": [
-          11.600000023841858,
-          10.899999976158142,
-          11,
-          2
-        ],
-        "hostWaitWindows": [
-          30.600000023841858,
-          31,
-          31
-        ]
-      },
-      {
-        "rows": 500000,
-        "fields": 25,
-        "initialRequests": 0,
-        "initialPaint": 105.5,
-        "filterMs": 41.800000071525574,
-        "tabMs": 7.799999952316284,
-        "fullFilterMs": 743.6999999284744,
-        "fullTabMs": 276.89999997615814,
-        "loadMoreMs": 112,
-        "loadRemainingMs": 1389,
-        "baseHeap": 7.935550689697266,
-        "initialHeap": 19.791656494140625,
-        "afterOneHeap": 31.416397094726562,
-        "finalHeap": 171.49279022216797,
-        "peakHeapMiB": 214.68959045410156,
-        "runtimeWindows": [
-          54.10000002384186,
-          39.60000002384186,
-          47.199999928474426,
-          43.09999990463257,
-          39.699999928474426,
-          47.799999952316284,
-          45.799999952316284,
-          39.699999928474426,
-          42.39999997615814,
-          40.700000047683716,
-          52.5,
-          40.39999997615814,
-          40.60000002384186,
-          44.700000047683716,
-          47.90000009536743,
-          47.39999997615814,
-          29.600000023841858
-        ],
-        "fixtureWindows": [
-          11,
-          11.299999952316284,
-          11.399999976158142,
-          5.400000095367432,
-          7.700000047683716,
-          5.600000023841858,
-          5.5,
-          5.200000047683716,
-          4.900000095367432,
-          4.899999976158142,
-          5.100000023841858,
-          4.899999976158142,
-          4.899999976158142,
-          5.700000047683716,
-          6.099999904632568,
-          5.399999976158142,
-          3.299999952316284
-        ],
-        "hostWaitWindows": [
-          30.800000071525574,
-          30.40000009536743,
-          31.699999928474426,
-          31.5,
-          30.899999976158142,
-          32,
-          30.5,
-          31,
-          31.300000071525574,
-          30.799999952316284,
-          32,
-          31.100000023841858,
-          50.699999928474426,
-          31.90000009536743,
-          32.39999997615814,
-          31.600000023841858
-        ]
-      }
-    ],
-    "legacyFullDatasetComparison": {
-      "rows": 54990,
-      "fields": 21,
-      "simulatedHostLatencyMs": 30,
-      "results": [
+    "localFullSuite": {
+      "unitTests": 970,
+      "contentTests": 32,
+      "runtimeBrowserTests": 74,
+      "playgroundBrowserTests": 15,
+      "packagedVisualBrowserTests": 18,
+      "steps": [
         {
-          "version": "1.7.0.0",
-          "windowRows": 30000,
-          "continuationRequests": 1,
-          "timings": [
-            161,
-            134,
-            140,
-            149,
-            137
-          ]
+          "name": "types:runtime",
+          "seconds": 5.67,
+          "exitCode": 0
         },
         {
-          "version": "1.8.0.0",
-          "windowRows": 30000,
-          "continuationRequests": 1,
-          "timings": [
-            163,
-            135,
-            144,
-            151,
-            143
-          ]
+          "name": "types:web",
+          "seconds": 6.38,
+          "exitCode": 0
+        },
+        {
+          "name": "types:playground",
+          "seconds": 4.66,
+          "exitCode": 0
+        },
+        {
+          "name": "lint",
+          "seconds": 0.71,
+          "exitCode": 0
+        },
+        {
+          "name": "unit",
+          "seconds": 16.74,
+          "exitCode": 0
+        },
+        {
+          "name": "docs",
+          "seconds": 0.46,
+          "exitCode": 0
+        },
+        {
+          "name": "content",
+          "seconds": 1.13,
+          "exitCode": 0
+        },
+        {
+          "name": "browser:runtime",
+          "seconds": 37.22,
+          "exitCode": 0
+        },
+        {
+          "name": "browser:playground",
+          "seconds": 36,
+          "exitCode": 0
+        },
+        {
+          "name": "build:playground",
+          "seconds": 11.35,
+          "exitCode": 0
+        },
+        {
+          "name": "build:website-worker",
+          "seconds": 23.84,
+          "exitCode": 0
+        },
+        {
+          "name": "package:core",
+          "seconds": 46.42,
+          "exitCode": 0
+        },
+        {
+          "name": "package:maps",
+          "seconds": 46.23,
+          "exitCode": 0
+        },
+        {
+          "name": "package:capabilities",
+          "seconds": 0.26,
+          "exitCode": 0
+        },
+        {
+          "name": "browser:packaged-visuals",
+          "seconds": 51.18,
+          "exitCode": 0
         }
       ]
     },
-    "repeatedFullDatasetStress": [
-      {
-        "rows": 500000,
-        "fields": 25,
-        "maxWindowMs": 60.5,
-        "retainedIngest": 177544196,
-        "initialStudio": 184244752,
-        "refreshAndRenderMs": 1624,
-        "timings": [
-          3321,
-          3339,
-          3329,
-          3413,
-          3334
-        ],
-        "heaps": [
-          421448200,
-          421003800,
-          421450340,
-          421925068,
-          422246800
-        ],
-        "peakHeap": 838954191,
-        "retainedGrowth": 1243000,
-        "heapAfterDestroy": 14901540
-      },
-      {
-        "rows": 500000,
-        "fields": 50,
-        "maxWindowMs": 70.70000004768372,
-        "retainedIngest": 227633124,
-        "initialStudio": 234675100,
-        "refreshAndRenderMs": 1742,
-        "timings": [
-          4529,
-          4515,
-          4517,
-          4700,
-          4549
-        ],
-        "heaps": [
-          521621480,
-          522068556,
-          521622144,
-          522066212,
-          522413440
-        ],
-        "peakHeap": 992122386,
-        "retainedGrowth": 344884,
-        "heapAfterDestroy": 14929380
-      }
-    ]
+    "finalBuildChecks": {
+      "focusedUnitTests": 32,
+      "additionalRuntimeBrowserTests": 1,
+      "packagedDynamicSeriesTests": 1,
+      "core": "passed",
+      "maps": "passed",
+      "capabilities": "passed"
+    },
+    "windowsPowerBiDesktop": "unverified"
   },
+  "performanceReport": "docs/dynamic-series-performance.md",
   "artifacts": [
     {
-      "path": "apps/playground/dist/assets/GLTFLoader-D1Ra5YBf.js",
-      "bytes": 47171,
-      "sha256": "61b6426d52480d8c0d575d5b8cedbbc49254085774abfce3132965cfe23602c2"
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.9.0.0-core.pbiviz",
+      "bytes": 2307278,
+      "sha256": "c2ee126b5e9ca57aef32e23f212a1065cfc02f4286a501eafe0497277c1cdd81"
     },
     {
-      "path": "apps/playground/dist/assets/GLTFLoader-D1Ra5YBf.js.map",
-      "bytes": 251630,
-      "sha256": "1db83c15125e901c9205a4d358f85c9e734e814ffde39535e9c89bbb0d4a79e3"
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.9.0.0-maps.pbiviz",
+      "bytes": 2308065,
+      "sha256": "d41ae2bc4f982db96535deadb3fb9f9630f67956ff451576e775cac952035f32"
     },
     {
-      "path": "apps/playground/dist/assets/charts-DHi2Ytw7.js",
-      "bytes": 1083831,
-      "sha256": "993aaa71af3223e07906babe900e788d5b3c677c3def62b04739cf2e5585d3ee"
-    },
-    {
-      "path": "apps/playground/dist/assets/charts-DHi2Ytw7.js.map",
-      "bytes": 6327600,
-      "sha256": "149c9db1f302097a37415e0955daae098f39c6db1a05a1bca069d9748c36288b"
-    },
-    {
-      "path": "apps/playground/dist/assets/fileParser.worker-Co5F6ofa.js",
-      "bytes": 382779,
-      "sha256": "02d743b42bd6d1ce1884e66297dd1b84678be165c6332c973d08aca16b99b811"
-    },
-    {
-      "path": "apps/playground/dist/assets/fileParser.worker-Co5F6ofa.js.map",
-      "bytes": 1784120,
-      "sha256": "bd1512a9ef7fafa7f3b4867d0ac8f72e7a062cb729a17cba7b2d988e03d83f40"
-    },
-    {
-      "path": "apps/playground/dist/assets/index-BvXV4MhL.css",
-      "bytes": 831403,
-      "sha256": "13b17e60ed1d3bb5c20c32137917350c4994915a527203a884e28c215459fd81"
-    },
-    {
-      "path": "apps/playground/dist/assets/index-D063oLKK.js",
-      "bytes": 2255909,
-      "sha256": "58730fab9682994d2555ca8f42e3fed4889b3b6f91a6bd8125cab3d3999fae26"
-    },
-    {
-      "path": "apps/playground/dist/assets/index-D063oLKK.js.map",
-      "bytes": 7491239,
-      "sha256": "e0f8279dc1c9d2e7d83b1a99232d9db210af238e22c713043f3d3deb5b0024e6"
-    },
-    {
-      "path": "apps/playground/dist/assets/maps-DMH1-Xw5.js",
-      "bytes": 183979,
-      "sha256": "1a5aa30c58ec170195865f05a2f0812623726c899416d5f954bcc69df595c950"
-    },
-    {
-      "path": "apps/playground/dist/assets/maps-DMH1-Xw5.js.map",
-      "bytes": 811009,
-      "sha256": "10f3925abe52dcd11c5616ac004faca787c9d2bfb81d498bbc2dfe6ed147597b"
-    },
-    {
-      "path": "apps/playground/dist/assets/mermaid.min-Ttmmddio.js",
-      "bytes": 3543591,
-      "sha256": "4bacf79f2f8f26ce77b6e0c5107f26853dac72482e73c55c1e8e90f05655b3e3"
-    },
-    {
-      "path": "apps/playground/dist/assets/mermaid.min-Ttmmddio.js.map",
-      "bytes": 7971490,
-      "sha256": "2b4c1765c649d4a3355b14bee3eed738e80efde74c3268f69ece586de5221b34"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-CDZp9pFS.js",
-      "bytes": 117814,
-      "sha256": "34677b2cec529d06a7df7280f008ea8e8e4334d9300b27bc0701b4d715308ada"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-CDZp9pFS.js.map",
-      "bytes": 171907,
-      "sha256": "43fa2f1af9b170d41326e4c632819b5b906cfb6ec41cda43890aa12b943c95d0"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-CIl_dYwj.js",
-      "bytes": 177012,
-      "sha256": "bbec6c055966659a701ea674c55035b348f8ab234e51abd04ff8eeaf34aee118"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-CIl_dYwj.js.map",
-      "bytes": 259211,
-      "sha256": "10566cfb23f059c38bc70cfba3aa895f730f698c55334c2a4bb928a1346d7b1f"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-CYwhLNMA.js",
-      "bytes": 315124,
-      "sha256": "bc4735945a5efb02b9ba7b0a86180267f6db897be84ef0aee1f82e0586970082"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-CYwhLNMA.js.map",
-      "bytes": 455623,
-      "sha256": "9741a8290c3b34b3a2cbe9fc552b6a8ce9619c11ed8d363ad007781b03b1c884"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-Dh0NBT3m.js",
-      "bytes": 111101,
-      "sha256": "ab48cf17cfa0152a3a4d08f2ce303cc5e528320459cad910c1c414db476c032e"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-Dh0NBT3m.js.map",
-      "bytes": 162035,
-      "sha256": "b466a267322529191d94dde8e80e30cc5852e93d3aff4e25faf5b667fcc3b8ba"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-DvvnpAg7.js",
-      "bytes": 220421,
-      "sha256": "d742d3df954c56f0c3e1e2f194b44f129d25d0c40aedd2a0123c6c7c95b4110c"
-    },
-    {
-      "path": "apps/playground/dist/assets/project-DvvnpAg7.js.map",
-      "bytes": 326778,
-      "sha256": "cd13b39a9961500aba97ee929ab43f8e79a77a51b0fd9e66b1291fd47f05ba58"
-    },
-    {
-      "path": "apps/playground/dist/assets/sceneRuntime-CXuMdY1P.js",
-      "bytes": 636148,
-      "sha256": "a567acad6626cc9eadc88d2ba0ac81771dbf8f4f328fbafc86c1f763a4726dd7"
-    },
-    {
-      "path": "apps/playground/dist/assets/sceneRuntime-CXuMdY1P.js.map",
-      "bytes": 3079545,
-      "sha256": "9303ea28ddbbc1025b69408f93f749b427a16019287d09448bc4ca0cc9e3f58f"
-    },
-    {
-      "path": "apps/playground/dist/assets/spreadsheet-BW32yMZ9.js",
-      "bytes": 365830,
-      "sha256": "df337e2c4522d6dc275bff5a2c6da82131dc6fbbf47646defa049625759c9767"
-    },
-    {
-      "path": "apps/playground/dist/assets/spreadsheet-BW32yMZ9.js.map",
-      "bytes": 1696817,
-      "sha256": "7cb70b573ddf55357d5ad17210065ee059a64102b4719b1c4f12a7cbc6c1fbb6"
-    },
-    {
-      "path": "apps/playground/dist/index.html",
-      "bytes": 816,
-      "sha256": "cd884bbba20f79c31e5c9cf3ff55fe643d75038052764078267f32e7c7a2b171"
-    },
-    {
-      "path": "apps/web/public/runtime/GLTFLoader-wfcX11LZ.mjs",
-      "bytes": 69208,
-      "sha256": "c3d09dad0ad1a48ccc324c755194a2a8faa20e6eb615eb09a10e5aabd79fd265"
-    },
-    {
-      "path": "apps/web/public/runtime/assets/fileParser.worker-DgrYMI40.js",
-      "bytes": 619464,
-      "sha256": "8138a5caecb2eccb1a8c1e92d4803b32aa647c55e55026467cf14d0e40d09ce8"
-    },
-    {
-      "path": "apps/web/public/runtime/charts-BrMX1big.mjs",
-      "bytes": 1587520,
-      "sha256": "ae391910599a76588e958165f0b4d840af4f1c1522c6fd1ca73527ec7c1e5874"
-    },
-    {
-      "path": "apps/web/public/runtime/hyperpbi-island.css",
-      "bytes": 1031688,
-      "sha256": "43d71c827d746ca1c263842480c55122c8d35a69c18f3928b744995ac196cfac"
-    },
-    {
-      "path": "apps/web/public/runtime/hyperpbi-island.js",
-      "bytes": 168,
-      "sha256": "adf6564a7a88d72042d14e8074857edae7657212b00a21c80a40a16e76b8796b"
-    },
-    {
-      "path": "apps/web/public/runtime/index-CmpbDgZx.mjs",
-      "bytes": 3205499,
-      "sha256": "74bcedc0ce6174884dc74ac7ea319bdf89a7798945a82faf3c4baba13431c196"
-    },
-    {
-      "path": "apps/web/public/runtime/maps-CWfhSxLk.mjs",
-      "bytes": 363176,
-      "sha256": "93bd848cbd6dba445065fb428c02a0213bbe2d24fdc4d8c7fa6d2e3c0621030b"
-    },
-    {
-      "path": "apps/web/public/runtime/mermaid.min-CcCwTIc8.mjs",
-      "bytes": 4691278,
-      "sha256": "4ee12373a3033519316fdd445a2ac618906e75a9af183ef71a6594e5c970fd1d"
-    },
-    {
-      "path": "apps/web/public/runtime/sceneRuntime-BJiZhL3M.mjs",
-      "bytes": 1066795,
-      "sha256": "434fd24238256e83a7736dcc01f8ea89dc40db744105770cd5b77b0f9ed830e3"
-    },
-    {
-      "path": "apps/web/public/runtime/spreadsheet-BHMLTf8C.mjs",
-      "bytes": 598474,
-      "sha256": "9820aaa80c99b6df8b0329f3a814523fbbc3a2038a6138d28e1dbf44f9a64b9e"
-    },
-    {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.8.0.0-core.pbiviz",
-      "bytes": 2298541,
-      "sha256": "8be185a33a74b7d96aca73e0c52ea5a50bfd8602d6656b70719570781c3c9926"
-    },
-    {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.8.0.0-maps.pbiviz",
-      "bytes": 2299608,
-      "sha256": "864cfe3210fc99e9e537c06331aab2e8086be04f3ad0712d33b4ea09de03de8b"
-    },
-    {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.8.0.0.pbiviz",
-      "bytes": 2299608,
-      "sha256": "864cfe3210fc99e9e537c06331aab2e8086be04f3ad0712d33b4ea09de03de8b"
-    },
-    {
-      "path": "dist/hyperpbi-web-sites.zip",
-      "bytes": 27962442,
-      "sha256": "3c3e1fb5001192b4cfb6156b079e84ff18881b1e8e30b168449d7b33ffd6750e"
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.9.0.0.pbiviz",
+      "bytes": 2308065,
+      "sha256": "d41ae2bc4f982db96535deadb3fb9f9630f67956ff451576e775cac952035f32"
     },
     {
       "path": "dist/package-capability-profiles.json",
@@ -558,7 +126,7 @@
     {
       "path": "dist/package.json",
       "bytes": 649,
-      "sha256": "c42508a65836cc7bdc586ac94b40513b2bb2eb2a4a045ce0e4d0a3b558e773b2"
+      "sha256": "30649c2b0dee977a69a92ad5411eaeef548d91c99dd31ad234d1d0caa0ee05ed"
     }
   ]
 }
