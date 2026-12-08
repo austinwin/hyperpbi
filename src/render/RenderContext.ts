@@ -83,6 +83,7 @@ export interface RenderContextValue {
     dynamicEventKeys?: ReadonlySet<string>;
     emitDynamicEvent?: (source: string, event: DynamicTrigger["event"], values: DynamicContext) => void;
     datasetLineage?: number[][];
+    datasetLineageAt?: (index: number) => number[];
     /** Internal interaction payload row indices are local to this dataset unless marked as Power BI source indices. */
     interactionIndexSpace?: "component" | "powerbi";
     /** Use original row keys for linked internal filtering while retaining semantic external-filter fields. */

@@ -7,6 +7,7 @@ import { aggregationFieldPolicy, supportedAggregations } from "../fields/aggrega
 import { validateMapComponentSchema } from "./mapSchemaValidation";
 import { validateApplicationComponentSchema } from "./applicationSchemaValidation";
 import { chartStyleErrors } from "../components/charts/chartStyle";
+import { dynamicSeriesErrors } from "../components/charts/dynamicSeriesConfig";
 import { sanitizeEChartOptions } from "../components/charts/safeEChartOptions";
 import { validateDynamicContent } from "./dynamicContentValidation";
 
@@ -38,7 +39,16 @@ export function validateV2Schema(value:unknown):{valid:boolean;schema?:HyperPbiS
         const aggregations=new Set(supportedAggregations);if(component.aggregation!==undefined&&!aggregations.has(String(component.aggregation) as typeof supportedAggregations[number]))diagnostics.push({code:"INVALID_ENUM_VALUE",severity:"error",path:`${path}/aggregation`,componentId,message:`Aggregation “${String(component.aggregation)}” is not supported.`,received:component.aggregation,suggestions:closestMatches(String(component.aggregation),aggregations)});
         if(type==="matrix"&&Array.isArray(component.values)){if(component.values.length===0)diagnostics.push({code:"INVALID_PROPERTY_TYPE",severity:"error",path:`${path}/values`,componentId,message:"Matrix values must contain at least one metric."});component.values.forEach((raw,index)=>{const metricPath=`${path}/values/${index}`;if(!object(raw)){diagnostics.push({code:"INVALID_PROPERTY_TYPE",severity:"error",path:metricPath,componentId,message:"Matrix values must be metric objects.",received:raw});return;}if(raw.aggregation!==undefined&&!aggregations.has(String(raw.aggregation) as typeof supportedAggregations[number])){diagnostics.push({code:"INVALID_ENUM_VALUE",severity:"error",path:`${metricPath}/aggregation`,componentId,message:`Aggregation “${String(raw.aggregation)}” is not supported.`,received:raw.aggregation,suggestions:closestMatches(String(raw.aggregation),aggregations)});return;}const policy=aggregationFieldPolicy(raw.aggregation);if(policy.field==="required"&&(typeof raw.field!=="string"||!raw.field))diagnostics.push({code:"MISSING_REQUIRED_PROPERTY",severity:"error",path:`${metricPath}/field`,componentId,message:`Matrix ${policy.aggregation} aggregation requires a field.`});if(policy.whereField==="required"&&(!object(raw.where)||typeof raw.where.field!=="string"||!raw.where.field))diagnostics.push({code:"MISSING_REQUIRED_PROPERTY",severity:"error",path:`${metricPath}/where/field`,componentId,message:"Matrix countWhere aggregation requires where.field."});});}
         if (component.chartStyle !== undefined) for (const message of chartStyleErrors(component.chartStyle)) diagnostics.push({code:"INVALID_PROPERTY_TYPE",severity:"error",path:`${path}/${message.match(/^chartStyle(?:\/[\w]+)*/)?.[0] ?? "chartStyle"}`,componentId,message});
-        if (component.options !== undefined && componentDescriptors.find(descriptor=>descriptor.type===type)?.category === "Charts") for (const message of sanitizeEChartOptions(component.options).warnings) diagnostics.push({code:"INVALID_PROPERTY_TYPE",severity:"error",path:`${path}/options`,componentId,message});
+        if (component.options !== undefined && (type === "advancedChart" && component.seriesBy !== undefined || componentDescriptors.find(descriptor=>descriptor.type===type)?.category === "Charts")) for (const message of sanitizeEChartOptions(component.options).warnings) diagnostics.push({code:"INVALID_PROPERTY_TYPE",severity:"error",path:`${path}/options`,componentId,message});
+        if (type === "advancedChart" && component.seriesBy !== undefined) {
+            for (const message of dynamicSeriesErrors(component.seriesBy, component.options, component.maxDataRows, component.chartStyle)) {
+                diagnostics.push({ code: "INVALID_PROPERTY_TYPE", severity: "error", path: `${path}/seriesBy`, componentId, message });
+            }
+        }
+        if (type === "tabs" && component.toolbar !== undefined) {
+            if (Array.isArray(component.toolbar)) component.toolbar.forEach((item, index) => visit(item, `${path}/toolbar/${index}`));
+            else diagnostics.push({ code: "INVALID_PROPERTY_TYPE", severity: "error", path: `${path}/toolbar`, componentId, message: "Tab header controls must be a component array." });
+        }
         if(type==="map")diagnostics.push(...validateMapComponentSchema(component,path,componentId));
         if(type==="dynamicContent") {
             diagnostics.push(...validateDynamicContent(component,path,componentId));

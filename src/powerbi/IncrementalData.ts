@@ -88,15 +88,15 @@ export class IncrementalData {
         if (!isNewQuery && (!view || !this.awaitingSegment || this.waitingForReplacement || this.seen.has(view))) return false;
         const input = dataViewRows(view);
         const dictionary = buildFieldDictionary(input.columns, this.dictionary);
+        const metadataSignature = JSON.stringify(dictionary.fields);
         if (isNewQuery) {
-            const signature = JSON.stringify(dictionary.fields);
-            const fields = signature === this.fieldSignature ? this.dictionary : dictionary;
-            const previous = (signature === this.fieldSignature || missingBoundQuery) ? this.refreshSnapshot() : undefined;
+            const fields = metadataSignature === this.fieldSignature ? this.dictionary : dictionary;
+            const previous = (metadataSignature === this.fieldSignature || missingBoundQuery) ? this.refreshSnapshot() : undefined;
             const supersededRequest = this.awaitingSegment || this.possibleObsoleteContinuation;
             this.reset();
             this.previousSnapshot = previous;
             this.possibleObsoleteContinuation = supersededRequest;
-            this.fieldSignature = signature;
+            this.fieldSignature = metadataSignature;
             this.dictionary = fields;
             this.keys = new DashboardRowKeys(fields);
             this.buffer = { fields: fields.fields, rows: [], rowKeys: [] };
@@ -111,7 +111,6 @@ export class IncrementalData {
             this.status = { ...this.status, ignoredSegments: (this.status.ignoredSegments ?? 0) + 1 };
             return false;
         }
-        const metadataSignature = JSON.stringify(dictionary.fields);
         if (!isNewQuery && metadataSignature !== this.fieldSignature) {
             this.dictionary = dictionary;
             this.fieldSignature = metadataSignature;

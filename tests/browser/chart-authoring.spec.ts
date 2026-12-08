@@ -51,3 +51,28 @@ test("compact chart authoring remains keyboard accessible in dark mode",async({p
     await expect(page.getByLabel("Search properties",{exact:true})).toHaveCSS("background-color","rgb(30, 41, 59)");
     if(process.platform==="win32")await expect(page).toHaveScreenshot("compact-chart-dark.png",{animations:"disabled"});
 });
+
+test("Studio configures dynamic series, native legend, and category overrides without JSON", async ({ page }) => {
+    await page.goto("/tests/browser/chart-authoring.html?dynamic=1");
+    await page.getByRole("treeitem", { name: /Pressure readings/ }).click();
+    const editor = page.getByRole("region", { name: "Chart configuration" });
+    await editor.getByRole("button", { name: "Enable dynamic series" }).click();
+    await editor.getByLabel("Series category", { exact: true }).selectOption("station");
+    await editor.getByLabel("X field", { exact: true }).selectOption("date");
+    await editor.getByLabel("Y value field", { exact: true }).selectOption("temperature");
+    await editor.getByLabel("Series type", { exact: true }).selectOption("area");
+    await expect.poll(() => page.evaluate(() => window.chartAuthoring.option()?.series?.map((series: { name: string }) => series.name).sort()))
+        .toEqual(["North", "South", "West"]);
+    await editor.getByRole("button", { name: "Series", exact: true }).click();
+    await editor.getByLabel("Category value", { exact: true }).fill("North");
+    await editor.getByRole("button", { name: "Add category override" }).click();
+    await editor.getByLabel("Color for North", { exact: true }).fill("#2357ac");
+    await editor.getByLabel("Color for North", { exact: true }).press("Tab");
+    await expect.poll(() => page.evaluate(() => window.chartAuthoring.option().series.find((series: { name: string }) => series.name === "North")?.itemStyle.color))
+        .toBe("#2357ac");
+    await editor.getByRole("button", { name: "Appearance", exact: true }).click();
+    await editor.getByLabel("Orientation", { exact: true }).selectOption("vertical");
+    await editor.getByLabel("Selection mode", { exact: true }).selectOption("single");
+    await expect.poll(() => page.evaluate(() => window.chartAuthoring.option().legend[0].selectedMode)).toBe("single");
+    await expect.poll(() => page.evaluate(() => JSON.parse(window.chartAuthoring.specification).components[0].seriesBy.type)).toBe("area");
+});

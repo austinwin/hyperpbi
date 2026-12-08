@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0 — Dynamic chart series and native legends
+
+- Add `advancedChart.seriesBy` for slicer-aware line, area, bar and scatter series. Native legends retain selections across data changes and resize, with horizontal pagination and single or multiple selection.
+- Configure field bindings, shared styles, category overrides and legend behavior in Visual Inspector. Add tab header controls and state-based visibility. Ship a complete SCADA pressure dashboard with four resolutions.
+- Speed up Power BI row keys, defer dataset lineage and chart bindings, and reuse unchanged filtered views. Add chart option, render and resize timings.
+- Add the native Power BI query-window setting and Studio presets for total row limits. Mark progressive raw trend charts as loaded rows only.
+- Ship Core and Maps as 1.9.0.0. [Chart documentation](docs/advanced-authoring.md) · [Data loading](docs/powerbi-data-loading.md)
+
 ## 1.8.0 — On-demand Power BI data windows
 
 - Default new reports to Adaptive and preserve Full Dataset for existing reports. Add On Demand with native table pagination.

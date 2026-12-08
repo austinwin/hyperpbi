@@ -26,6 +26,50 @@ Use a combo chart to bind independent line/bar series, choose their aggregations
 }
 ```
 
+## Dynamic series
+
+In Visual Inspector, select **Advanced ECharts → Data → Enable dynamic series**. Choose a grouping category, X field, numeric Y field and mark type. The **Series** tab configures markers, shared appearance and individual category colors. The **Appearance** tab configures the native legend.
+
+```json
+{
+  "type": "advancedChart",
+  "id": "facilityPressure",
+  "heightMode": "fill",
+  "minHeight": 220,
+  "seriesBy": {
+    "field": "plant",
+    "x": "hourDateTime",
+    "y": "averagePressure",
+    "type": "line",
+    "gapAfter": 3600000,
+    "series": { "showSymbol": false, "lineStyle": { "width": 2 } },
+    "overrides": [{ "value": "North Intake", "series": { "itemStyle": { "color": "#1d70b8" } } }]
+  },
+  "options": {
+    "useUTC": true,
+    "xAxis": { "type": "time", "axisLabel": { "formatter": "{MM}-{dd} {HH}:{mm}" } },
+    "yAxis": { "min": 0 },
+    "legend": { "type": "scroll", "orient": "horizontal", "selectedMode": "multiple" },
+    "tooltip": { "trigger": "axis", "renderMode": "richText" }
+  }
+}
+```
+
+| Property | Behavior |
+| --- | --- |
+| `field`, `x`, `y` | Required field aliases or keys in the chart's bound dataset. Each valid source row produces a point. Use a logical dataset with `groupBy` and `metrics` to aggregate repeated readings at a chosen grain. |
+| `type` | `line`, `area`, `bar` or `scatter`. A single Cartesian X and Y axis serve all generated series. Datetime and numeric X values sort within each series. A category axis follows the first appearance of each X label in the input. |
+| `gapAfter` | Optional positive gap threshold for line/area on numeric or datetime axes. Use milliseconds for datetime. Categorical line charts break at skipped category positions. Explicit missing or invalid Y values are gaps. Zero remains a valid value on linear axes. Logarithmic axes require positive values. |
+| `series` | Shared declarative ECharts series options. Examples include `showSymbol`, `smooth`, `connectNulls`, `lineStyle`, `itemStyle`, and `areaStyle`. |
+| `overrides` | An array of `{ "value": category, "series": { ... } }` objects. Keys match the category value including its type. Each entry overrides shared styling for its category. Default category colors stay stable across filtering. |
+| `options.legend` | Scrollable horizontal legend and multiple selection by default. Use `orient: "vertical"`, `selectedMode: "single"`, `top: 0` or `show: false` as needed. `selected` can set initial choices by category name. Only categories with a valid point appear. |
+
+HyperPBI generates the series identities, data, and legend items. Dynamic charts use the full bound row view. The static advanced chart path keeps its existing explicit ECharts series, datasets, and `maxDataRows` behavior. The same declarative option validation applies to both paths.
+
+Use `tabs.toolbar` to place controls opposite the mode tabs. A component with `visibleWhen: { "stateKey": "resolution", "equals": "1D" }` mounts only when the state matches. Combine a segmented control with `heightMode: "fill"` on the containing layout and chart to keep the plot sized to the available space.
+
+The full SCADA example includes System Overview and Facility Trend tabs and 1H, 1D, 1W, and 1M resolutions. In Playground, import the CSV as the primary source and open the JSON in the specification editor. In Power BI, import the CSV, set the four timestamp columns to Date/Time and pressure to Decimal Number, then bind the six columns to Values using **Don't summarize** for pressure. Use a facility slicer in the report. The example calculates unweighted means over the available hourly readings. For weighted or non-additive pressure measures, supply the corresponding model measure at the intended grain. [Complete JSON](../examples/specs/scada-pressure-trends.json) · [Sample CSV](../examples/data/scada-pressure-trends.csv)
+
 Series controls include supported symbols, line styles, smoothing/steps, stacking, gradients, labels, reference lines/bands and numeric thresholds. Threshold colors apply to data items such as bars and point symbols. They do not imply arbitrary geoprocessing or custom JavaScript renderers. Animation, zoom, plot margins and no-data text are available. Existing chart adapters still implement gauge, waterfall, treemap, heatmap, funnel, Sankey and radar semantics.
 
 ## Safe options and compatibility

@@ -10,6 +10,20 @@ const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2
 export function formatBuiltInChartValue(value: unknown): string { if (typeof value === "number" && Number.isFinite(value)) return numberFormat.format(value); if (value instanceof Date) return value.toLocaleDateString(); if (value == null) return ""; if (Array.isArray(value)) return value.map(formatBuiltInChartValue).filter(Boolean).join(", "); if (typeof value === "object") return ""; return String(value); }
 const escapeTooltip=(value:string)=>value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]!));
 export function formatBuiltInChartTooltip(input: TooltipParam | TooltipParam[]): string { return (Array.isArray(input) ? input : [input]).map(param => { const name=escapeTooltip(formatBuiltInChartValue(param.name));const value=escapeTooltip(formatBuiltInChartValue(param.value));const series=!name?escapeTooltip(formatBuiltInChartValue(param.seriesName)):"";return `${param.marker??""}${name||series}${name||series?": ":""}${value}`; }).filter(Boolean).join("<br/>"); }
+export function formatRichTextChartTooltip(input: TooltipParam | TooltipParam[]): string {
+    return (Array.isArray(input) ? input : [input]).map(param => {
+        const name = formatBuiltInChartValue(param.name) || formatBuiltInChartValue(param.seriesName);
+        const value = formatBuiltInChartValue(param.value);
+        const text = `${name}${name && value ? ": " : ""}${value}`.replace(/[{}]/g, brace => brace === "{" ? "｛" : "｝");
+        return `${param.marker ?? ""}${text}`;
+    }).filter(Boolean).join("\n");
+}
+
+export function useMatchingTooltipFormatter(option: EChartsCoreOption): EChartsCoreOption {
+    const tooltip = option.tooltip as { renderMode?: string; formatter?: unknown } | undefined;
+    return tooltip?.renderMode === "richText" && tooltip.formatter === formatBuiltInChartTooltip
+        ? { ...option, tooltip: { ...tooltip, formatter: formatRichTextChartTooltip } } : option;
+}
 export function scaleScatterPointSizes(values: number[]): number[] {
     let min = Infinity, max = -Infinity;
     for (const value of values) if (Number.isFinite(value)) {
@@ -47,5 +61,5 @@ export function bindingWithLineage(
     };
 }
 export function groupRows(rows: DataRow[], category: string, measure: string|undefined, aggregation: MetricDefinition["aggregation"] = "sum") { const groups=new Map<string,{key:string;rawKey:Primitive;rows:DataRow[]}>();for(const row of rows){const rawKey=row[category];const key=String(rawKey??"(Blank)");const group=groups.get(key)??{key,rawKey,rows:[]};group.rows.push(row);groups.set(key,group);}return Array.from(groups.values()).map(group=>({...group,value:Number(aggregateValue(group.rows,measure,aggregation)??0)})); }
-export function semanticResult(base: EChartsCoreOption, component: BaseChartComponent, bindings: ChartDatumBinding[], warnings: string[] = []): ChartBuildResult { const merged=mergeSemanticChartOptions(base,component.options);return{option:merged.option,bindings,warnings:Array.from(new Set([...warnings,...merged.warnings]))}; }
+export function semanticResult(base: EChartsCoreOption, component: BaseChartComponent, bindings: ChartDatumBinding[], warnings: string[] = []): ChartBuildResult { const merged=mergeSemanticChartOptions(base,component.options);return{option:useMatchingTooltipFormatter(merged.option),bindings,warnings:Array.from(new Set([...warnings,...merged.warnings]))}; }
 export function intentColor(intent: UiIntent|undefined, context: ChartBuildContext, fallback: string): string { if(intent==="success")return context.theme.success;if(intent==="warning")return context.theme.warning;if(intent==="danger")return context.theme.danger;if(intent==="primary")return context.theme.primary;return fallback; }

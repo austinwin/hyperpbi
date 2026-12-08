@@ -85,6 +85,8 @@ export interface ComponentBase {
     aspectRatio?: number;
     className?: string;
     hidden?: boolean;
+    /** Mount the component only when this dashboard state value matches. */
+    visibleWhen?: { stateKey: string; equals: string | number | boolean | null };
     props?: Record<string, unknown>;
     style?: Record<string, string | number>;
     css?: string;
@@ -279,6 +281,18 @@ export interface AdvancedChartComponent extends BaseChartComponent {
     x?: string;
     y?: string;
     pointSize?: string;
+    seriesBy?: DynamicChartSeries;
+}
+
+export interface DynamicChartSeries {
+    field: string;
+    x: string;
+    y: string;
+    type: "line" | "area" | "bar" | "scatter";
+    /** Insert a line gap when adjacent x values are farther apart. Time axes use milliseconds. */
+    gapAfter?: number;
+    series?: Record<string, unknown>;
+    overrides?: Array<{ value: string | number | boolean; series: Record<string, unknown> }>;
 }
 
 export interface ComboChartSeries {
@@ -495,6 +509,7 @@ export interface ContentComponent extends ComponentBase {
 export interface TabsComponent extends ComponentBase {
     type: "tabs";
     tabs: Array<{ id: string; title: string; children?: DashboardComponent[] }>;
+    toolbar?: DashboardComponent[];
 }
 
 export interface TimelineComponent extends ComponentBase {

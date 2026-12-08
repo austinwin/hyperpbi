@@ -1,7 +1,7 @@
 import type { ComponentCapability, ComponentCategory, ComponentComplexity, ComponentMaturity, InspectorPropertyDescriptor } from "./componentTypes";
 
 export type ComponentRenderMode = "direct" | "overlay";
-export type FieldTraversalHandler = "scalar" | "field-array" | "table-columns" | "matrix-rows" | "matrix-values" | "combo-series" | "radar-indicators" | "display-metrics" | "detail-groups" | "item-bindings" | "repeat-bindings" | "template" | "interaction" | "event-actions" | "where-expression" | "value-from-row" | "map-layers" | "svg-elements" | "nested-chart" | "chart-events" | "chart-drill";
+export type FieldTraversalHandler = "scalar" | "field-array" | "table-columns" | "matrix-rows" | "matrix-values" | "combo-series" | "radar-indicators" | "display-metrics" | "detail-groups" | "item-bindings" | "repeat-bindings" | "template" | "interaction" | "event-actions" | "where-expression" | "value-from-row" | "map-layers" | "svg-elements" | "nested-chart" | "chart-events" | "chart-drill" | "dynamic-series";
 export interface FieldReferenceDescriptor { property:string; requirement:"any"|"numeric"; handler:FieldTraversalHandler; }
 export interface ComponentContainerDescriptor { property:string; kind:"array"|"tabs"|"accordion"|"single"; allowedTypes?:string[]; }
 export interface ComponentMaturityEvidence {
@@ -25338,7 +25338,7 @@ export const componentDescriptors:ComponentDescriptor[] = [
     "category": "Advanced components",
     "maturity": "experimental",
     "complexity": "advanced",
-    "useWhen": "JSON-only ECharts escape hatch for uncommon configurations not represented by a first-class HyperPBI chart",
+    "useWhen": "Dynamic category series and declarative ECharts options for custom charts",
     "capabilities": {
       "fields": true,
       "calculations": true,
@@ -25611,7 +25611,7 @@ export const componentDescriptors:ComponentDescriptor[] = [
       }
     ],
     "documentation": {
-      "summary": "JSON-only ECharts escape hatch for uncommon configurations not represented by a first-class HyperPBI chart",
+      "summary": "Dynamic category series and declarative ECharts options for custom charts",
       "accessibility": [
         "ECharts options are recursively sanitized. JavaScript functions, event handlers, executable markup, and external URLs are blocked."
       ]
@@ -25808,6 +25808,7 @@ componentDescriptors.push({
 });
 
 const sharedApplicationProperties:InspectorPropertyDescriptor[] = [
+  { property: "visibleWhen", label: "Show when state matches", control: "json", group: "Layout", help: "Show and evaluate this component when a dashboard state value equals the authored scalar." },
   {property:"order",label:"Base order",control:"number",group:"Layout",help:"Base visual order before responsive overrides."},
   {property:"responsive",label:"Responsive breakpoints",control:"json",group:"Layout",help:"Mobile-first xs, sm, md, lg, and xl span/order/visibility/layout overrides."},
   {property:"heightMode",label:"Height mode",control:"enum",options:["auto","fixed","fill","aspectRatio"],group:"Layout",help:"Fill propagates a bounded height through nested layouts, tabs, cards, maps, tables, and charts."},
@@ -25820,6 +25821,13 @@ const extendDescriptor=(type:string,properties:InspectorPropertyDescriptor[],fie
   for(const field of fields)if(!descriptor.fields.some(item=>item.property===field.property&&item.handler===field.handler))descriptor.fields.push(field);
 };
 for(const descriptor of componentDescriptors)for(const property of sharedApplicationProperties){if(!descriptor.schema.allowed.includes(property.property))descriptor.schema.allowed.push(property.property);if(!descriptor.inspector.some(item=>item.property===property.property))descriptor.inspector.push({...property});}
+extendDescriptor("advancedChart", [
+  { property: "seriesBy", label: "Dynamic series", control: "json", group: "Data", help: "Generate a line, area, bar, or scatter series for each active category. Use field, x, y, and type." },
+], [{ property: "seriesBy", requirement: "any", handler: "dynamic-series" }]);
+extendDescriptor("tabs", [
+  { property: "toolbar", label: "Tab header controls", control: "json", group: "Content", help: "Controls in the header, aligned opposite the tab list." },
+]);
+componentDescriptors.find(item => item.type === "tabs")?.containers.push({ property: "toolbar", kind: "array" });
 extendDescriptor("split",[
   {property:"sizes",label:"Initial pane sizes",control:"json",group:"Layout"},
   {property:"minSizes",label:"Minimum pane sizes",control:"json",group:"Layout"},
@@ -25888,7 +25896,7 @@ for (const descriptor of componentDescriptors) {
     interactions:descriptor.capabilities.interactions?true:"not-applicable",focusedTests
   };
 }
-for (const descriptor of componentDescriptors) if (descriptor.category === "Charts" && descriptor.schema.allowed.includes("options")) {
+for (const descriptor of componentDescriptors) if ((descriptor.category === "Charts" || descriptor.type === "advancedChart") && descriptor.schema.allowed.includes("options")) {
   descriptor.schema.allowed.push("chartStyle");
   descriptor.inspector.push({property:"chartStyle",label:"Chart presentation",control:"json",group:"Appearance",order:Math.max(0,...descriptor.inspector.map(property=>property.order??0))+10,advanced:true,help:"Use the visual chart configuration panel for axes, series, labels, annotations and navigation."});
 }

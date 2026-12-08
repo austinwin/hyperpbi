@@ -111,6 +111,7 @@ function childComponents(component: DashboardComponent): DashboardComponent[] {
     if ("children" in component && Array.isArray(component.children)) result.push(...component.children);
     if ("footer" in component && Array.isArray(component.footer)) result.push(...component.footer);
     if (component.type === "tabs" && "tabs" in component && Array.isArray(component.tabs)) {
+        result.push(...(component.toolbar ?? []));
         for (const tab of component.tabs) result.push(...(tab.children ?? []));
     }
     if (component.type === "accordion" && "items" in component && Array.isArray(component.items)) {

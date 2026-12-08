@@ -172,8 +172,12 @@ test("selects the tank and updates its level, pump colors, and flow with the sce
     await expect.poll(async () => (await canvas.screenshot()).equals(frame)).toBe(false);
     await scene.getByRole("button", { name: "Pause flow" }).click();
     await expect(scene.getByRole("button", { name: "Play flow" })).toBeVisible();
-    const paused = await canvas.screenshot();
-    expect((await canvas.screenshot()).equals(paused)).toBe(true);
+    // Wait for the final queued WebGL draw after the pause control updates.
+    await expect.poll(async () => {
+        const paused = await canvas.screenshot();
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        return (await canvas.screenshot()).equals(paused);
+    }).toBe(true);
 
     await page.getByRole("button", { name: "Peak demand", exact: true }).click();
     await expect(level).toHaveText("61");

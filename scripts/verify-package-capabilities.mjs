@@ -25,6 +25,12 @@ for (const profile of profiles) {
     }
     const capabilities = await readPackagedCapabilities(archive);
     const window = capabilities.dataViewMappings?.[0]?.table?.rows?.dataReductionAlgorithm?.window?.count;
+    const customization = capabilities.dataReductionCustomization?.table?.rowCount;
+    if (customization?.defaultValue !== window || customization?.propertyIdentifier?.objectName !== "dataReductionCustomization" ||
+        customization?.propertyIdentifier?.propertyName !== "rowCount" ||
+        capabilities.objects?.dataReductionCustomization?.properties?.rowCount?.type?.numeric !== true) {
+        throw new Error(`${profile} package is missing the native query window setting.`);
+    }
     if (window !== 30000) throw new Error(`${profile} package must request 30,000-row Power BI windows. Received ${String(window)}.`);
     if (capabilities.dataViewMappings[0].conditions?.some(condition => condition.values?.max !== undefined)) throw new Error(`${profile} package imposes an arbitrary field count limit.`);
     const packagedRoles = capabilities.dataRoles ?? [];

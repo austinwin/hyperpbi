@@ -61,6 +61,10 @@ Use the canonical component catalog included with the prompt. It contains 82 typ
 
 Prefer first-class components over custom markup: `card` over a simulated card, `listGroup` over a hand-built list, `dataGrid`/`detailPanel` over manual detail HTML, semantic charts over `advancedChart`, and `svg` over `svgMarkup`.
 
+For slicer-aware multi-series charts, use `advancedChart.seriesBy` with `field`, `x`, `y` and `type` (line, area, bar, or scatter). Put shared series options in `seriesBy.series` and category-specific options in `seriesBy.overrides`. Use `options.legend` for native scrolling, orientation, and single or multiple selection. Bind X to a time axis for datetime values and use `gapAfter` in milliseconds to break lines across absent intervals. Keep ECharts options declarative and let HyperPBI generate series and legend items.
+
+For a shared row with mode tabs and resolution controls, put the controls under `tabs.toolbar`. Use `visibleWhen: { stateKey, equals }` to mount the selected resolution. Use logical datasets to aggregate delivered rows at the authored grain.
+
 Exclude deprecated types. Include experimental types only when explicitly requested and beta types only when explicitly requested or advanced authoring is selected. Stable requires renderer, strict schema, applicable field metadata, Inspector metadata, valid example, responsive/empty-state behavior, accessibility guidance, focused tests, and documentation evidence.
 
 Shared 2.0 properties include `type`, `id`, `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, and `uiAction`. An interaction object is not required on every component.

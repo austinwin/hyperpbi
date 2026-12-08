@@ -265,7 +265,7 @@ export function createComponentRowRouter(
     sourceRows: DataRow[],
     sourceRowKeys: string[],
     dashboardRows: DataRow[],
-    datasetLineage?: number[][],
+    datasetLineage?: number[][] | ((index: number) => number[]),
     powerBiSourceRowKeys?: string[],
 ) {
     // Filters and row arrays are immutable snapshots. A single matching pass
@@ -285,7 +285,7 @@ export function createComponentRowRouter(
         return row => {
             const localIndex = sourceIndex.get(row);
             if (localIndex === undefined) return false;
-            const lineage = datasetLineage?.[localIndex];
+            const lineage = typeof datasetLineage === "function" ? datasetLineage(localIndex) : datasetLineage?.[localIndex];
             return lineage ? lineage.some(index => matchSource(index, localIndex)) : matchSource(localIndex, localIndex);
         };
     };

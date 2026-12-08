@@ -18,6 +18,7 @@ import { dynamicEventKey } from "../../fragments/fragmentTypes";
 import { createInteractionPayload } from "../../interactions/interactionPayload";
 import { resolveInteractionPolicy } from "../../interactions/interactionPolicy";
 import { getChartAdapter } from "./adapters/registry";
+import { layoutDynamicChart, type DynamicEChartOption } from "./dynamicChartLayout";
 import type { ChartBuildContext, ChartBuildResult, ChartDatumBinding } from "./adapters/types";
 import {
     bindingsForBrush,
@@ -67,6 +68,13 @@ const sameValue = (left: unknown, right: unknown): boolean => {
 
 function componentAtDrillLevel(component: ChartComponent, level: ChartDrillLevelDefinition | undefined): ChartComponent {
     if (!level) return component;
+    if (component.type === "advancedChart" && component.seriesBy) {
+        return {
+            ...component, dataset: level.dataset,
+            seriesBy: { ...component.seriesBy, field: level.category ?? component.seriesBy.field,
+                x: level.x ?? component.seriesBy.x, y: level.y ?? level.measure ?? component.seriesBy.y },
+        };
+    }
     return {
         ...component,
         dataset: level.dataset,
@@ -82,6 +90,10 @@ function bindingForEvent(bindings: readonly ChartDatumBinding[], event: EChartDa
     if (event.seriesType === "treemap" && event.datumId !== undefined) return bindings.find(binding => binding.seriesIndex === event.seriesIndex && binding.hierarchy?.id === event.datumId);
     const candidates = bindings.filter(candidate => candidate.seriesIndex === event.seriesIndex && candidate.dataIndex === event.dataIndex);
     return candidates.find(candidate => candidate.dataType === event.dataType) ?? (event.dataType === undefined && candidates.length === 1 ? candidates[0] : undefined);
+}
+
+function pointBinding(result: ChartBuildResult, event: EChartDataEvent): ChartDatumBinding | undefined {
+    return result.bindingAt ? result.bindingAt(event.seriesIndex, event.dataIndex) : bindingForEvent(result.bindings, event);
 }
 
 function fieldForBindings(bindings: readonly ChartDatumBinding[], explicit?: string): string | undefined {
@@ -139,12 +151,26 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     const adapterComponent=useMemo(()=>({...effectiveComponent,chartStyle:undefined}) as ChartComponent,[adapterRevision]);
     const adapter = getChartAdapter(effectiveComponent);
     const effectiveFields: Record<string, NormalizedField> = datasetView?.fields ?? context.data.fields;
+    const dynamicSeries = effectiveComponent.type === "advancedChart" ? effectiveComponent.seriesBy : undefined;
+    const clickPolicy = resolveInteractionPolicy(effectiveComponent, context.config);
+    const bindClick = clickPolicy.enabled && clickPolicy.trigger === "click" &&
+        (clickPolicy.internalMode !== "none" || Boolean(clickPolicy.stateKey) ||
+            clickPolicy.externalMode !== "none" && context.settings.enableInteractions && context.config.interactions?.crossFilter !== false);
+    const needsBindings = bindClick || Boolean(component.drill || component.events?.nodeClick?.enabled ||
+        component.events?.brush?.enabled || component.events?.rangeSelect?.enabled ||
+        component.events?.zoom?.enabled && component.events.zoom.interaction ||
+        context.dynamicEventKeys?.has(dynamicEventKey(id, "select")) ||
+        context.dynamicEventKeys?.has(dynamicEventKey(id, "nodeClick")));
     const powerBiRows = context.powerBiSourceRows ?? context.sourceRows;
     const powerBiRowKeys = context.powerBiSourceRowKeys ?? context.sourceRowKeys;
+    const datasetLineage = context.datasetLineageAt ?? context.datasetLineage;
     const buildContext = useMemo<ChartBuildContext>(() => ({
         theme: context.settings.theme,
         sourceRows: currentRows,
         sourceRowKeys: powerBiRowKeys,
+        fields: effectiveFields,
+        buildBindings: needsBindings,
+        identitySourceRows: !datasetView && !datasetLineage && context.sourceRows === powerBiRows ? powerBiRows : undefined,
         get sourceIndex() { return indexRows(currentRows); },
         sourceIndicesForRow: row => {
             if (datasetView) {
@@ -153,54 +179,67 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
             }
             const index = indexRows(context.sourceRows).get(row);
             if (index === undefined) return [];
-            return context.datasetLineage?.[index] ?? [context.sourceRows === powerBiRows ? index : indexRows(powerBiRows).get(row) ?? index];
+            return (typeof datasetLineage === "function" ? datasetLineage(index) : datasetLineage?.[index]) ??
+                [context.sourceRows === powerBiRows ? index : indexRows(powerBiRows).get(row) ?? index];
         },
-    }), [context.settings.theme, currentRows, powerBiRowKeys, datasetView, context.sourceRows, context.datasetLineage, powerBiRows]);
+    }), [context.settings.theme, currentRows, powerBiRowKeys, datasetView, context.sourceRows, datasetLineage, powerBiRows, effectiveFields, needsBindings]);
     const missing = adapter.fields(effectiveComponent).filter(field => !effectiveFields[field]);
     const displayLimit = useMemo(() => chartDisplayLimit(adapterComponent, currentRows), [adapterComponent, currentRows]);
     // Repeated scoped filters can return the same row view. Cache its
     // preparation for the lifetime of this source and chart definition.
     const prepared = useMemo(() => new WeakMap<DataRow[], ChartBuildResult>(), [
         adapter, adapterComponent, context.settings.theme, context.sourceRows,
-        context.datasetLineage, powerBiRows, powerBiRowKeys,
+        datasetLineage, powerBiRows, powerBiRowKeys, effectiveFields, needsBindings,
     ]);
-    const result = useMemo(() => {
+    const result = useMemo<ChartBuildResult>(() => {
         if (displayLimit) return { option: {}, bindings: [], warnings: [] };
-        if (datasetView || currentRows.length < 1_000) return adapter.build(adapterComponent, currentRows, buildContext);
-        const cached = prepared.get(currentRows);
+        const canCache = !datasetView && currentRows.length >= 1_000;
+        const cached = canCache ? prepared.get(currentRows) : undefined;
         if (cached) return cached;
+        const started = performance.now();
         const built = adapter.build(adapterComponent, currentRows, buildContext);
-        prepared.set(currentRows, built);
+        context.data.performance?.record("chartOptions", started);
+        if (canCache) prepared.set(currentRows, built);
         return built;
     }, [adapter, adapterComponent, currentRows, buildContext, displayLimit, datasetView, prepared]);
     const sourceStatus = chartDataState(effectiveComponent.dataset, context.schema.data?.datasets, context.remoteSources);
-    const option = useMemo(() => applyChartStyle(enableDeclarativeChartEvents(result.option, component.events), component.chartStyle), [result.option, component.events, component.chartStyle]);
+    const option = useMemo(() => {
+        const styled = applyChartStyle(enableDeclarativeChartEvents(result.option, component.events), component.chartStyle);
+        if (!dynamicSeries) return styled;
+        const dynamic = styled as DynamicEChartOption;
+        const baseTooltip = (result.option as DynamicEChartOption).tooltip;
+        const formatter = component.chartStyle?.tooltipDecimals === undefined
+            ? baseTooltip.formatter : result.tooltipFormatter?.(component.chartStyle.tooltipDecimals);
+        return layoutDynamicChart({ ...dynamic, tooltip: { ...dynamic.tooltip, renderMode: baseTooltip.renderMode, formatter } });
+    }, [result, component.events, component.chartStyle, Boolean(dynamicSeries)]);
     const selectedRows = useMemo(() => {
+        if (effectiveComponent.type === "advancedChart" && !needsBindings) return new Set<number>();
         if (context.executionMode === "fragment") {
             const keys = new Set([...componentRowKeys(id, context), ...(context.state.componentSelectedRowKeys[id] ?? [])]);
+            if (!keys.size) return new Set<number>();
             return new Set(powerBiRowKeys.flatMap((key, index) => keys.has(key) ? [index] : []));
         }
         return new Set([...selectedSourceRows(id, context), ...(context.state.componentSelectedRows[id] ?? [])]);
-    }, [context.state, context.executionMode, id, powerBiRowKeys]);
-    const selectionRefs = useMemo<EChartSelectionRef[]>(() => !selectedRows.size ? EMPTY_CHART_SELECTION : result.bindings
-        .filter(binding => binding.sourceRowIndices.some(index => selectedRows.has(index)))
-        .map(binding => ({ seriesIndex: binding.seriesIndex, dataIndex: binding.dataIndex, dataType: binding.dataType })), [result.bindings, selectedRows]);
-    const interactionContext: RenderContextValue = useMemo(() => ({
-        ...context,
-        sourceRows: powerBiRows,
-        sourceRowKeys: powerBiRowKeys,
-        datasetLineage: undefined,
-        interactionIndexSpace: "powerbi",
-        interactionUsesSourceIdentity: Boolean(datasetView || context.datasetLineage),
-        selectExternal: context.selectSourceRows ?? context.selectExternal,
-    }), [context, powerBiRows, powerBiRowKeys]);
-
+    }, [context.state, context.executionMode, id, powerBiRowKeys, effectiveComponent.type, needsBindings]);
+    const selectionRefs = useMemo<EChartSelectionRef[]>(() => !selectedRows.size ? EMPTY_CHART_SELECTION
+        : (result.selectedBindings?.(selectedRows) ?? result.bindings.filter(binding => binding.sourceRowIndices.some(index => selectedRows.has(index))))
+            .map(binding => ({ seriesIndex: binding.seriesIndex, dataIndex: binding.dataIndex, dataType: binding.dataType })), [result, selectedRows]);
     useEffect(() => {
         if (!storedDrill || storedLevelIndex >= 0) return;
         context.dispatch({ type: "chartDrill", id });
     }, [storedDrill?.levelId, storedLevelIndex, id]);
 
-    const currentInteractionContext = () => ({ ...interactionContext, state: context.getLatestContext?.().state ?? context.state });
+    const currentInteractionContext = (): RenderContextValue => ({
+        ...context,
+        state: context.getLatestContext?.().state ?? context.state,
+        sourceRows: powerBiRows,
+        sourceRowKeys: powerBiRowKeys,
+        datasetLineage: undefined,
+        datasetLineageAt: undefined,
+        interactionIndexSpace: "powerbi",
+        interactionUsesSourceIdentity: Boolean(datasetView || datasetLineage),
+        selectExternal: context.selectSourceRows ?? context.selectExternal,
+    });
     const runBindings = (bindings: ChartDatumBinding[], definition: ChartEventDefinition, kind: "zoom" | "range" | "brush") => {
         const interaction = eventInteraction(effectiveComponent, definition, kind);
         if (!interaction) return;
@@ -219,7 +258,7 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     };
 
     const drillFromEvent = (event: EChartDataEvent) => {
-        const binding = bindingForEvent(result.bindings, event);
+        const binding = pointBinding(result, event);
         const next = drillLevels[drillLevelIndex + 1];
         if (!binding || !next) return false;
         context.dispatch({
@@ -242,7 +281,7 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     };
 
     const onDataPoint = (event: EChartDataEvent) => {
-        const binding = bindingForEvent(result.bindings, event);
+        const binding = pointBinding(result, event);
         if (!binding) return;
         const drills = component.drill?.trigger === "click" && drillFromEvent(event);
         const node = binding.hierarchy;
@@ -281,12 +320,15 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
         const previous = (context.getLatestContext?.().state ?? context.state).chartViewState[id] ?? {};
         const signature = JSON.stringify(previous.zoom);
         if (signature !== JSON.stringify(zoom)) context.dispatch({ type: "chartView", id, value: { ...previous, zoom } });
-        if (component.events?.zoom?.enabled) runBindings(bindingsForZoom(result.bindings, zoom), component.events.zoom, "zoom");
+        if (component.events?.zoom?.enabled && component.events.zoom.interaction) runBindings(bindingsForZoom(result.bindings, zoom), component.events.zoom, "zoom");
         if (component.events?.rangeSelect?.enabled) runBindings(bindingsForZoom(result.bindings, zoom), component.events.rangeSelect, "range");
     };
 
     const onBrush = (brush: EChartBrushEvent) => {
-        const bindings = bindingsForBrush(result.bindings, brush);
+        const at = result.bindingAt;
+        const bindings = at ? brush.selections.flatMap(({ seriesIndex, dataIndices }) => dataIndices
+            .map(dataIndex => at(seriesIndex, dataIndex)).filter((binding): binding is ChartDatumBinding => binding !== undefined))
+            : bindingsForBrush(result.bindings, brush);
         const rowIndices = sourceRowsForBindings(bindings);
         const brushRowKeys = rowIndices.map(index => powerBiRowKeys[index]).filter((key): key is string => Boolean(key));
         const previous = (context.getLatestContext?.().state ?? context.state).chartViewState[id] ?? {};
@@ -321,7 +363,7 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
                     ? <EmptyState title="Chart fields are unavailable">Missing: {Array.from(new Set(missing)).join(", ")}. Valid fields: {Object.keys(effectiveFields).join(", ")}</EmptyState>
                     : displayLimit
                         ? <EmptyState title="Chart display limit reached">{displayLimit} All loaded rows remain available to the dashboard.</EmptyState>
-                        : currentRows.length
+                        : currentRows.length || dynamicSeries
                         ? <>
                             <EChartRenderer
                                 option={option}
@@ -330,15 +372,22 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
                                 initOptions={component.initOptions}
                                 setOptionOptions={component.setOption}
                                 completeOption={component.type !== "advancedChart"}
+                                dynamicLegendGroup={dynamicSeries ? `${id}:${dynamicSeries.field}` : undefined}
+                                performanceProfile={context.data.performance}
+                                resolveZoomValues={Boolean(dynamicSeries && (component.events?.rangeSelect?.enabled ||
+                                    component.events?.zoom?.enabled && component.events.zoom.interaction))}
                                 incrementalData={["barChart", "horizontalBarChart", "lineChart", "areaChart"].includes(component.type) &&
                                     !component.options && !component.setOption && !component.chartStyle && !component.events && !component.drill}
                                 selectedDataPoints={selectionRefs}
-                                onDataPoint={onDataPoint}
-                                onZoom={component.chartStyle?.zoom || component.events?.zoom?.enabled || component.events?.rangeSelect?.enabled ? onZoom : undefined}
+                                onDataPoint={effectiveComponent.type !== "advancedChart" || needsBindings ? onDataPoint : undefined}
+                                onZoom={component.chartStyle?.zoom || component.events?.zoom?.enabled || component.events?.rangeSelect?.enabled || dynamicSeries && option.dataZoom ? onZoom : undefined}
                                 onBrush={component.events?.brush?.enabled ? onBrush : undefined}
                                 onDrill={component.drill && component.drill.trigger !== "click" ? drillFromEvent : undefined}
                                 restoredZoom={context.state.chartViewState[id]?.zoom}
                             />
+                            {dynamicSeries && Array.isArray(option.series) && !option.series.length && <div class="hp-chart-no-data">
+                                <EmptyState title={component.chartStyle?.noDataText ?? "No data for this chart"}>{sourceStatus?.error}</EmptyState>
+                            </div>}
                             {result.warnings.length ? <div class="hp-chart-warnings" role="status">{result.warnings.join(" ")}</div> : null}
                         </>
                         : <EmptyState title={sourceStatus?.status==="loading"?"Loading chart data…":sourceStatus?.status==="error"?"Chart data is unavailable":component.chartStyle?.noDataText ?? "No data for this chart"}>{sourceStatus?.error}</EmptyState>}
@@ -346,5 +395,5 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     );
     return component.frameless
         ? <div class="hp-chart-frameless">{body}</div>
-        : <Card title={component.title}>{body}</Card>;
+        : <Card title={component.title} bodyClassName="hp-chart-frame">{body}</Card>;
 }

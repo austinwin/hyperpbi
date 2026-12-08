@@ -49,6 +49,16 @@ export function validateApplicationComponentSchema(
     if (component.minHeight !== undefined && (typeof component.minHeight !== "number" || !Number.isFinite(component.minHeight) || component.minHeight < 0)) issue(diagnostics, `${path}/minHeight`, componentId, "Minimum height must be a finite nonnegative number.", component.minHeight);
     if (component.aspectRatio !== undefined && (typeof component.aspectRatio !== "number" || !Number.isFinite(component.aspectRatio) || component.aspectRatio <= 0)) issue(diagnostics, `${path}/aspectRatio`, componentId, "Aspect ratio must be a finite positive number.", component.aspectRatio);
 
+    if (component.visibleWhen !== undefined) {
+        const rule = component.visibleWhen;
+        const rulePath = `${path}/visibleWhen`;
+        if (!object(rule) || typeof rule.stateKey !== "string" || !/^[A-Za-z][A-Za-z0-9_-]{0,99}$/.test(rule.stateKey) ||
+            !(rule.equals === null || typeof rule.equals === "string" || typeof rule.equals === "boolean" ||
+                typeof rule.equals === "number" && Number.isFinite(rule.equals))) {
+            issue(diagnostics, rulePath, componentId, "Use a stateKey and a scalar equals value.", rule);
+        } else unknownKeys(rule, ["stateKey", "equals"], rulePath, componentId, diagnostics);
+    }
+
     if (component.responsive !== undefined) {
         if (!object(component.responsive)) issue(diagnostics, `${path}/responsive`, componentId, "Responsive overrides must be an object.", component.responsive);
         else {

@@ -214,12 +214,39 @@ export const componentFieldHandlers: Record<FieldTraversalHandler, Handler> = {
     "map-layers": mapLayers,
     "svg-elements": svgElements,
     "nested-chart"() { /* Traversed as a descriptor-declared single component container. */ },
+    "dynamic-series"(context) {
+        const binding = context.component.seriesBy;
+        if (!object(binding)) return;
+        for (const key of ["field", "x", "y"]) emitValue(context, binding, key,
+            `${context.componentPath}/seriesBy/${key}`, key === "y" ? "numeric" : "any");
+    },
     "chart-events"(context) {
         const events=context.component[context.descriptorField.property];if(!object(events))return;
         for(const [eventName,event] of Object.entries(events)){if(!object(event))continue;emitValue(context,event,"field",`${context.componentPath}/${context.descriptorField.property}/${pointer(eventName)}/field`);if(object(event.interaction))emitValue(context,event.interaction,"field",`${context.componentPath}/${context.descriptorField.property}/${pointer(eventName)}/interaction/field`);}
     },
     "chart-drill"(context) {
         const drill=context.component[context.descriptorField.property];if(!object(drill)||!Array.isArray(drill.levels))return;
+        const dynamic = context.component.seriesBy;
+        if (object(dynamic)) {
+            drill.levels.forEach((level, index) => {
+                if (!object(level)) return;
+                const effectiveDataset = typeof level.dataset === "string" ? level.dataset : context.effectiveDataset;
+                const levelContext = { ...context, effectiveDataset };
+                const path = `${context.componentPath}/drill/levels/${index}`;
+                const bind = (key: string, fallback: string, requirement: Requirement) => {
+                    if (typeof level[key] === "string") emitValue(levelContext, level, key, `${path}/${key}`, requirement);
+                    else if (typeof dynamic[fallback] === "string" && !preserved(dynamic[fallback])) {
+                        context.emit({ reference: dynamic[fallback], path: `${path}/${key}`, componentId: context.componentId,
+                            datasetName: effectiveDataset, requirement, source: sourceFor(levelContext), set: next => { level[key] = next; } });
+                    }
+                };
+                bind("category", "field", "any");
+                bind("x", "x", "any");
+                bind(typeof level.y !== "string" && typeof level.measure === "string" ? "measure" : "y", "y", "numeric");
+                emitValue(levelContext, level, "parentField", `${path}/parentField`);
+            });
+            return;
+        }
         drill.levels.forEach((level,index)=>{if(!object(level))return;const datasetName=typeof level.dataset==="string"&&level.dataset?level.dataset:context.effectiveDataset;const levelContext={...context,effectiveDataset:datasetName};const emitDrillField=(field:string,requirement:Requirement)=>{const path=`${context.componentPath}/${context.descriptorField.property}/levels/${index}/${field}`;if(typeof level[field]==="string")emitValue(levelContext,level,field,path,requirement);else{const reference=context.component[field];if(typeof reference!=="string"||!reference||preserved(reference))return;levelContext.emit({reference,path,componentId:context.componentId,datasetName,requirement,source:sourceFor(levelContext),set:next=>{level[field]=next;}});}};for(const field of ["category","parentField"])emitDrillField(field,"any");for(const field of ["measure","x","y","pointSize"])emitDrillField(field,"numeric");});
     },
 };

@@ -15,12 +15,15 @@ import {
     TransformComponent, VisualMapComponent, VisualMapContinuousComponent, VisualMapPiecewiseComponent
 } from "echarts/components";
 import { CanvasRenderer, SVGRenderer } from "echarts/renderers";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { EChartsCoreOption, EChartsInitOpts, EChartsType, SetOptionOpts } from "echarts/core";
 import { observeChartSize } from "./chartResize";
 import { cartesianDataPatch } from "./echartDataPatch";
 import { normalizeEChartInitOptions, normalizeEChartSetOptionOptions } from "./echartRuntimeOptions";
 import type { EChartBrushEvent, EChartZoomEvent } from "./chartEvents";
+import type { DynamicEChartOption } from "./dynamicChartLayout";
+import { DynamicLegend } from "./dynamicLegend";
+import type { RuntimePerformance } from "../../data/runtimePerformance";
 
 export const registeredEChartSeries = [
     "bar", "boxplot", "candlestick", "chord", "custom", "effectScatter", "funnel", "gauge",
@@ -60,6 +63,9 @@ export interface EChartRendererProps {
     onDrill?: (event: EChartDataEvent) => void;
     restoredZoom?: EChartZoomEvent;
     fill?: boolean;
+    dynamicLegendGroup?: string;
+    performanceProfile?: RuntimePerformance;
+    resolveZoomValues?: boolean;
 }
 
 export interface EChartDataEvent { seriesIndex:number;dataIndex:number;seriesType?:string;seriesName?:string;datumId?:string;dataType?:"node"|"edge";name?:string;value?:unknown;event?:Event;multiSelect:boolean; }
@@ -82,10 +88,18 @@ export function EChartRenderer({
     onDrill,
     restoredZoom,
     fill = false,
+    dynamicLegendGroup,
+    performanceProfile,
+    resolveZoomValues = false,
 }: EChartRendererProps) {
     const ref = useRef<HTMLDivElement>(null);
     const chartRef = useRef<EChartsType | null>(null);
     const previousOptionRef = useRef<EChartsCoreOption>();
+    const previousLegendGroup = useRef<string>();
+    const legend = useMemo(() => new DynamicLegend(), []);
+    const legendGroupRef = useRef(dynamicLegendGroup);
+    const profileRef = useRef(performanceProfile);
+    const resolveZoomValuesRef = useRef(resolveZoomValues);
     const clickRef = useRef(onDataIndex);
     const dataPointRef = useRef(onDataPoint);
     const zoomRef = useRef(onZoom);
@@ -107,9 +121,12 @@ export function EChartRenderer({
     selectedRef.current = selectedDataIndices;
     pointSelectionRef.current = selectedDataPoints ?? [];
     pointModeRef.current = selectedDataPoints !== undefined;
+    legendGroupRef.current = dynamicLegendGroup;
+    profileRef.current = performanceProfile;
+    resolveZoomValuesRef.current = resolveZoomValues;
 
     const normalizedInitOptions = normalizeEChartInitOptions(initOptions);
-    const normalizedSetOptionOptions = normalizeEChartSetOptionOptions(setOptionOptions, completeOption);
+    const normalizedSetOptionOptions = normalizeEChartSetOptionOptions(setOptionOptions, completeOption || dynamicLegendGroup !== undefined);
     const initSignature = JSON.stringify(normalizedInitOptions);
     const setOptionSignature = JSON.stringify(normalizedSetOptionOptions);
     const selectedSignature = selectedDataIndices.join("|");
@@ -157,15 +174,51 @@ export function EChartRenderer({
         chartRef.current = chart;
         chart.on("click", params => { const event=dataEvent(params as unknown as Record<string,unknown>);if(event){dataPointRef.current?.(event);clickRef.current?.(event.dataIndex,{multiSelect:event.multiSelect,event:event.event});} });
         chart.on("dblclick", params => { const event=dataEvent(params as unknown as Record<string,unknown>);if(event)drillRef.current?.(event); });
-        chart.on("datazoom", params => { const source=(Array.isArray((params as {batch?:unknown[]}).batch)?(params as {batch:Record<string,unknown>[]}).batch[0]:params) as Record<string,unknown>;zoomRef.current?.({start:typeof source.start==="number"?source.start:undefined,end:typeof source.end==="number"?source.end:undefined,startValue:source.startValue,endValue:source.endValue}); });
+        chart.on("datazoom", params => {
+            if (!zoomRef.current) return;
+            const event = params as Record<string, unknown>;
+            const source = (Array.isArray(event.batch) ? event.batch[0] : event) as Record<string, unknown> | undefined;
+            if (!source) return;
+            let { startValue, endValue } = source;
+            if (resolveZoomValuesRef.current && startValue === undefined && endValue === undefined) {
+                // Native slider/inside events usually carry percentages. Read
+                // the resolved axis values only for a linked range interaction.
+                const zooms = chart.getOption().dataZoom as Array<Record<string, unknown>> | undefined;
+                const horizontal = zooms?.filter(zoom => zoom.orient !== "vertical" &&
+                    (zoom.xAxisIndex !== undefined || zoom.yAxisIndex === undefined));
+                const range = horizontal?.find(zoom => zoom.id === source.dataZoomId) ?? horizontal?.[0];
+                startValue = range?.startValue;
+                endValue = range?.endValue;
+            }
+            zoomRef.current({
+                start: typeof source.start === "number" ? source.start : undefined,
+                end: typeof source.end === "number" ? source.end : undefined,
+                startValue, endValue,
+            });
+        });
         chart.on("brushselected", params => { const batches=Array.isArray((params as {batch?:unknown[]}).batch)?(params as {batch:Record<string,unknown>[]}).batch:[];const selections=batches.flatMap(batch=>Array.isArray(batch.selected)?(batch.selected as Record<string,unknown>[]).map(selected=>({seriesIndex:Number(selected.seriesIndex??0),dataIndices:Array.isArray(selected.dataIndex)?(selected.dataIndex as unknown[]).map(Number).filter(Number.isInteger):[]})):[]);brushRef.current?.({selections}); });
+        const onLegendSelection = (event: unknown) => {
+            if (legendGroupRef.current !== undefined) legend.select((event as { selected: Record<string, boolean> }).selected);
+        };
+        chart.on("legendselectchanged", onLegendSelection);
+        chart.on("legendselected", onLegendSelection);
+        chart.on("legendunselected", onLegendSelection);
+        chart.on("legendselectall", onLegendSelection);
+        chart.on("legendinverseselect", onLegendSelection);
+        chart.on("legendscroll", event => {
+            if (legendGroupRef.current !== undefined) legend.scroll((event as { scrollDataIndex: number }).scrollDataIndex);
+        });
         let width = chart.getWidth();
         let height = chart.getHeight();
         const resize = () => {
             if (resizeFrameRef.current !== null) return;
             resizeFrameRef.current = requestAnimationFrame(() => {
                 resizeFrameRef.current = null;
-                if (chartRef.current === chart && !chart.isDisposed()) chart.resize();
+                if (chartRef.current === chart && !chart.isDisposed()) {
+                    const started = performance.now();
+                    chart.resize();
+                    profileRef.current?.record("chartResize", started);
+                }
             });
         };
         const unobserve = observeChartSize(ref.current, (nextWidth, nextHeight) => {
@@ -190,6 +243,7 @@ export function EChartRenderer({
             previousPointSelectionRef.current = [];
             chartRef.current = null;
             previousOptionRef.current = undefined;
+            previousLegendGroup.current = undefined;
             if (!chart.isDisposed()) chart.dispose();
         };
     }, [initSignature]);
@@ -198,16 +252,23 @@ export function EChartRenderer({
         if (!chart) return;
         const previous = previousOptionRef.current;
         const patch = incrementalData && previous ? cartesianDataPatch(previous, option) : undefined;
+        const leavingDynamic = previousLegendGroup.current !== undefined && dynamicLegendGroup === undefined;
+        previousLegendGroup.current = dynamicLegendGroup;
         previousOptionRef.current = option;
         if (patch && !Object.keys(patch).length) return;
+        const started = performance.now();
         if (patch) chart.setOption(patch, { lazyUpdate: false });
-        else chart.setOption(option, normalizedSetOptionOptions);
+        else chart.setOption(
+            dynamicLegendGroup === undefined ? option : legend.update(option as DynamicEChartOption, dynamicLegendGroup),
+            leavingDynamic ? { ...normalizedSetOptionOptions, notMerge: true } : normalizedSetOptionOptions,
+        );
+        profileRef.current?.record("chartRender", started);
         if (restoredZoomRef.current) chart.dispatchAction({ type: "dataZoom", ...restoredZoomRef.current }, { silent: true });
         applyPersistentSelection(chart, true);
-    }, [option, setOptionSignature, initSignature, incrementalData]);
+    }, [option, setOptionSignature, initSignature, incrementalData, dynamicLegendGroup]);
     useEffect(() => {
         const chart = chartRef.current;
         if (chart) applyPersistentSelection(chart);
     }, [selectedSignature, selectionSeriesIndex, pointSelectionSignature]);
-    return <div ref={ref} class={`hp-chart-canvas ${fill ? "is-fill" : ""}`} style={{ height: fill ? "100%" : `${height}px` }} />;
+    return <div ref={ref} class={`hp-chart-canvas ${fill ? "is-fill" : ""}`} style={fill ? undefined : { height: `${height}px` }} />;
 }

@@ -176,6 +176,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -300,6 +301,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -456,6 +458,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -614,6 +617,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -718,6 +722,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -860,6 +865,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -1013,6 +1019,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -1125,7 +1132,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "spacer",
@@ -1202,7 +1210,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "divider",
@@ -1302,7 +1311,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "searchBox",
@@ -1417,7 +1427,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "textInput",
@@ -1532,7 +1543,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "numberInput",
@@ -1650,7 +1662,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "slider",
@@ -1770,7 +1783,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "select",
@@ -1895,7 +1909,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "multiSelect",
@@ -2023,7 +2038,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "segmentedControl",
@@ -2152,7 +2168,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "toggle",
@@ -2267,7 +2284,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "button",
@@ -2376,7 +2394,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "buttonGroup",
@@ -2497,7 +2516,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "filterChips",
@@ -2604,7 +2624,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "dateRange",
@@ -2700,11 +2721,13 @@
         "subtitle",
         "tabs",
         "title",
+        "toolbar",
         "tooltip",
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "tabs",
@@ -2843,6 +2866,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -2945,7 +2969,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "accordion",
@@ -3046,7 +3071,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "steps",
@@ -3155,7 +3181,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "kpi",
@@ -3247,7 +3274,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "metricGrid",
@@ -3366,7 +3394,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "infoCard",
@@ -3460,7 +3489,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "statusBadge",
@@ -3553,7 +3583,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "progressBar",
@@ -3647,7 +3678,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "alert",
@@ -3741,7 +3773,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "statList",
@@ -3846,7 +3879,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "detailPanel",
@@ -3973,7 +4007,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "timeline",
@@ -4078,6 +4113,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -4200,7 +4236,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "icon",
@@ -4283,7 +4320,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "iconButton",
@@ -4373,7 +4411,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "avatar",
@@ -4457,7 +4496,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "avatarGroup",
@@ -4586,7 +4626,8 @@
         "uiAction",
         "valueField",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "listGroup",
@@ -4681,7 +4722,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "dataGrid",
@@ -4785,7 +4827,8 @@
         "uiAction",
         "value",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "countUp",
@@ -4875,7 +4918,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "tracking",
@@ -4978,7 +5022,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "dropdown",
@@ -5094,6 +5139,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -5243,6 +5289,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -5371,6 +5418,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -5468,7 +5516,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "emptyState",
@@ -5554,7 +5603,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "placeholder",
@@ -5636,7 +5686,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "spinner",
@@ -5739,7 +5790,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "textarea",
@@ -5852,7 +5904,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "checkbox",
@@ -5962,7 +6015,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "checkboxGroup",
@@ -6083,7 +6137,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "radioGroup",
@@ -6207,7 +6262,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "inputGroup",
@@ -6311,6 +6367,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -6457,6 +6514,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -6604,6 +6662,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -6742,6 +6801,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -6883,6 +6943,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7024,6 +7085,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7165,6 +7227,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7297,6 +7360,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7423,6 +7487,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7580,6 +7645,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7716,6 +7782,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7831,6 +7898,7 @@
         "valueField",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -7943,6 +8011,7 @@
         "valueField",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -8056,6 +8125,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -8162,6 +8232,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -8271,7 +8342,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "smallMultiples",
@@ -8432,7 +8504,8 @@
         "uiAction",
         "variant",
         "virtualization",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "table",
@@ -8562,7 +8635,8 @@
         "uiAction",
         "values",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "matrix",
@@ -8686,7 +8760,8 @@
         "uiAction",
         "variant",
         "view",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "map",
@@ -8881,7 +8956,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "text",
@@ -8960,7 +9036,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "markdown",
@@ -9041,7 +9118,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "html",
@@ -9131,7 +9209,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "custom",
@@ -9265,6 +9344,7 @@
         "variant",
         "viewBox",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -9445,6 +9525,7 @@
         "variant",
         "viewBox",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {
@@ -9476,8 +9557,8 @@
       "category": "Advanced components",
       "maturity": "experimental",
       "complexity": "advanced",
-      "useWhen": "JSON-only ECharts escape hatch for uncommon configurations not represented by a first-class HyperPBI chart",
-      "summary": "JSON-only ECharts escape hatch for uncommon configurations not represented by a first-class HyperPBI chart",
+      "useWhen": "Dynamic category series and declarative ECharts options for custom charts",
+      "summary": "Dynamic category series and declarative ECharts options for custom charts",
       "accessibility": [
         "ECharts options are recursively sanitized. JavaScript functions, event handlers, executable markup, and external URLs are blocked."
       ],
@@ -9505,6 +9586,7 @@
         "ariaLabel",
         "aspectRatio",
         "category",
+        "chartStyle",
         "className",
         "css",
         "data",
@@ -9529,6 +9611,7 @@
         "pointSize",
         "props",
         "responsive",
+        "seriesBy",
         "setOption",
         "size",
         "slots",
@@ -9541,6 +9624,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -9747,7 +9831,8 @@
         "type",
         "uiAction",
         "variant",
-        "visibility"
+        "visibility",
+        "visibleWhen"
       ],
       "example": {
         "type": "dynamicContent",
@@ -9868,6 +9953,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "x",
         "y"
       ],
@@ -10000,6 +10086,7 @@
         "uiAction",
         "variant",
         "visibility",
+        "visibleWhen",
         "width"
       ],
       "example": {

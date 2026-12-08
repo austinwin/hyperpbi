@@ -1,5 +1,5 @@
 import { memo } from "preact/compat";
-import { useLayoutEffect, useMemo, useRef } from "preact/hooks";
+import { useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { DashboardComponent } from "../schema/hyperpbiSchema";
 import { ComponentRegistry, isChartComponent, isDataDisplayComponent } from "./ComponentRegistry";
 import { scopeComponentCss } from "../components/custom/componentCssScope";
@@ -12,6 +12,7 @@ import { componentKindForType, resolveInteractionPolicy } from "../interactions/
 import { templateStateKeys } from "./renderTemplate";
 import { ComponentErrorBoundary } from "./ComponentErrorBoundary";
 import { componentOwnsResponsiveLayout, componentSubtreeRequestsFill, responsiveComponentStyle } from "../components/layout/responsiveLayout";
+import { observeChartSize } from "../components/charts/chartResize";
 function isFixedCanvasMapComponent(component: DashboardComponent): boolean {
   return component.type === "map";
 }
@@ -37,9 +38,36 @@ export function DashboardRenderer({ components }: { components: DashboardCompone
     const current = useRenderContext();
     const getLatestContext = useLiveContextGetter(current);
     const context = useMemo(() => ({ ...current, getLatestContext }), [current, getLatestContext]);
-    return <>{components.filter(component => !component.hidden).map((component, index) => (
-        <DashboardNode key={component.id ?? `${component.type}-${index}`} component={component} index={index} context={context} />
-    ))}</>;
+    return <>{components.filter(component => {
+        if (component.hidden) return false;
+        const rule = component.visibleWhen;
+        if (!rule) return true;
+        const values = context.dynamicState ?? context.state.values;
+        return Object.hasOwn(values, rule.stateKey) && values[rule.stateKey] === rule.equals;
+    }).map((component, index) => {
+        const Node = Object.values(component.responsive ?? {}).some(rule => rule.visible !== undefined || rule.hidden !== undefined)
+            ? ResponsiveDashboardNode : DashboardNode;
+        return <Node key={component.id ?? `${component.type}-${index}`} component={component} index={index} context={context} />;
+    })}</>;
+}
+
+function ResponsiveDashboardNode(props: NodeProps) {
+    const marker = useRef<HTMLSpanElement>(null);
+    const [visible, setVisible] = useState(false);
+    const style = useMemo(() => responsiveComponentStyle(props.component), [props.component]);
+    useLayoutEffect(() => {
+        const element = marker.current!;
+        const sync = () => setVisible(element.offsetWidth > 0);
+        sync();
+        const unobserve = observeChartSize(element, sync);
+        if (unobserve) return unobserve;
+        globalThis.addEventListener("resize", sync);
+        return () => globalThis.removeEventListener("resize", sync);
+    }, [style]);
+    return <>
+        <span class="hp-component hp-responsive-visibility-marker" aria-hidden="true" ref={marker} style={style} />
+        {visible && <DashboardNode {...props} />}
+    </>;
 }
 
 const templateDependencies = new WeakMap<DashboardComponent, string[]>();
@@ -57,6 +85,10 @@ const shellComponents = new Set([
 ]);
 const recordComponents = new Set(["table", "dataGrid", "detailPanel"]);
 
+function showsLoadedRows(component: DashboardComponent): boolean {
+    return recordComponents.has(component.type) || (component.type === "advancedChart" && "seriesBy" in component && Boolean(component.seriesBy));
+}
+
 function needsCompleteData(component: DashboardComponent, context: RenderContextValue): boolean {
     if (!context.sourceReadiness || context.sourceReadiness === "ready") return false;
     let dataset = component.dataset;
@@ -69,6 +101,10 @@ function needsCompleteData(component: DashboardComponent, context: RenderContext
     if (dataset && dataset !== "powerbi" && !visited.has(dataset)) return false;
     if (shellComponents.has(component.type) && !transformed) return false;
     if (context.sourceReadiness !== "partial" || transformed) return true;
+    if (component.type === "advancedChart" && "seriesBy" in component && component.seriesBy) {
+        const { field, x, y } = component.seriesBy;
+        return Boolean(component.drill || context.schema.calculations?.fields?.some(calculation => [field, x, y].includes(calculation.key)));
+    }
     if (!recordComponents.has(component.type)) {
         return !(component.type === "svgMarkup" && "svg" in component && !component.svg?.includes("{{") && component.svgBinding?.mode !== "data");
     }
@@ -213,7 +249,8 @@ const DashboardNode = memo(function DashboardNode({ component, index, context }:
             sourceRows: datasetResult.data.rows,
             sourceRowKeys: datasetResult.data.rowKeys,
             ...(fragmentDatasetRoot ? { powerBiSourceRows: fragmentDatasetRoot.rows, powerBiSourceRowKeys } : {}),
-            datasetLineage: datasetResult.lineage,
+            get datasetLineage() { return datasetResult.lineage; },
+            datasetLineageAt: datasetResult.lineageAt,
             getCalculatedMetrics: undefined,
             interactionIndexSpace: "component",
             selectExternal: hasPowerBiLineage ? context.selectExternal : () => ({ sent: false, reason: "no selection identities" }),
@@ -231,9 +268,11 @@ const DashboardNode = memo(function DashboardNode({ component, index, context }:
             componentRows: (id: string) => {
                 if (fragmentDatasetRoot) {
                     const selected = new Set(componentRowKeys(id, context));
+                    if (!selected.size) return [];
                     return datasetResult.lineage.flatMap((indices, index) => indices.some(sourceIndex => selected.has(powerBiSourceRowKeys[sourceIndex])) ? [index] : []);
                 }
                 const selected = new Set(selectedComponentRows(id, { state: context.state }));
+                if (!selected.size) return [];
                 return datasetResult.lineage.flatMap((indices, index) => indices.some(sourceIndex => selected.has(sourceIndex)) ? [index] : []);
             },
         } : context;
@@ -329,7 +368,7 @@ const componentClasses = [
         >
             <style>{scoped.css}</style>
             <RenderContext.Provider value={componentContext}>
-                {context.sourceReadiness === "partial" && recordComponents.has(component.type) &&
+                {context.sourceReadiness === "partial" && showsLoadedRows(component) &&
                     (!component.dataset || component.dataset === "powerbi") && <div class="hp-data-scope">Loaded rows only</div>}
                 <SlotRenderer component={component} name="header" />
                 <SlotRenderer component={component} name="subheader" />

@@ -39,6 +39,12 @@
         "maxRows": { "displayName": "Maximum displayed table rows", "type": { "numeric": true } }
       }
     },
+    "dataReductionCustomization": {
+      "displayName": "Power BI query window",
+      "properties": {
+        "rowCount": { "displayName": "Rows per query window", "type": { "numeric": true } }
+      }
+    },
     "general": {
       "displayName": "General",
       "properties": {
@@ -55,6 +61,14 @@
       }
     }
   }],
+  "dataReductionCustomization": {
+    "table": {
+      "rowCount": {
+        "propertyIdentifier": { "objectName": "dataReductionCustomization", "propertyName": "rowCount" },
+        "defaultValue": 30000
+      }
+    }
+  },
   "advancedEditModeSupport": 2,
   "supportsLandingPage": true,
   "supportsEmptyDataView": true,

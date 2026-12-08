@@ -153,7 +153,7 @@ Every 2.0 component requires:
 - `type`: a canonical type
 - `id`: globally unique; `^[A-Za-z][A-Za-z0-9_-]{0,99}$`
 
-Shared allowed properties are `type`, `id`, `dataset`, `title`, `subtitle`, `span`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, and `uiAction`.
+Shared allowed properties include `type`, `id`, `dataset`, `title`, `subtitle`, `span`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `className`, `hidden`, `visibleWhen`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, and `uiAction`.
 
 `span`, when supplied, is numeric from 1 through 12. `title`, `subtitle`, `dataset`, and `ariaLabel` must be strings; `hidden` must be Boolean. A component inherits its ancestor dataset unless it names another dataset. Unknown datasets and fields outside the selected dataset schema are errors.
 
@@ -171,6 +171,8 @@ Exact per-type required/allowed properties, status, capabilities, accessibility 
 - integer `columns` from 1 through 24
 
 Compact components are full width by default. Grids and split panes stack at `xs`; splits restore their authored direction at `md`, while grids restore authored columns and component desktop spans at `lg`. Explicit breakpoint rules win. The base `hidden` property remains an unconditional authoring hide and is not reversed by a responsive rule.
+
+`visibleWhen: { "stateKey": "resolution", "equals": "1H" }` mounts a component when the current dashboard state matches the scalar value. `tabs.toolbar` is a component array rendered opposite the mode tabs. It stays mounted when the active tab changes.
 
 `heightMode` is `auto|fixed|fill|aspectRatio`. `fill` establishes a reusable height chain through root/app content, nested grids/flex/splits, cards, tabs, map frames, chart canvases, and virtual tables; every ancestor still needs a bounded host height. `aspectRatio` uses `aspectRatio` (default 16:9 for shared components) plus optional `minHeight`. Maps retain their existing map-specific fixed/fill/aspect sizing and default heights.
 
@@ -228,6 +230,8 @@ See [Interactions](interactions.md) for origin/lineage restrictions.
 Semantic chart bindings are schema properties: category/measure, x/y, series, source/target, path fields, group/indicators, or nested chart depending on the type. Aggregation enum is `sum|avg|min|max|count|distinctCount|countWhere|first` where component metadata allows it.
 
 Safe ECharts `options` may adjust presentation. Functions, URL-bearing keys, executable strings, and unsupported series types are removed. On semantic charts, options cannot replace datasets/transforms, generated axis data/type, semantic series data/type/links/nodes/encode/transform/dimensions, radar indicators, or series counts. `advancedChart` permits broader sanitized JSON options but still no functions or unsafe URLs.
+
+`advancedChart.seriesBy` binds a category field, an X field, a numeric Y field, and a line, area, bar or scatter type. It builds the active series and native legend from the chart's filtered dataset. Shared appearance and category overrides live under `seriesBy`. [Dynamic chart options and example](advanced-authoring.md#dynamic-series)
 
 `events` accepts `zoom`, `rangeSelect`, and `brush`. Each event has `enabled`, optional `field`, optional linked `targets`, and an optional universal `interaction` override. Zoom state is persisted per chart. `rangeSelect` maps the visible data-zoom window to adapter bindings; brush maps ECharts rectangle/polygon selections to exact binding rows. Both deduplicate original source lineage before internal linking or Power BI selection. Event configuration remains data: no callbacks or handler strings are accepted.
 

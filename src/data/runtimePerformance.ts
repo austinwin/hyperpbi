@@ -1,4 +1,4 @@
-export type RuntimePhase = "ingestion" | "continuationWait" | "validation" | "calculations" | "datasets" | "filtering" | "render" | "hostData" | "hostSegment" | "hostResize" | "hostPresentation" | "editorStart";
+export type RuntimePhase = "ingestion" | "continuationWait" | "validation" | "calculations" | "datasets" | "filtering" | "render" | "chartOptions" | "chartRender" | "chartResize" | "hostData" | "hostSegment" | "hostResize" | "hostPresentation" | "editorStart";
 
 export class RuntimePerformance {
     private readonly phases: Partial<Record<RuntimePhase, { calls: number; totalMs: number; lastMs: number; maxMs: number }>> = {};

@@ -6,6 +6,11 @@ const numberKeys = new Set(`opacity shadowBlur shadowOffsetX shadowOffsetY rotat
 export function optionPropertyError(key: string, value: unknown, path: string): string | undefined {
     const inData = /\.(?:source|data|nodes|links|edges)\[/.test(path);
     const object=(item:unknown)=>!!item&&typeof item==="object"&&!Array.isArray(item);
+    if (/^options\.legend(?:\[\d+\])?\.selected$/.test(path)) return typeof value === "boolean" ? undefined : "must be a boolean";
+    if (/^options\.grid(?:\[\d+\])?$/.test(path)) {
+        if (key === "outerBoundsMode") return ["same", "auto", "none"].includes(String(value)) ? undefined : "requires same, auto, or none";
+        if (key === "outerBoundsContain") return ["all", "axisLabel"].includes(String(value)) ? undefined : "requires all or axisLabel";
+    }
     if(!inData&&path==="options"&&["series","xAxis","yAxis","dataset","legend","grid","tooltip","dataZoom","visualMap","graphic","radar","polar"].includes(key)&&value!==null&&!(object(value)||Array.isArray(value)&&value.every(object)))return "requires an object or an array of objects";
     if(!inData&&["itemStyle","lineStyle","areaStyle","axisLabel","textStyle","label","labelLine","labelLayout","encode","nameTextStyle"].includes(key)&&value!==null&&!object(value))return "requires a declarative object";
     if(key==="data"&&/^options\.series(?:\[\d+\])?(?:\.mark(?:Line|Area|Point))?$/.test(path)&&!Array.isArray(value))return "requires an array of data items";

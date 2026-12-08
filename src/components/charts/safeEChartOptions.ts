@@ -32,11 +32,18 @@ export function sanitizeEChartOptions(input: unknown): SanitizedEChartOptions {
     return { option: (option && typeof option === "object" ? option : {}) as EChartsCoreOption, warnings: Array.from(new Set(warnings)) };
 }
 
+export function mergeEChartOptions(base: EChartsCoreOption, override: EChartsCoreOption): EChartsCoreOption {
+    return mergeNode(base, override) as EChartsCoreOption;
+}
+
 function mergeNode(base: unknown, override: unknown): unknown {
     if (Array.isArray(override)) return override;
     if (!override || typeof override !== "object") return override === undefined ? base : override;
     const source = base && typeof base === "object" && !Array.isArray(base) ? base as Record<string, unknown> : {};
-    return Object.fromEntries(Array.from(new Set([...Object.keys(source), ...Object.keys(override as Record<string, unknown>)])).map(key => [key, mergeNode(source[key], (override as Record<string, unknown>)[key])]));
+    const target = override as Record<string, unknown>;
+    return Object.fromEntries(Array.from(new Set([...Object.keys(source), ...Object.keys(target)])).map(key => [
+        key, mergeNode(Object.hasOwn(source, key) ? source[key] : undefined, Object.hasOwn(target, key) ? target[key] : undefined),
+    ]));
 }
 
 export function mergeSafeEChartOptions(base: EChartsCoreOption, input: unknown): SanitizedEChartOptions {

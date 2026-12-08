@@ -49,6 +49,7 @@ export function expandPatterns(value: unknown): PatternExpansionResult {
         if (typeof component.id === "string") ownerByRuntimeId[component.id] = component.id;
         if (Array.isArray(component.children)) component.children = expandList(component.children, `${path}/${index}/children`);
         if (Array.isArray(component.footer)) component.footer = expandList(component.footer, `${path}/${index}/footer`);
+        if (Array.isArray(component.toolbar)) component.toolbar = expandList(component.toolbar, `${path}/${index}/toolbar`);
         if (Array.isArray(component.tabs)) component.tabs = component.tabs.map((tab, tabIndex) => {
             if (!tab || typeof tab !== "object" || Array.isArray(tab)) return tab;
             const canonical = { ...(tab as RecordValue) };

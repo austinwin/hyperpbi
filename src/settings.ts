@@ -38,9 +38,24 @@ class DataLimitCard extends f.SimpleCard {
     slices: Slice[] = [this.maxRows];
 }
 
+class QueryWindowCard extends f.SimpleCard {
+    name = "dataReductionCustomization";
+    displayName = "Power BI query window";
+    rowCount = new f.NumUpDown({
+        name: "rowCount", displayName: "Rows per query window", value: 30_000,
+        description: "Rows requested per Power BI window. HyperPBI can load additional windows.",
+        options: {
+            minValue: { type: 0, value: 15 },
+            maxValue: { type: 1, value: 30_000 },
+        },
+    });
+    slices: Slice[] = [this.rowCount];
+}
+
 export class VisualFormattingSettingsModel extends f.Model {
     interface = new InterfaceCard(); editor = new EditorCard(); renderedVisual = new RenderedVisualCard(); dataLimit = new DataLimitCard();
-    cards = [this.interface, this.editor, this.renderedVisual, this.dataLimit];
+    queryWindow = new QueryWindowCard();
+    cards = [this.interface, this.editor, this.renderedVisual, this.dataLimit, this.queryWindow];
 }
 
 export function toRuntimeSettings(model: VisualFormattingSettingsModel): RuntimeSettings {

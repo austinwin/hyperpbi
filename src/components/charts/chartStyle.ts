@@ -88,7 +88,7 @@ export function applyChartStyle(option: EChartsCoreOption, style?: ChartStyle): 
         const wasArray=Array.isArray(output[key]), axes=wasArray?output[key] as Record<string,unknown>[]:[output[key] as Record<string,unknown>];
         const next=axes.map((axis,index)=>{const settings=style[key]![index];if(!settings)return axis;const result={...axis};
             if(settings.name!==undefined)result.name=settings.name;if(settings.show!==undefined)result.show=settings.show;
-            if(axis.type!=="category") { if(settings.domain){result.scale=settings.domain!=="zero";result.min=settings.domain==="data"?"dataMin":settings.domain==="fixed"?settings.min:undefined;result.max=settings.domain==="data"?"dataMax":settings.domain==="fixed"?settings.max:undefined;} if(settings.logarithmic!==undefined)result.type=settings.logarithmic?"log":"value"; }
+            if(axis.type!=="category") { if(settings.domain){result.scale=settings.domain!=="zero";if(settings.domain==="data"){result.min="dataMin";result.max="dataMax";}}if(settings.min!==undefined)result.min=settings.min;if(settings.max!==undefined)result.max=settings.max;if(settings.logarithmic!==undefined)result.type=settings.logarithmic?"log":axis.type==="log"?"value":axis.type; }
             const label={...(record(axis.axisLabel)?axis.axisLabel:{}),...(settings.rotate!==undefined?{rotate:settings.rotate}:{}),...(settings.interval!==undefined&&axis.type==="category"?{interval:settings.interval}:{}),...(settings.decimals!==undefined||settings.dateFormat||settings.suffix?{formatter:axisFormat(settings)}:{})};result.axisLabel=label;
             if(settings.splitLines!==undefined)result.splitLine={...(record(axis.splitLine)?axis.splitLine:{}),show:settings.splitLines};return result;});output[key]=wasArray?next:next[0];
     }
@@ -105,6 +105,6 @@ export function applyChartStyle(option: EChartsCoreOption, style?: ChartStyle): 
     if(style.tooltip!==undefined||style.tooltipDecimals!==undefined)output.tooltip={...(record(output.tooltip)?output.tooltip:{}),...(style.tooltip!==undefined?{show:style.tooltip}:{}),...(style.tooltipDecimals!==undefined?{renderMode:"richText",formatter:(params:unknown)=>{const list=Array.isArray(params)?params:[params];return list.map(item=>record(item)?`${String(item.seriesName??item.name??"")}: ${numericFormat(Array.isArray(item.value)?item.value.at(-1):item.value,style.tooltipDecimals!)}`:"").join("\n");}}:{})};
     const grid=record(output.grid)?{...output.grid}:{};for(const edge of ["Left","Right","Top","Bottom"] as const){const value=style[`grid${edge}`];if(value!==undefined)grid[edge.toLowerCase()]=value;}output.grid=grid;
     if(style.animation!==undefined)output.animation=style.animation;if(style.animationDuration!==undefined)output.animationDuration=style.animationDuration;
-    if(style.zoom!==undefined)output.dataZoom=style.zoom?[{type:"inside",filterMode:"none"},{type:"slider",bottom:0,filterMode:"none"}]:[];
+    if(style.zoom!==undefined)output.dataZoom=style.zoom?[{type:"inside",filterMode:"none"},{type:"slider",filterMode:"none"}]:[];
     return output as EChartsCoreOption;
 }

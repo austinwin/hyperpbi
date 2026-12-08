@@ -53,12 +53,17 @@ export function RuntimeConfigTab({data,configuration,onChange,onLoadMore,onLoadA
                     if (input.validity.valid) update("maxLoadedRows", input.value === "" ? undefined : input.valueAsNumber);
                     else input.reportValidity();
                 }}/></label>
+                <div class="hp-config-actions" aria-label="Row limit presets">
+                    {[10_000, 30_000, 50_000, 100_000, undefined].map(limit => <button
+                        type="button" aria-pressed={limit === form.maxLoadedRows} onClick={() => update("maxLoadedRows", limit)}
+                    >{limit?.toLocaleString() ?? "Unlimited"}</button>)}
+                </div>
             </div>
             <div class="hp-config-checks">
                 <label><input type="checkbox" checked={form.progressiveRendering} onChange={event=>update("progressiveRendering",event.currentTarget.checked)}/>Progressive rendering</label>
                 <label><input type="checkbox" checked={form.showDataLoadProgress} onChange={event=>update("showDataLoadProgress",event.currentTarget.checked)}/>Show data loading indicator</label>
             </div>
-            <p>These settings control Power BI data windows. Adaptive loads the first window. On Demand also loads a window when a paginated table needs more rows. Full Dataset fetches every available window up to the optional row limit.</p>
+            <p>Adaptive loads the first window. On Demand also loads a window when a paginated table needs more rows. Full Dataset fetches every available window up to the optional total row limit. Set rows per query window in the native Power BI format pane.</p>
             <div class="hp-config-actions">
                 <span role="status">{(data.loadStatus?.loadedRowCount ?? data.rows.length).toLocaleString()} rows loaded · {data.loadStatus ? dataLoadDescription(data.loadStatus) : "Complete"}{data.loadStatus?.stale && " · Showing previous results"}</span>
                 <DataLoadActions status={data.loadStatus} onLoadMore={onLoadMore} onLoadAll={onLoadAll} />

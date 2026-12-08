@@ -70,7 +70,7 @@ export class Visual implements IVisual {
     private loadingMode: DataLoadingMode = "adaptive";
     private requestedWindow?: number;
     private requestedFullDataset?: number;
-    private parsedSpecification?: { text: string; configuration: string; fields: NormalizedData["fields"]; result: ReturnType<Visual["parseSpecification"]> };
+    private parsedSpecification?: { text: string; aliasKey: string; fields: NormalizedData["fields"]; result: ReturnType<Visual["parseSpecification"]> };
     private configCache?: { text: string; result: ReturnType<typeof parseConfig> };
     private referenceCache?: { schema: HyperPbiSchema; fields: NormalizedData["fields"]; warnings: string[] };
     private providerInput?: { specification: string; configuration: string };
@@ -366,18 +366,20 @@ export class Visual implements IVisual {
     }
 
     private parseSpecification(text: string): { schema?: HyperPbiSchema; errors: string[]; ownerByRuntimeId?: Record<string,string>; componentPathById?: Record<string,string> } {
-        if (this.parsedSpecification?.text === text && this.parsedSpecification.configuration === this.configuration &&
+        const aliasOverrides = this.readConfig(this.configuration).config?.fields?.aliases;
+        const aliasKey = JSON.stringify(aliasOverrides ?? {});
+        if (this.parsedSpecification?.text === text && this.parsedSpecification.aliasKey === aliasKey &&
             this.parsedSpecification.fields === this.data.fields) return this.parsedSpecification.result;
 
         const started = performance.now();
         const parsed = parseJson(text);
         const prepared = parsed.error ? undefined : prepareSpecification(parsed.value, this.data, {
-            repair: false, aliasOverrides: this.readConfig(this.configuration).config?.fields?.aliases,
+            repair: false, aliasOverrides,
         });
         const result = prepared?.schema
             ? { schema: prepared.schema, errors: [], ownerByRuntimeId: prepared.ownerByRuntimeId, componentPathById: prepared.componentPathById }
             : { errors: prepared?.errors ?? [`Specification JSON: ${parsed.error}`] };
-        this.parsedSpecification = { text, configuration: this.configuration, fields: this.data.fields, result };
+        this.parsedSpecification = { text, aliasKey, fields: this.data.fields, result };
         this.ingestion.performance.record("validation", started);
         return result;
     }

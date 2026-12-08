@@ -316,7 +316,7 @@ function EvaluatedDashboard({
       if (componentId && state.interactionFilters.length) {
         let routeDataset = datasetRouters.get(result);
         if (!routeDataset) {
-          routeDataset = createComponentRowRouter(datasetRows, result.data.rowKeys, datasetRows, result.lineage, rootKeys);
+          routeDataset = createComponentRowRouter(datasetRows, result.data.rowKeys, datasetRows, result.lineageAt ?? result.lineage, rootKeys);
           datasetRouters.set(result, routeDataset);
         }
         selectedRows = routeDataset(componentId, state.interactionFilters);

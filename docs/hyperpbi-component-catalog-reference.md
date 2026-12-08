@@ -148,9 +148,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -225,9 +225,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -328,9 +328,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `sizes`, `minSizes`, `maxSizes`, `resizable`, `persist`, `storageKey`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `sizes`, `minSizes`, `maxSizes`, `resizable`, `persist`, `storageKey`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `maxSizes`, `minHeight`, `minSizes`, `order`, `persist`, `props`, `resizable`, `responsive`, `size`, `sizes`, `slots`, `span`, `storageKey`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `maxSizes`, `minHeight`, `minSizes`, `order`, `persist`, `props`, `resizable`, `responsive`, `size`, `sizes`, `slots`, `span`, `storageKey`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -439,9 +439,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -497,9 +497,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -592,9 +592,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -698,9 +698,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -773,9 +773,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -812,9 +812,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -855,9 +855,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -909,9 +909,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -963,9 +963,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1020,9 +1020,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1077,9 +1077,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1143,9 +1143,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1208,9 +1208,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -1278,9 +1278,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1332,9 +1332,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1380,9 +1380,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1440,9 +1440,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1486,9 +1486,9 @@ _12 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1550,9 +1550,9 @@ _4 components_
 
 **Required properties:** `type`, `id`, `tabs`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `tabs`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `tabs`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `toolbar`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `tabs`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `tabs`, `title`, `toolbar`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1641,9 +1641,9 @@ _4 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1699,9 +1699,9 @@ _4 components_
 
 **Required properties:** `type`, `id`, `items`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `multiple`, `defaultOpenItems`, `items`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `multiple`, `defaultOpenItems`, `items`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `defaultOpenItems`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `multiple`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `defaultOpenItems`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `multiple`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1758,9 +1758,9 @@ _4 components_
 
 **Required properties:** `type`, `id`, `items`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `orientation`, `activeStep`, `stateKey`, `clickable`, `items`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `orientation`, `activeStep`, `stateKey`, `clickable`, `items`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `activeStep`, `ariaLabel`, `aspectRatio`, `className`, `clickable`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `order`, `orientation`, `props`, `responsive`, `size`, `slots`, `span`, `stateKey`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `activeStep`, `ariaLabel`, `aspectRatio`, `className`, `clickable`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `order`, `orientation`, `props`, `responsive`, `size`, `slots`, `span`, `stateKey`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -1823,9 +1823,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -1865,9 +1865,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -1934,9 +1934,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -1978,9 +1978,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2021,9 +2021,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2065,9 +2065,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2109,9 +2109,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2164,9 +2164,9 @@ _9 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `format`, `intent`, `metrics`, `value`, `text`, `items`, `max`, `selectedRow`, `groups`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `field`, `format`, `groups`, `heightMode`, `hidden`, `icon`, `id`, `intent`, `interaction`, `interactions`, `items`, `max`, `metrics`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2244,9 +2244,9 @@ _9 components_
 
 **Required properties:** `type`, `id`, `dateField`, `titleField`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `dateField`, `titleField`, `categoryField`, `statusField`, `descriptionField`, `sortDirection`, `limit`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `dateField`, `titleField`, `categoryField`, `statusField`, `descriptionField`, `sortDirection`, `limit`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `categoryField`, `className`, `css`, `data`, `dataset`, `dateField`, `descriptionField`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `limit`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `sortDirection`, `span`, `statusField`, `style`, `subtitle`, `title`, `titleField`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `categoryField`, `className`, `css`, `data`, `dataset`, `dateField`, `descriptionField`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `limit`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `sortDirection`, `span`, `statusField`, `style`, `subtitle`, `title`, `titleField`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2299,9 +2299,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `padding`, `header`, `actions`, `footer`, `status`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `padding`, `header`, `actions`, `footer`, `status`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `actions`, `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `footer`, `gap`, `header`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `padding`, `props`, `responsive`, `size`, `slots`, `span`, `status`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `actions`, `ariaLabel`, `aspectRatio`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `footer`, `gap`, `header`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `padding`, `props`, `responsive`, `size`, `slots`, `span`, `status`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2382,9 +2382,9 @@ _13 components_
 
 **Required properties:** `type`, `id`, `icon`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2425,9 +2425,9 @@ _13 components_
 
 **Required properties:** `type`, `id`, `icon`, `ariaLabel`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2475,9 +2475,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `initials`, `label`, `shape`, `status`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `initials`, `label`, `shape`, `status`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `initials`, `interaction`, `interactions`, `label`, `minHeight`, `order`, `props`, `responsive`, `shape`, `size`, `slots`, `span`, `status`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `initials`, `interaction`, `interactions`, `label`, `minHeight`, `order`, `props`, `responsive`, `shape`, `size`, `slots`, `span`, `status`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2518,9 +2518,9 @@ _13 components_
 
 **Required properties:** `type`, `id`, `avatars`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `avatars`, `max`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `avatars`, `max`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `avatars`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `max`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `avatars`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `max`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2599,9 +2599,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `items`, `source`, `primaryField`, `secondaryField`, `badgeField`, `valueField`, `maxItems`, `compact`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `items`, `source`, `primaryField`, `secondaryField`, `badgeField`, `valueField`, `maxItems`, `compact`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `badgeField`, `className`, `compact`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `maxItems`, `minHeight`, `order`, `primaryField`, `props`, `responsive`, `secondaryField`, `size`, `slots`, `source`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `valueField`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `badgeField`, `className`, `compact`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `maxItems`, `minHeight`, `order`, `primaryField`, `props`, `responsive`, `secondaryField`, `size`, `slots`, `source`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `valueField`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2651,9 +2651,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `items`, `source`, `columns`, `selectedRow`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `items`, `source`, `columns`, `selectedRow`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `columns`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `source`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `columns`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `order`, `props`, `responsive`, `selectedRow`, `size`, `slots`, `source`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2710,9 +2710,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `value`, `prefix`, `suffix`, `duration`, `format`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `aggregation`, `value`, `prefix`, `suffix`, `duration`, `format`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `duration`, `field`, `format`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `prefix`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `suffix`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `duration`, `field`, `format`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `prefix`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `suffix`, `title`, `tooltip`, `type`, `uiAction`, `value`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2756,9 +2756,9 @@ _13 components_
 
 **Required properties:** `type`, `id`, `stages`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `stages`, `activeStage`, `stageField`, `orientation`, `compact`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `stages`, `activeStage`, `stageField`, `orientation`, `compact`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `activeStage`, `ariaLabel`, `aspectRatio`, `className`, `compact`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `orientation`, `props`, `responsive`, `size`, `slots`, `span`, `stageField`, `stages`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `activeStage`, `ariaLabel`, `aspectRatio`, `className`, `compact`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `orientation`, `props`, `responsive`, `size`, `slots`, `span`, `stageField`, `stages`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -2816,9 +2816,9 @@ _13 components_
 
 **Required properties:** `type`, `id`, `items`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `trigger`, `items`, `placement`, `closeOnSelect`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `trigger`, `items`, `placement`, `closeOnSelect`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `closeOnSelect`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `order`, `placement`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `trigger`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `closeOnSelect`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `items`, `minHeight`, `order`, `placement`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `trigger`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2884,9 +2884,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `backdropClose`, `footer`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `backdropClose`, `footer`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `backdropClose`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `footer`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `backdropClose`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `footer`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -2980,9 +2980,9 @@ _13 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `position`, `openWhen`, `stateKey`, `backdrop`, `backdropClose`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `position`, `openWhen`, `stateKey`, `backdrop`, `backdropClose`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `backdrop`, `backdropClose`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `openWhen`, `order`, `position`, `props`, `responsive`, `size`, `slots`, `span`, `stateKey`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `backdrop`, `backdropClose`, `children`, `className`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `openWhen`, `order`, `position`, `props`, `responsive`, `size`, `slots`, `span`, `stateKey`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3057,9 +3057,9 @@ _13 components_
 
 **Required properties:** `type`, `id`, `trigger`, `children`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `trigger`, `placement`, `closeOnOutsideClick`, `closeOnEscape`, `showArrow`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `children`, `direction`, `columns`, `gap`, `width`, `collapsible`, `defaultCollapsed`, `defaultOpen`, `trigger`, `placement`, `closeOnOutsideClick`, `closeOnEscape`, `showArrow`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `closeOnEscape`, `closeOnOutsideClick`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `placement`, `props`, `responsive`, `showArrow`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `trigger`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `children`, `className`, `closeOnEscape`, `closeOnOutsideClick`, `collapsible`, `columns`, `css`, `data`, `dataset`, `defaultCollapsed`, `defaultOpen`, `direction`, `disabled`, `gap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `placement`, `props`, `responsive`, `showArrow`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `trigger`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3118,9 +3118,9 @@ _3 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `description`, `primaryAction`, `secondaryAction`, `compact`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `description`, `primaryAction`, `secondaryAction`, `compact`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `compact`, `css`, `data`, `dataset`, `description`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `primaryAction`, `props`, `responsive`, `secondaryAction`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `compact`, `css`, `data`, `dataset`, `description`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `primaryAction`, `props`, `responsive`, `secondaryAction`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -3162,9 +3162,9 @@ _3 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `lines`, `placeholderVariant`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `lines`, `placeholderVariant`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `lines`, `minHeight`, `order`, `placeholderVariant`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `lines`, `minHeight`, `order`, `placeholderVariant`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -3204,9 +3204,9 @@ _3 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `label`, `inline`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `label`, `inline`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `inline`, `interaction`, `interactions`, `label`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `inline`, `interaction`, `interactions`, `label`, `minHeight`, `order`, `props`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -3250,9 +3250,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3304,9 +3304,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3353,9 +3353,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3413,9 +3413,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3476,9 +3476,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `field`, `label`, `placeholder`, `min`, `max`, `step`, `multiple`, `defaultValue`, `options`, `targets`, `filter`, `buttons`, `description`, `helpText`, `errorText`, `required`, `orientation`, `rows`, `maxLength`, `prefixText`, `prefixIcon`, `suffixText`, `suffixIcon`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `buttons`, `className`, `css`, `data`, `dataset`, `defaultValue`, `description`, `disabled`, `errorText`, `field`, `filter`, `heightMode`, `helpText`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `label`, `max`, `maxLength`, `min`, `minHeight`, `multiple`, `options`, `order`, `orientation`, `placeholder`, `prefixIcon`, `prefixText`, `props`, `required`, `responsive`, `rows`, `size`, `slots`, `span`, `step`, `style`, `subtitle`, `suffixIcon`, `suffixText`, `targets`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -3530,9 +3530,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -3621,9 +3621,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -3713,9 +3713,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -3796,9 +3796,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -3882,9 +3882,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -3968,9 +3968,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4054,9 +4054,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `x`, `y`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4132,9 +4132,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -4203,9 +4203,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -4299,9 +4299,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `series`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `series`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `series`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `series`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `series`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4379,9 +4379,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `showStart`, `showEnd`, `positiveIntent`, `negativeIntent`, `totalIntent`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `showStart`, `showEnd`, `positiveIntent`, `negativeIntent`, `totalIntent`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `negativeIntent`, `options`, `order`, `pointSize`, `positiveIntent`, `props`, `responsive`, `setOption`, `showEnd`, `showStart`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `totalIntent`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `negativeIntent`, `options`, `order`, `pointSize`, `positiveIntent`, `props`, `responsive`, `setOption`, `showEnd`, `showStart`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `totalIntent`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4432,9 +4432,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `sourceField`, `targetField`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `sourceField`, `targetField`, `valueField`, `orientation`, `nodeAlign`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `sourceField`, `targetField`, `valueField`, `orientation`, `nodeAlign`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `nodeAlign`, `options`, `order`, `orientation`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `sourceField`, `span`, `style`, `subtitle`, `targetField`, `title`, `tooltip`, `type`, `uiAction`, `valueField`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `nodeAlign`, `options`, `order`, `orientation`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `sourceField`, `span`, `style`, `subtitle`, `targetField`, `title`, `tooltip`, `type`, `uiAction`, `valueField`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4485,9 +4485,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `pathFields`, `valueField`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `pathFields`, `valueField`, `labelField`, `maxDepth`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `pathFields`, `valueField`, `labelField`, `maxDepth`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `labelField`, `maxDataRows`, `maxDepth`, `measure`, `minHeight`, `options`, `order`, `pathFields`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `valueField`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `labelField`, `maxDataRows`, `maxDepth`, `measure`, `minHeight`, `options`, `order`, `pathFields`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `valueField`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4541,9 +4541,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `category`, `measure`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `sort`, `gap`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `sort`, `gap`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `gap`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `sort`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `gap`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `sort`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4593,9 +4593,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `indicators`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `groupField`, `indicators`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `groupField`, `indicators`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `groupField`, `height`, `heightMode`, `hidden`, `icon`, `id`, `indicators`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `groupField`, `height`, `heightMode`, `hidden`, `icon`, `id`, `indicators`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4656,9 +4656,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `splitField`, `chart`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `splitField`, `chart`, `maxPanels`, `sharedScale`, `height`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `splitField`, `chart`, `maxPanels`, `sharedScale`, `height`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `chart`, `className`, `css`, `data`, `dataset`, `disabled`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `maxPanels`, `minHeight`, `order`, `props`, `responsive`, `sharedScale`, `size`, `slots`, `span`, `splitField`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `chart`, `className`, `css`, `data`, `dataset`, `disabled`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `maxPanels`, `minHeight`, `order`, `props`, `responsive`, `sharedScale`, `size`, `slots`, `span`, `splitField`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4759,9 +4759,9 @@ _17 components_
 
 **Required properties:** `type`, `id`, `entities`, `relationships`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `chartStyle`, `entities`, `relationships`, `layout`, `orientation`, `roam`, `draggable`, `directed`, `showLabels`, `focusMode`, `showNodeTooltip`, `showEdgeTooltip`, `frameless`, `nodeSize`, `labelWidth`, `labelOverflow`, `labelFontSize`, `labelLineHeight`, `labelDistance`, `labelPosition`, `autoCompact`, `denseThreshold`, `initialZoom`, `repulsion`, `edgeLength`, `gravity`, `levelGap`, `nodeGap`, `edgeWidth`, `edgeOpacity`, `edgeCurvature`, `arrowSize`, `maxNodes`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `chartStyle`, `entities`, `relationships`, `layout`, `orientation`, `roam`, `draggable`, `directed`, `showLabels`, `focusMode`, `showNodeTooltip`, `showEdgeTooltip`, `frameless`, `nodeSize`, `labelWidth`, `labelOverflow`, `labelFontSize`, `labelLineHeight`, `labelDistance`, `labelPosition`, `autoCompact`, `denseThreshold`, `initialZoom`, `repulsion`, `edgeLength`, `gravity`, `levelGap`, `nodeGap`, `edgeWidth`, `edgeOpacity`, `edgeCurvature`, `arrowSize`, `maxNodes`
 
-**All allowed properties:** `ariaLabel`, `arrowSize`, `aspectRatio`, `autoCompact`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `denseThreshold`, `directed`, `disabled`, `draggable`, `edgeCurvature`, `edgeLength`, `edgeOpacity`, `edgeWidth`, `entities`, `focusMode`, `frameless`, `gravity`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `initialZoom`, `interaction`, `interactions`, `labelDistance`, `labelFontSize`, `labelLineHeight`, `labelOverflow`, `labelPosition`, `labelWidth`, `layout`, `levelGap`, `maxDataRows`, `maxNodes`, `measure`, `minHeight`, `nodeGap`, `nodeSize`, `options`, `order`, `orientation`, `pointSize`, `props`, `relationships`, `repulsion`, `responsive`, `roam`, `setOption`, `showEdgeTooltip`, `showLabels`, `showNodeTooltip`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `ariaLabel`, `arrowSize`, `aspectRatio`, `autoCompact`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `denseThreshold`, `directed`, `disabled`, `draggable`, `edgeCurvature`, `edgeLength`, `edgeOpacity`, `edgeWidth`, `entities`, `focusMode`, `frameless`, `gravity`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `initialZoom`, `interaction`, `interactions`, `labelDistance`, `labelFontSize`, `labelLineHeight`, `labelOverflow`, `labelPosition`, `labelWidth`, `layout`, `levelGap`, `maxDataRows`, `maxNodes`, `measure`, `minHeight`, `nodeGap`, `nodeSize`, `options`, `order`, `orientation`, `pointSize`, `props`, `relationships`, `repulsion`, `responsive`, `roam`, `setOption`, `showEdgeTooltip`, `showLabels`, `showNodeTooltip`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4846,9 +4846,9 @@ _2 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `columns`, `pagination`, `pageSize`, `search`, `resizableColumns`, `maxRows`, `stickyHeader`, `density`, `striped`, `hover`, `showRowCount`, `pageSizeOptions`, `rowActions`, `emptyState`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `export`, `virtualization`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `columns`, `pagination`, `pageSize`, `search`, `resizableColumns`, `maxRows`, `stickyHeader`, `density`, `striped`, `hover`, `showRowCount`, `pageSizeOptions`, `rowActions`, `emptyState`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `export`, `virtualization`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `columns`, `css`, `data`, `dataset`, `density`, `disabled`, `emptyState`, `export`, `heightMode`, `hidden`, `hover`, `icon`, `id`, `interaction`, `interactions`, `maxRows`, `minHeight`, `order`, `pageSize`, `pageSizeOptions`, `pagination`, `props`, `resizableColumns`, `responsive`, `rowActions`, `search`, `showRowCount`, `size`, `slots`, `span`, `stickyHeader`, `striped`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `virtualization`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `columns`, `css`, `data`, `dataset`, `density`, `disabled`, `emptyState`, `export`, `heightMode`, `hidden`, `hover`, `icon`, `id`, `interaction`, `interactions`, `maxRows`, `minHeight`, `order`, `pageSize`, `pageSizeOptions`, `pagination`, `props`, `resizableColumns`, `responsive`, `rowActions`, `search`, `showRowCount`, `size`, `slots`, `span`, `stickyHeader`, `striped`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `virtualization`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -4932,9 +4932,9 @@ _2 components_
 
 **Required properties:** `type`, `id`, `rows`, `values`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `rows`, `columns`, `values`, `showTotals`, `heatmap`, `maxRows`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `rows`, `columns`, `values`, `showTotals`, `heatmap`, `maxRows`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `columns`, `css`, `data`, `dataset`, `disabled`, `heatmap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `maxRows`, `minHeight`, `order`, `props`, `responsive`, `rows`, `showTotals`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `values`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `columns`, `css`, `data`, `dataset`, `disabled`, `heatmap`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `maxRows`, `minHeight`, `order`, `props`, `responsive`, `rows`, `showTotals`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `values`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -5005,9 +5005,9 @@ _1 components_
 
 **Required properties:** `type`, `id`, `layers`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `engine`, `view`, `basemap`, `layers`, `layerGroups`, `imports`, `bookmarks`, `search`, `legend`, `quickFilters`, `featureDetails`, `layerPanel`, `toolbar`, `tools`, `height`, `heightMode`, `minHeight`, `aspectRatio`, `order`, `responsive`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `engine`, `view`, `basemap`, `layers`, `layerGroups`, `imports`, `bookmarks`, `search`, `legend`, `quickFilters`, `featureDetails`, `layerPanel`, `toolbar`, `tools`, `height`, `heightMode`, `minHeight`, `aspectRatio`, `visibleWhen`, `order`, `responsive`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `basemap`, `bookmarks`, `className`, `css`, `data`, `dataset`, `disabled`, `engine`, `featureDetails`, `height`, `heightMode`, `hidden`, `icon`, `id`, `imports`, `interaction`, `interactions`, `layerGroups`, `layerPanel`, `layers`, `legend`, `minHeight`, `order`, `props`, `quickFilters`, `responsive`, `search`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `toolbar`, `tools`, `tooltip`, `type`, `uiAction`, `variant`, `view`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `basemap`, `bookmarks`, `className`, `css`, `data`, `dataset`, `disabled`, `engine`, `featureDetails`, `height`, `heightMode`, `hidden`, `icon`, `id`, `imports`, `interaction`, `interactions`, `layerGroups`, `layerPanel`, `layers`, `legend`, `minHeight`, `order`, `props`, `quickFilters`, `responsive`, `search`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `toolbar`, `tools`, `tooltip`, `type`, `uiAction`, `variant`, `view`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -5166,9 +5166,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `text`, `repeat`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `text`, `repeat`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -5205,9 +5205,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `text`, `repeat`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `text`, `repeat`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML No.
 
@@ -5244,9 +5244,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `html`, `repeat`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `html`, `repeat`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `html`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `html`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots Yes; interactions No; identity selection No; custom HTML Yes.
 
@@ -5289,9 +5289,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `html`, `text`, `repeat`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `html`, `text`, `repeat`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `html`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `heightMode`, `hidden`, `html`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `order`, `props`, `repeat`, `responsive`, `size`, `slots`, `span`, `style`, `subtitle`, `text`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML Yes.
 
@@ -5370,9 +5370,9 @@ _5 components_
 
 **Required properties:** `type`, `id`, `viewBox`, `elements`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `viewBox`, `width`, `height`, `preserveAspectRatio`, `role`, `description`, `elements`, `dataContext`, `motion`, `performance`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `panZoom`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `viewBox`, `width`, `height`, `preserveAspectRatio`, `role`, `description`, `elements`, `dataContext`, `motion`, `performance`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `panZoom`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataContext`, `dataset`, `description`, `disabled`, `elements`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `motion`, `order`, `panZoom`, `performance`, `preserveAspectRatio`, `props`, `responsive`, `role`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `viewBox`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataContext`, `dataset`, `description`, `disabled`, `elements`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `motion`, `order`, `panZoom`, `performance`, `preserveAspectRatio`, `props`, `responsive`, `role`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `viewBox`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -5504,9 +5504,9 @@ _5 components_
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `viewBox`, `width`, `height`, `preserveAspectRatio`, `role`, `description`, `svg`, `svgBinding`, `dataContext`, `motion`, `performance`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `panZoom`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `viewBox`, `width`, `height`, `preserveAspectRatio`, `role`, `description`, `svg`, `svgBinding`, `dataContext`, `motion`, `performance`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `panZoom`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataContext`, `dataset`, `description`, `disabled`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `motion`, `order`, `panZoom`, `performance`, `preserveAspectRatio`, `props`, `responsive`, `role`, `size`, `slots`, `span`, `style`, `subtitle`, `svg`, `svgBinding`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `viewBox`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataContext`, `dataset`, `description`, `disabled`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `motion`, `order`, `panZoom`, `performance`, `preserveAspectRatio`, `props`, `responsive`, `role`, `size`, `slots`, `span`, `style`, `subtitle`, `svg`, `svgBinding`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `viewBox`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection No; custom HTML No.
 
@@ -5547,13 +5547,13 @@ _5 components_
 
 **Level:** advanced
 
-**Recommended use:** JSON-only ECharts escape hatch for uncommon configurations not represented by a first-class HyperPBI chart
+**Recommended use:** Dynamic category series and declarative ECharts options for custom charts
 
 **Required properties:** `type`, `id`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `events`, `drill`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `height`, `maxDataRows`, `initOptions`, `setOption`, `options`, `category`, `measure`, `aggregation`, `x`, `y`, `pointSize`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `seriesBy`, `events`, `drill`, `chartStyle`, `frameless`
 
-**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `x`, `y`
+**All allowed properties:** `aggregation`, `ariaLabel`, `aspectRatio`, `category`, `chartStyle`, `className`, `css`, `data`, `dataset`, `disabled`, `drill`, `events`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `initOptions`, `interaction`, `interactions`, `maxDataRows`, `measure`, `minHeight`, `options`, `order`, `pointSize`, `props`, `responsive`, `seriesBy`, `setOption`, `size`, `slots`, `span`, `style`, `subtitle`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `x`, `y`
 
 **Capabilities:** fields Yes; calculations Yes; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 
@@ -5709,9 +5709,9 @@ _5 components_
 
 **Required properties:** `type`, `id`, `request`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `repeat`, `request`, `trigger`, `loadOnMount`, `emptyText`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `repeat`, `request`, `trigger`, `loadOnMount`, `emptyText`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `loadOnMount`, `minHeight`, `order`, `props`, `repeat`, `request`, `responsive`, `size`, `span`, `style`, `subtitle`, `title`, `tooltip`, `trigger`, `type`, `uiAction`, `variant`, `visibility`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `emptyText`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `loadOnMount`, `minHeight`, `order`, `props`, `repeat`, `request`, `responsive`, `size`, `span`, `style`, `subtitle`, `title`, `tooltip`, `trigger`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`
 
 **Capabilities:** fields No; calculations No; scoped CSS Yes; slots No; interactions No; identity selection No; custom HTML No.
 
@@ -5744,9 +5744,9 @@ _5 components_
 
 **Required properties:** `type`, `id`, `source`
 
-**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `width`, `height`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `source`, `theme`, `fit`, `panZoom`, `nodeBindings`, `frameless`
+**Key properties:** `dataset`, `title`, `subtitle`, `span`, `className`, `hidden`, `props`, `style`, `css`, `slots`, `data`, `visibility`, `interactions`, `interaction`, `ariaLabel`, `icon`, `variant`, `size`, `disabled`, `tooltip`, `uiAction`, `width`, `height`, `visibleWhen`, `order`, `responsive`, `heightMode`, `minHeight`, `aspectRatio`, `source`, `theme`, `fit`, `panZoom`, `nodeBindings`, `frameless`
 
-**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `fit`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `nodeBindings`, `order`, `panZoom`, `props`, `responsive`, `size`, `slots`, `source`, `span`, `style`, `subtitle`, `theme`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `width`
+**All allowed properties:** `ariaLabel`, `aspectRatio`, `className`, `css`, `data`, `dataset`, `disabled`, `fit`, `frameless`, `height`, `heightMode`, `hidden`, `icon`, `id`, `interaction`, `interactions`, `minHeight`, `nodeBindings`, `order`, `panZoom`, `props`, `responsive`, `size`, `slots`, `source`, `span`, `style`, `subtitle`, `theme`, `title`, `tooltip`, `type`, `uiAction`, `variant`, `visibility`, `visibleWhen`, `width`
 
 **Capabilities:** fields Yes; calculations No; scoped CSS Yes; slots Yes; interactions Yes; identity selection Yes; custom HTML No.
 

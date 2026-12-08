@@ -67,14 +67,26 @@ function fieldsForRows(rows: DataRow[], source: Record<string, NormalizedField>)
     return result;
 }
 
-function groupItems(items: LineageRow[], keys: string[]): Map<string, LineageRow[]> {
-    const groups = new Map<string, LineageRow[]>();
-    for (const item of items) {
-        const key = JSON.stringify(keys.map(field => item.row[field]));
-        const group = groups.get(key);
-        if (group) group.push(item);
-        else groups.set(key, [item]);
+type GroupKey = string | number | boolean | null;
+function groupKey(row: DataRow, keys: string[]): GroupKey {
+    if (!keys.length) return "";
+    if (keys.length === 1) {
+        const value = row[keys[0]];
+        // Match JSON tuple equality, including dates, blanks and non-finite numbers.
+        return value instanceof Date ? value.toJSON() : typeof value === "number" && !Number.isFinite(value) ? null : value ?? null;
     }
+    return JSON.stringify(keys.map(field => row[field]));
+}
+
+function addGroupedItem(groups: Map<GroupKey, LineageRow[]>, key: GroupKey, item: LineageRow): void {
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+}
+
+function groupItems(items: LineageRow[], keys: string[]): Map<GroupKey, LineageRow[]> {
+    const groups = new Map<GroupKey, LineageRow[]>();
+    for (const item of items) addGroupedItem(groups, groupKey(item.row, keys), item);
     return groups;
 }
 
@@ -85,6 +97,7 @@ function runDefinition(definition: DatasetDefinition, input: DatasetResult, name
     const renames = Object.entries(definition.rename ?? {});
     const groupBy = definition.groupBy ?? [];
     const metrics = Object.entries(definition.metrics ?? {});
+    const groups = groupBy.length || definition.metrics ? new Map<GroupKey, LineageRow[]>() : undefined;
     const warningSet = new Set(warnings);
     const context = { now: new Date(), warnings: { push: (warning: string) => warningSet.add(warning) } };
     let items: LineageRow[] = [];
@@ -111,10 +124,12 @@ function runDefinition(definition: DatasetDefinition, input: DatasetResult, name
             }
         }
         if (definition.select) row = Object.fromEntries(definition.select.filter(key => Object.hasOwn(row, key)).map(key => [key, row[key]]));
-        items.push({ row, source: index });
+        const item = { row, source: index };
+        if (groups) addGroupedItem(groups, groupKey(row, groupBy), item);
+        else items.push(item);
     }
-    if (groupBy.length || definition.metrics) {
-        items = Array.from(groupItems(items, groupBy).values(), group => {
+    if (groups) {
+        items = Array.from(groups.values(), group => {
             const row: DataRow = {};
             for (const field of groupBy) row[field] = group[0].row[field];
             const groupRows = metrics.length ? group.map(item => item.row) : [];
@@ -139,21 +154,33 @@ function runDefinition(definition: DatasetDefinition, input: DatasetResult, name
     const sameRows = items.length === input.data.rows.length && items.every((item, index) => item.row === input.data.rows[index]);
     const rows = sameRows ? input.data.rows : items.map(item => item.row);
     const rootRowKeys = input.rootRowKeys ?? input.data.rowKeys;
-    const rowKeys = sameRows ? input.data.rowKeys : items.map(item => input.data.rowKeys[item.source]);
-    const lineage = items.map(indicesFor);
+    const sourcePositions = sameRows ? undefined : items.map(item => item.source);
+    const rowKeys = sourcePositions?.map(index => input.data.rowKeys[index]) ?? input.data.rowKeys;
+    const mergedLineage = groupBy.length || definition.metrics || definition.distinct ? items.map(item => item.lineage) : undefined;
+    const lineageAt = (index: number) => index < 0 || index >= rows.length ? [] :
+        mergedLineage?.[index] ?? parentLineage(sourcePositions?.[index] ?? index);
+    let lineage: number[][] | undefined;
+    let lineageCount: number | undefined;
     const data: NormalizedData = {
         ...input.data, rows, rowKeys, fields: fieldsForRows(rows, fields),
         aggregates: sameRows ? input.data.aggregates : lazyAggregates(rows),
         map: lazyMapBindings([], fields),
     };
-    const lineageCount = new Set<number>();
-    for (const indices of lineage) for (const index of indices) lineageCount.add(index);
     const diagnostic: DatasetDiagnostic = {
         name, inputRowCount: input.data.rows.length, outputRowCount: rows.length,
-        evaluationMs: performance.now() - started, cacheStatus: "miss", lineageCount: lineageCount.size, warnings: Array.from(warningSet),
+        evaluationMs: performance.now() - started, cacheStatus: "miss", warnings: Array.from(warningSet),
+        get lineageCount() {
+            if (lineageCount !== undefined) return lineageCount;
+            const sources = new Set<number>();
+            for (let index = 0; index < rows.length; index++) for (const source of lineageAt(index)) sources.add(source);
+            return lineageCount = sources.size;
+        },
     };
     input.data.performance?.record("datasets", started);
-    return { name, data, lineage, diagnostic, signature, rootRowKeys, sourceId: input.sourceId };
+    return {
+        name, data, lineageAt, diagnostic, signature, rootRowKeys, sourceId: input.sourceId,
+        get lineage() { return lineage ??= rows.map((_, index) => lineageAt(index)); },
+    };
 }
 
 function rootDataset(name: string, data: NormalizedData, options: LineageOptions = {}): DatasetResult {
@@ -248,9 +275,16 @@ export function evaluateDatasets(
         const warnings = schema.diagnostics.filter(item => item.path.startsWith(`/data/datasets/${name}/`) && item.severity !== "info").map(item => item.message);
         const result = cached
             ? {
-                ...cached,
+                name: cached.name, signature: cached.signature, revisionToken: cached.revisionToken,
+                rootRowKeys: cached.rootRowKeys, sourceId: cached.sourceId, lineageAt: cached.lineageAt,
+                get lineage() { return cached.lineage; },
                 data: { ...cached.data, calculatedMetrics: input.data.calculatedMetrics, loadStatus: input.data.loadStatus },
-                diagnostic: { ...cached.diagnostic, cacheStatus: "hit" as const, evaluationMs: 0 },
+                diagnostic: {
+                    name: cached.diagnostic.name, inputRowCount: cached.diagnostic.inputRowCount,
+                    outputRowCount: cached.diagnostic.outputRowCount, warnings: cached.diagnostic.warnings,
+                    cacheStatus: "hit" as const, evaluationMs: 0,
+                    get lineageCount() { return cached.diagnostic.lineageCount; },
+                },
             }
             : runDefinition(definition, input, name, fields, warnings, dependency);
         if (!cached) {

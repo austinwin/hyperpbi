@@ -113,19 +113,21 @@ export function scalarFilterKey(field: string, operator: FilterOperator, value: 
 
 type DashboardRowsView = ReturnType<typeof dashboardRowView>;
 
-/** Keep two recently used search results for the current immutable source.
- * Do not retain a lowercase copy of the text or cache filter objects. */
+/** Keep two recent filter/search results for the current immutable source. */
 export function createDashboardRowSelector(rows: DataRow[], fieldKeys: string[]) {
-    const searches = new Map<string, DashboardRowsView>();
+    const views = new Map<string, DashboardRowsView>();
     return (filters: ActiveFilter[], search: string): DashboardRowsView => {
         const needle = search.trim().toLowerCase();
-        if (filters.length || !needle) return dashboardRowView(rows, filters, needle, fieldKeys);
-        const cached = searches.get(needle);
+        if (!filters.length && !needle) return { rows };
+        const filterKeys = filters.length <= 16 ? filters.map(filter => scalarFilterKey(filter.field, filter.operator, filter.value)) : [];
+        const key = needle.length <= 128 && filterKeys.length === filters.length && filterKeys.every(filter => filter !== undefined)
+            ? JSON.stringify([needle, filterKeys]) : undefined;
+        const cached = key === undefined ? undefined : views.get(key);
         if (cached) return cached;
         const result = dashboardRowView(rows, filters, needle, fieldKeys);
-        if (needle.length <= 128 && (result.rows === rows || result.rows.length <= 100_000)) {
-            if (searches.size === 2) searches.delete(searches.keys().next().value!);
-            searches.set(needle, result);
+        if (key !== undefined && (result.rows === rows || result.rows.length <= 100_000)) {
+            if (views.size === 2) views.delete(views.keys().next().value!);
+            views.set(key, result);
         }
         return result;
     };

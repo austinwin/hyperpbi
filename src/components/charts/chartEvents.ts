@@ -48,7 +48,7 @@ export function bindingsForZoom(bindings: readonly ChartDatumBinding[], zoom: EC
         const lower = zoom.startValue === undefined ? undefined : comparable(zoom.startValue);
         const upper = zoom.endValue === undefined ? undefined : comparable(zoom.endValue);
         return bindings.filter(binding => {
-            const value = comparable(binding.value);
+            const value = binding.xValue ?? comparable(binding.value);
             return (lower === undefined || value >= lower) && (upper === undefined || value <= upper);
         });
     }

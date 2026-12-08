@@ -650,3 +650,43 @@ for (const rows of loadingSizes) {
         expect(errors).toEqual([]);
     });
 }
+
+test("packaged dynamic series follow Power BI filter replacements without eager selection identities", async ({ page }) => {
+    await mountVisual(page, 4, { configuration: JSON.stringify({ version: "1.0", dataLoading: { mode: "adaptive" } }) });
+    const spec = { version: "2.0", components: [{
+        type: "advancedChart", id: "packagedPressure", initOptions: { renderer: "svg" },
+        seriesBy: { field: "plant", x: "hourDateTime", y: "averagePressure", type: "line" },
+        options: { xAxis: { type: "time" }, yAxis: { min: 0 }, legend: { top: 0 } },
+        interaction: { enabled: false },
+    }] };
+    const deliver = (names: string[], partial = false) => page.evaluate(({ names, partial, spec }) => {
+        const columns = ["Plant", "Hour Date Time", "Average Pressure"].map((displayName, index) => ({
+            displayName, queryName: `Telemetry.${displayName}`, index, roles: { values: true },
+            type: index === 0 ? { text: true } : index === 1 ? { dateTime: true } : { numeric: true },
+        }));
+        const rows = names.flatMap((name, index) => [
+            [name, new Date("2026-01-01T00:00:00Z"), index],
+            [name, new Date("2026-01-01T01:00:00Z"), 18 + index],
+        ]);
+        const metadata = { columns, segment: partial ? {} : undefined,
+            objects: { hyperpbiState: { specification: JSON.stringify(spec), configuration: window.hpWorkload.configuration } } };
+        window.hpWorkload.hostUpdate({ type: 2, editMode: 0, operationKind: 0, dataViews: [{
+            metadata, table: { columns, rows },
+        }] });
+        // Presentation-only update of the active query keeps the partial window.
+        window.hpWorkload.hostUpdate({ type: 8, editMode: 0, dataViews: [{ metadata, table: { columns, rows } }] });
+    }, { spec, names, partial });
+    const chart = page.locator("[data-hp-id=packagedPressure] .hp-chart-canvas");
+    await deliver(["North Intake", "West Booster", "East Plant", "South Reservoir"], true);
+    await expect(page.getByText("Loaded rows only")).toBeVisible();
+    await expect(chart.getByText("West Booster", { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(0);
+    const instance = await chart.getAttribute("_echarts_instance_");
+
+    await deliver(["North Intake", "New Intake"]);
+    await expect(chart.getByText("New Intake", { exact: true })).toBeVisible();
+    await expect(chart.getByText("West Booster", { exact: true })).toHaveCount(0);
+    await expect(chart).toHaveAttribute("_echarts_instance_", instance!);
+    await expect(page.getByText("Loaded rows only")).toHaveCount(0);
+    expect(await page.evaluate(() => window.hpWorkload.builderCalls)).toBe(0);
+});

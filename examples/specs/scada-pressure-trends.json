@@ -1,0 +1,405 @@
+{
+  "version": "2.0",
+  "title": "SCADA Pressure Trends",
+  "layout": {
+    "type": "grid",
+    "columns": 12,
+    "gap": 8
+  },
+  "data": {
+    "datasets": {
+      "system_1h": {
+        "source": "powerbi",
+        "derive": {
+          "scope": {
+            "value": "System average"
+          }
+        },
+        "groupBy": [
+          "hourDateTime",
+          "scope"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      },
+      "system_1d": {
+        "source": "powerbi",
+        "derive": {
+          "scope": {
+            "value": "System average"
+          }
+        },
+        "groupBy": [
+          "dayDateTime",
+          "scope"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      },
+      "facility_1d": {
+        "source": "powerbi",
+        "groupBy": [
+          "dayDateTime",
+          "plant"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      },
+      "system_1w": {
+        "source": "powerbi",
+        "derive": {
+          "scope": {
+            "value": "System average"
+          }
+        },
+        "groupBy": [
+          "weekDateTime",
+          "scope"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      },
+      "facility_1w": {
+        "source": "powerbi",
+        "groupBy": [
+          "weekDateTime",
+          "plant"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      },
+      "system_1m": {
+        "source": "powerbi",
+        "derive": {
+          "scope": {
+            "value": "System average"
+          }
+        },
+        "groupBy": [
+          "monthDateTime",
+          "scope"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      },
+      "facility_1m": {
+        "source": "powerbi",
+        "groupBy": [
+          "monthDateTime",
+          "plant"
+        ],
+        "metrics": {
+          "pressure": {
+            "op": "avg",
+            "field": "averagePressure"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "pressurePlot": {
+      "type": "advancedChart",
+      "title": "Pressure (psi)",
+      "heightMode": "fill",
+      "minHeight": 220,
+      "frameless": true,
+      "interaction": {
+        "enabled": false,
+        "internalMode": "none",
+        "externalMode": "none"
+      },
+      "seriesBy": {
+        "field": "plant",
+        "x": "hourDateTime",
+        "y": "averagePressure",
+        "type": "line",
+        "series": {
+          "showSymbol": false,
+          "lineStyle": {
+            "width": 2
+          }
+        },
+        "overrides": [
+          {
+            "value": "North Intake",
+            "series": {
+              "itemStyle": {
+                "color": "#1d70b8"
+              }
+            }
+          }
+        ]
+      },
+      "options": {
+        "useUTC": true,
+        "xAxis": {
+          "type": "time"
+        },
+        "yAxis": {
+          "min": 0,
+          "name": "Pressure (psi)",
+          "nameLocation": "middle",
+          "nameGap": 29
+        },
+        "legend": {
+          "type": "scroll",
+          "orient": "horizontal",
+          "selectedMode": "multiple",
+          "top": 0
+        },
+        "tooltip": {
+          "trigger": "axis",
+          "confine": true,
+          "renderMode": "richText"
+        },
+        "dataZoom": [
+          {
+            "type": "inside",
+            "filterMode": "none"
+          },
+          {
+            "type": "slider",
+            "filterMode": "none"
+          }
+        ]
+      }
+    }
+  },
+  "components": [
+    {
+      "type": "tabs",
+      "id": "pressureTabs",
+      "heightMode": "fill",
+      "minHeight": 300,
+      "toolbar": [
+        {
+          "type": "segmentedControl",
+          "id": "pressureResolution",
+          "label": "Resolution",
+          "defaultValue": "1H",
+          "options": [
+            "1H",
+            "1D",
+            "1W",
+            "1M"
+          ],
+          "interaction": {
+            "enabled": true,
+            "stateKey": "pressureResolution",
+            "internalMode": "none",
+            "externalMode": "none"
+          }
+        }
+      ],
+      "tabs": [
+        {
+          "id": "overview",
+          "title": "System Overview",
+          "children": [
+            {
+              "use": "pressurePlot",
+              "id": "system_1h",
+              "dataset": "system_1h",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1H"
+              },
+              "seriesBy": {
+                "gapAfter": 3600000,
+                "x": "hourDateTime",
+                "field": "scope",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MM}-{dd} {HH}:{mm}"
+                  }
+                }
+              }
+            },
+            {
+              "use": "pressurePlot",
+              "id": "system_1d",
+              "dataset": "system_1d",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1D"
+              },
+              "seriesBy": {
+                "gapAfter": 86400000,
+                "x": "dayDateTime",
+                "field": "scope",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MMM} {d}"
+                  }
+                }
+              }
+            },
+            {
+              "use": "pressurePlot",
+              "id": "system_1w",
+              "dataset": "system_1w",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1W"
+              },
+              "seriesBy": {
+                "gapAfter": 604800000,
+                "x": "weekDateTime",
+                "field": "scope",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MMM} {d}"
+                  }
+                }
+              }
+            },
+            {
+              "use": "pressurePlot",
+              "id": "system_1m",
+              "dataset": "system_1m",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1M"
+              },
+              "seriesBy": {
+                "gapAfter": 2678400000,
+                "x": "monthDateTime",
+                "field": "scope",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MMM} {yyyy}"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "facility",
+          "title": "Facility Trend",
+          "children": [
+            {
+              "use": "pressurePlot",
+              "id": "facility_1h",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1H"
+              },
+              "seriesBy": {
+                "gapAfter": 3600000,
+                "x": "hourDateTime"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MM}-{dd} {HH}:{mm}"
+                  }
+                }
+              }
+            },
+            {
+              "use": "pressurePlot",
+              "id": "facility_1d",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1D"
+              },
+              "seriesBy": {
+                "gapAfter": 86400000,
+                "x": "dayDateTime",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MMM} {d}"
+                  }
+                }
+              },
+              "dataset": "facility_1d"
+            },
+            {
+              "use": "pressurePlot",
+              "id": "facility_1w",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1W"
+              },
+              "seriesBy": {
+                "gapAfter": 604800000,
+                "x": "weekDateTime",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MMM} {d}"
+                  }
+                }
+              },
+              "dataset": "facility_1w"
+            },
+            {
+              "use": "pressurePlot",
+              "id": "facility_1m",
+              "visibleWhen": {
+                "stateKey": "pressureResolution",
+                "equals": "1M"
+              },
+              "seriesBy": {
+                "gapAfter": 2678400000,
+                "x": "monthDateTime",
+                "y": "pressure"
+              },
+              "options": {
+                "xAxis": {
+                  "axisLabel": {
+                    "formatter": "{MMM} {yyyy}"
+                  }
+                }
+              },
+              "dataset": "facility_1m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

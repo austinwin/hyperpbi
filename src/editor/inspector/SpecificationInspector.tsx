@@ -1074,7 +1074,9 @@ export function SpecificationInspector({
               )}
               <div class="hp-inspector-property-groups">
                 <label>Search properties<input type="search" aria-label="Search properties" value={propertySearch} onInput={event=>setPropertySearch(event.currentTarget.value)} /></label>
-                {descriptor?.category === "Charts" && descriptor.schema.allowed.includes("chartStyle") && <ChartConfigurationPanel key={String(item.id)} item={item} fields={Object.keys(scopeFields).length?scopeFields:effectiveData.fields} onChange={change} onReplace={changes=>commit(updateComponent(parsed,selectedComponentId,changes))} dataControls={(controlsByGroup.get("Data")??[]).map(renderControl)} />}
+                {descriptor?.schema.allowed.includes("chartStyle") && <ChartConfigurationPanel key={String(item.id)} item={item} fields={Object.keys(scopeFields).length?scopeFields:effectiveData.fields} onChange={change} onReplace={changes=>commit(updateComponent(parsed,selectedComponentId,changes))} dataControls={(controlsByGroup.get("Data") ?? []).filter(control =>
+                  !item.seriesBy || !["maxDataRows", "category", "measure", "aggregation", "x", "y", "pointSize"].includes(control.property)
+                ).map(renderControl)} />}
                 {item.type === "scene3d" && (item.objects === undefined || Array.isArray(item.objects) && item.objects.every(object)) && <Scene3dEditor
                   key={String(item.id)} component={item as unknown as Scene3dComponent} onChange={change}
                   fields={Object.values(scopeFields).map(field => ({ key: datasetName === "powerbi" ? aliasByKey.get(field.key)?.alias ?? field.key : field.key, label: field.displayName }))}
@@ -1101,7 +1103,7 @@ export function SpecificationInspector({
                   onChange={next => change("interaction", next)}
                 />
                 {propertyGroups.map((group) => {
-                  if(group === "Data" && descriptor?.category === "Charts" && descriptor.schema.allowed.includes("chartStyle")) return null;
+                  if(group === "Data" && descriptor?.schema.allowed.includes("chartStyle")) return null;
                   const controls = controlsByGroup.get(group) ?? [];
                   if (!controls.length) return null;
                   return (

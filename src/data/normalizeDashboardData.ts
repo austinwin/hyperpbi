@@ -62,7 +62,8 @@ type FieldDictionary = ReturnType<typeof buildFieldDictionary>;
 export class DashboardRowKeys {
     private readonly fields: string[];
     private readonly positions: number[];
-    private readonly values: Primitive[];
+    private readonly values: Array<Exclude<Primitive, Date>>;
+    private readonly dateStrings = new Map<number, string>();
     private readonly occurrences = new Map<string, number>();
 
     constructor(dictionary: FieldDictionary) {
@@ -75,13 +76,26 @@ export class DashboardRowKeys {
     }
 
     next(row: DataRow): string {
-        for (let index = 0; index < this.fields.length; index++) this.values[index] = row[this.fields[index]];
+        for (let index = 0; index < this.fields.length; index++) this.values[index] = this.keyValue(row[this.fields[index]]);
         return this.fingerprint();
     }
 
     nextTableRow(row: powerbi.DataViewTableRow, positions: readonly number[]): string {
-        for (let index = 0; index < this.positions.length; index++) this.values[index] = normalizeValue(row[positions[this.positions[index]]]);
+        for (let index = 0; index < this.positions.length; index++) this.values[index] = this.keyValue(normalizeValue(row[positions[this.positions[index]]]));
         return this.fingerprint();
+    }
+
+    private keyValue(value: Primitive): Exclude<Primitive, Date> {
+        if (!(value instanceof Date)) return value;
+        const timestamp = value.getTime();
+        if (!Number.isFinite(timestamp)) return null;
+        let iso = this.dateStrings.get(timestamp);
+        if (iso === undefined) {
+            iso = value.toISOString();
+            if (this.dateStrings.size === 2048) this.dateStrings.clear();
+            this.dateStrings.set(timestamp, iso);
+        }
+        return iso;
     }
 
     private fingerprint(): string {
@@ -127,7 +141,7 @@ export function appendDashboardRows(
             for (let column = 0; column < fields.length; column++) row[fields[column]] = normalizeValue(input.value(index, column));
         }
         output.rows.push(row);
-        output.rowKeys.push(input.kind === "table" ? keys.nextTableRow(input.rows[index], input.positions) : keys.next(row));
+        output.rowKeys.push(packed && input.kind === "table" ? keys.nextTableRow(input.rows[index], input.positions) : keys.next(row));
         if (schemaKey && !output.schemaFromField && row[schemaKey]) output.schemaFromField = String(row[schemaKey]);
     }
 }

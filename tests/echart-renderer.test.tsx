@@ -105,6 +105,19 @@ describe("EChartRenderer lifecycle", () => {
         expect(runtime.charts[0].setOption).toHaveBeenCalledTimes(2);
     });
 
+    it("clears generated legend and series when the Inspector switches back to static ECharts", () => {
+        const host = makeHost();
+        act(() => render(h(EChartRenderer, {
+            option: { legend: { data: ["North"] }, series: [{ name: "North", type: "line", data: [21] }] },
+            completeOption: false, dynamicLegendGroup: "facility",
+        }), host));
+        act(() => render(h(EChartRenderer, { option: { series: [] }, completeOption: false }), host));
+        expect(runtime.init).toHaveBeenCalledTimes(1);
+        expect(runtime.charts[0].setOption).toHaveBeenLastCalledWith({ series: [] }, expect.objectContaining({ notMerge: true }));
+        act(() => render(h(EChartRenderer, { option: { series: [{ type: "line" }] }, completeOption: false }), host));
+        expect(runtime.charts[0].setOption.mock.lastCall?.[1]).not.toHaveProperty("notMerge");
+    });
+
     it("coalesces observer updates, cancels pending work, and disposes once", () => {
         const host = makeHost();
         act(() => render(h(EChartRenderer, { option: {} }), host));
