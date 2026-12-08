@@ -73,15 +73,17 @@ test("the complete SCADA example keeps the modes and resolutions on one row and 
     expect(buttonBox.x).toBeGreaterThan(tabBox.x + tabBox.width);
     expect(Math.abs(buttonBox.y - tabBox.y)).toBeLessThan(25);
     const chart = () => page.evaluate(() => window.pressureTrends.option());
+    await expect(page.locator("[data-hp-id=system_1h] .hp-chart-canvas[_echarts_instance_]")).toBeVisible();
     await expect.poll(async () => (await chart()).series.map(item => item.name)).toEqual(["System average"]);
     expect(await page.evaluate(() => window.pressureTrends.datasetEvaluations())).toBe(1);
     await tab.click();
+    await expect(page.locator("[data-hp-id=facility_1h] .hp-chart-canvas[_echarts_instance_]")).toBeVisible();
     await expect.poll(async () => (await chart()).series.length).toBe(6);
     expect(await page.evaluate(() => window.pressureTrends.datasetEvaluations())).toBe(1);
 
     for (const [label, format] of [["1D", "{MMM} {d}"], ["1W", "{MMM} {d}"], ["1M", "{MMM} {yyyy}"]]) {
         await page.getByRole("button", { name: label, exact: true }).click();
-        await expect(page.locator(`[data-hp-id=facility_${label.toLowerCase()}] .hp-chart-canvas`)).toBeVisible();
+        await expect(page.locator(`[data-hp-id=facility_${label.toLowerCase()}] .hp-chart-canvas[_echarts_instance_]`)).toBeVisible();
         const option = await chart();
         expect(option.series).toHaveLength(6);
         expect(option.xAxis[0].axisLabel.formatter).toBe(format);
@@ -113,4 +115,43 @@ test("native slider range selects the exact source rows across uneven facility t
     await expect.poll(() => page.evaluate(() => window.pressureTrends.option().series.length)).toBe(2);
     await page.evaluate(() => window.pressureTrends.zoom(0, 50));
     await expect.poll(() => page.evaluate(() => window.pressureTrends.picked.at(-1))).toEqual([0, 1, 2, 4, 6]);
+});
+
+test("adaptive sampling keeps KPIs, source selections and tooltip values while resampling zoom and resize", async ({ page }) => {
+    await page.setViewportSize({ width: 940, height: 650 });
+    await page.goto("/tests/browser/pressure-trends.html?mode=sampling");
+    const count = page.locator('[data-hp-id="fullCount"] .hp-metric-value');
+    await expect(count).toHaveText("31,200");
+    const stats = () => page.evaluate(() => {
+        const option = window.pressureTrends.option();
+        return { id: option.id, width: option.width,
+            count: option.series.reduce((total, series) => total + (ArrayBuffer.isView(series.data) ? series.data.length / 2 : series.data.length), 0),
+            first: Array.from(option.series[0].data as Float64Array), zoom: option.dataZoom?.[0] };
+    });
+    await expect.poll(async () => (await stats()).count).toBeLessThanOrEqual(3_500);
+    const initial = await stats();
+    expect(initial.count).toBeGreaterThan(2_400);
+    const peakTime = Date.UTC(2026, 0, 1) + 100 * 3_600_000;
+    const position = await page.evaluate(x => window.pressureTrends.pointLocation(0, x, 900), peakTime);
+    await page.mouse.click(position.x, position.y);
+    await expect.poll(() => page.evaluate(() => window.pressureTrends.picked.at(-1))).toEqual([5_200]);
+    await expect(page.getByText(/Facility 01: 900/)).toBeVisible();
+
+    await page.evaluate(() => window.pressureTrends.zoom(40, 45));
+    await expect.poll(async () => (await stats()).zoom?.start).toBe(40);
+    const zoomed = await stats();
+    expect(zoomed.id).toBe(initial.id);
+    const start = Date.UTC(2026, 0, 1) + 240 * 3_600_000;
+    const end = Date.UTC(2026, 0, 1) + 269 * 3_600_000;
+    const inside = (data: number[]) => data.filter((value, index) => index % 2 === 0 && value >= start && value <= end).length;
+    expect(inside(zoomed.first)).toBeGreaterThan(inside(initial.first));
+    await page.evaluate(() => window.pressureTrends.zoom(0, 100));
+    await expect.poll(async () => (await stats()).zoom?.start).toBe(0);
+    await page.setViewportSize({ width: 420, height: 630 });
+    await expect.poll(async () => (await stats()).count).toBeLessThan(1_900);
+    expect((await stats()).id).toBe(initial.id);
+    await expect(count).toHaveText("31,200");
+    await page.locator("details.hp-performance summary").click();
+    await page.getByRole("button", { name: "Refresh diagnostics" }).click();
+    await expect(page.locator(".hp-performance")).toContainText(/31,200 input points.*rendered points.*reduction.*ms sampling.*ms rendering/);
 });

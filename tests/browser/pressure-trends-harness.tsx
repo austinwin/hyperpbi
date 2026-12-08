@@ -16,6 +16,7 @@ import type { AdvancedChartComponent, HyperPbiSchema } from "../../src/schema/hy
 import sample from "../../examples/specs/scada-pressure-trends.json";
 
 const mode = new URLSearchParams(location.search).get("mode");
+const sampledMode = mode === "sampling";
 const root = document.getElementById("app")!;
 const csv = await fetch(new URL("../../examples/data/scada-pressure-trends.csv", import.meta.url)).then(response => response.text());
 const source = parseCsvText(csv).data;
@@ -31,11 +32,13 @@ const pressureChart: AdvancedChartComponent = {
     initOptions: { renderer: "svg" },
     interaction: { enabled: true, internalMode: "highlight", externalMode: "selection" },
     ...(mode === "range" ? { events: { rangeSelect: { enabled: true } } } : {}),
-    seriesBy: { field: "plant", x: "hourDateTime", y: "averagePressure", type: "line", gapAfter: 3_600_000 },
+    seriesBy: { field: "plant", x: "hourDateTime", y: "averagePressure", type: "line", gapAfter: 3_600_000,
+        ...(sampledMode ? { series: { showSymbol: true, symbolSize: 6 } } : {}) },
     options: {
         useUTC: true, xAxis: { type: "time", ...(mode === "range" ? { min: clock, max: clock + 6 * 3_600_000 } : {}) }, yAxis: { min: 0 },
         legend: mode === "single" ? { orient: "vertical", right: 0, selectedMode: "single" } : { top: 0, type: "scroll", orient: "horizontal" },
         tooltip: { trigger: "axis", renderMode: "html" },
+        ...(sampledMode ? { dataZoom: [{ type: "inside", filterMode: "none" }] } : {}),
     },
 };
 const other = {
@@ -44,6 +47,7 @@ const other = {
         { type: "advancedChart", id: "desktop", responsive: { xs: { visible: false }, xl: { visible: true } },
             dataset: "unused", seriesBy: pressureChart.seriesBy },
         pressureChart,
+        ...(sampledMode ? [{ id: "fullCount", type: "metricGrid", metrics: [{ title: "Received readings", aggregation: "count" }] }] : []),
     ],
     data: { datasets: { unused: { source: "powerbi", sort: [{ field: "hourDateTime", direction: "asc" }] } } },
 };
@@ -60,6 +64,12 @@ function instance() {
 
 const selectExternal = (indices: number[]) => { picked.push(indices); return { sent: true }; };
 const report = {
+    pointLocation: (seriesIndex: number, x: number, y: number) => {
+        const { host, chart } = instance();
+        const rect = host.getBoundingClientRect();
+        const position = chart.convertToPixel({ seriesIndex }, [x, y]) as number[];
+        return { x: rect.left + position[0], y: rect.top + position[1] };
+    },
     setCategories: (_names: string[]) => {},
     picked,
     option: () => {
@@ -69,6 +79,7 @@ const report = {
             legend: Array<{ data: string[]; selected: Record<string, boolean>; scrollDataIndex: number; orient: string }>;
             xAxis: Array<{ axisLabel: { formatter: string } }>;
             yAxis: Array<{ min: number }>;
+            dataZoom?: Array<{ start: number; end: number }>;
         };
         return { ...option, width: chart.getWidth(), height: chart.getHeight(), id: host.getAttribute("_echarts_instance_") };
     },
@@ -86,17 +97,18 @@ const categories = Array.from({ length: 52 }, (_, index) => `Facility ${String(i
 function Harness() {
     const [names, setNames] = useState(categories);
     report.setCategories = setNames;
-    const rows = useMemo<DataRow[]>(() => mode === "sample" ? source.rows : Array.from({ length: mode === "packed" ? 600 : 4 }, (_, index) =>
+    const rows = useMemo<DataRow[]>(() => mode === "sample" ? source.rows : Array.from({ length: mode === "packed" || sampledMode ? 600 : 4 }, (_, index) =>
         names.map((name, series) => ({ [Object.values(source.fields).find(field => field.displayName === "plant")!.key]: name,
             [Object.values(source.fields).find(field => field.displayName === "hourDateTime")!.key]: new Date(clock + (index + (mode === "range" ? series * 2 : 0)) * 3_600_000),
-            [Object.values(source.fields).find(field => field.displayName === "averagePressure")!.key]: index === 1 && series === 1 ? null : index + series,
+            [Object.values(source.fields).find(field => field.displayName === "averagePressure")!.key]: index === 1 && series === 1 ? null : sampledMode && index === 100 && series === 0 ? 900 : index + series,
         }))).flat(), [names]);
     const data = useMemo(() => ({
         ...source, rows, aggregates: lazyAggregates(rows), performance: profile,
         rowKeys: rows.map((_, index) => `row-${index}`),
     }), [rows]);
     return <HyperPbiRoot instanceId="pressure" schema={schema} data={data} settings={settings}
-        config={{ version: "1.0" }} renderMs={0} selectExternal={selectExternal} />;
+        config={{ version: "1.0", ...(mode === "packed" ? { chartSampling: { algorithm: "disabled" } }
+            : sampledMode ? { renderer: { profilePerformance: true } } : {}) }} renderMs={0} selectExternal={selectExternal} />;
 }
 
 render(<Harness />, root);

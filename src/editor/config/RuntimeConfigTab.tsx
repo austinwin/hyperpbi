@@ -35,7 +35,7 @@ export function RuntimeConfigTab({data,configuration,onChange,onLoadMore,onLoadA
             </div>
         </section>
         <section>
-            <h3>Data Loading</h3>
+            <h3>Performance</h3>
             <div class="hp-config-grid">
                 <label><span>Loading mode</span><select value={form.loadingMode} onInput={event=>{
                     const loadingMode = event.currentTarget.value as RuntimeConfigForm["loadingMode"];
@@ -59,10 +59,27 @@ export function RuntimeConfigTab({data,configuration,onChange,onLoadMore,onLoadA
                     >{limit?.toLocaleString() ?? "Unlimited"}</button>)}
                 </div>
             </div>
+            <div class="hp-config-grid">
+                <label><span>Chart sampling algorithm</span><select aria-label="Chart sampling algorithm" value={form.samplingAlgorithm}
+                    onChange={event => update("samplingAlgorithm", event.currentTarget.value as RuntimeConfigForm["samplingAlgorithm"])}>
+                    <option value="auto">Auto</option><option value="minmax">Min-Max</option>
+                    <option value="lttb">LTTB</option><option value="disabled">Disabled</option>
+                </select></label>
+                <label><span>Target rendered points</span><input type="number" min="1"
+                    step="1" required value={form.targetPoints} disabled={form.samplingAlgorithm === "disabled"}
+                    onChange={event => {
+                        const input = event.currentTarget;
+                        if (input.validity.valid) update("targetPoints", input.valueAsNumber);
+                        else input.reportValidity();
+                    }} /></label>
+            </div>
             <div class="hp-config-checks">
+                <label><input type="checkbox" checked={form.resampleOnZoom} disabled={form.samplingAlgorithm === "disabled"}
+                    onChange={event => update("resampleOnZoom", event.currentTarget.checked)} />Resample on zoom</label>
                 <label><input type="checkbox" checked={form.progressiveRendering} onChange={event=>update("progressiveRendering",event.currentTarget.checked)}/>Progressive rendering</label>
                 <label><input type="checkbox" checked={form.showDataLoadProgress} onChange={event=>update("showDataLoadProgress",event.currentTarget.checked)}/>Show data loading indicator</label>
             </div>
+            <p>Sampling changes only the points drawn on eligible line and area charts. Auto uses Min-Max. The point budget adapts to chart width.</p>
             <p>Adaptive loads the first window. On Demand also loads a window when a paginated table needs more rows. Full Dataset fetches every available window up to the optional total row limit. Set rows per query window in the native Power BI format pane.</p>
             <div class="hp-config-actions">
                 <span role="status">{(data.loadStatus?.loadedRowCount ?? data.rows.length).toLocaleString()} rows loaded · {data.loadStatus ? dataLoadDescription(data.loadStatus) : "Complete"}{data.loadStatus?.stale && " · Showing previous results"}</span>

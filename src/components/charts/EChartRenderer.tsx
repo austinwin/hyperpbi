@@ -20,7 +20,7 @@ import type { EChartsCoreOption, EChartsInitOpts, EChartsType, SetOptionOpts } f
 import { observeChartSize } from "./chartResize";
 import { cartesianDataPatch } from "./echartDataPatch";
 import { normalizeEChartInitOptions, normalizeEChartSetOptionOptions } from "./echartRuntimeOptions";
-import type { EChartBrushEvent, EChartZoomEvent } from "./chartEvents";
+import { withChartZoom, type EChartBrushEvent, type EChartZoomEvent } from "./chartEvents";
 import type { DynamicEChartOption } from "./dynamicChartLayout";
 import { DynamicLegend } from "./dynamicLegend";
 import type { RuntimePerformance } from "../../data/runtimePerformance";
@@ -66,6 +66,9 @@ export interface EChartRendererProps {
     dynamicLegendGroup?: string;
     performanceProfile?: RuntimePerformance;
     resolveZoomValues?: boolean;
+    onViewportWidth?: (width: number) => void;
+    onRenderTime?: (milliseconds: number) => void;
+    managedSample?: boolean;
 }
 
 export interface EChartDataEvent { seriesIndex:number;dataIndex:number;seriesType?:string;seriesName?:string;datumId?:string;dataType?:"node"|"edge";name?:string;value?:unknown;event?:Event;multiSelect:boolean; }
@@ -91,6 +94,9 @@ export function EChartRenderer({
     dynamicLegendGroup,
     performanceProfile,
     resolveZoomValues = false,
+    onViewportWidth,
+    onRenderTime,
+    managedSample = false,
 }: EChartRendererProps) {
     const ref = useRef<HTMLDivElement>(null);
     const chartRef = useRef<EChartsType | null>(null);
@@ -100,6 +106,8 @@ export function EChartRenderer({
     const legendGroupRef = useRef(dynamicLegendGroup);
     const profileRef = useRef(performanceProfile);
     const resolveZoomValuesRef = useRef(resolveZoomValues);
+    const widthRef = useRef(onViewportWidth);
+    const renderTimeRef = useRef(onRenderTime);
     const clickRef = useRef(onDataIndex);
     const dataPointRef = useRef(onDataPoint);
     const zoomRef = useRef(onZoom);
@@ -124,6 +132,8 @@ export function EChartRenderer({
     legendGroupRef.current = dynamicLegendGroup;
     profileRef.current = performanceProfile;
     resolveZoomValuesRef.current = resolveZoomValues;
+    widthRef.current = onViewportWidth;
+    renderTimeRef.current = onRenderTime;
 
     const normalizedInitOptions = normalizeEChartInitOptions(initOptions);
     const normalizedSetOptionOptions = normalizeEChartSetOptionOptions(setOptionOptions, completeOption || dynamicLegendGroup !== undefined);
@@ -217,7 +227,10 @@ export function EChartRenderer({
                 if (chartRef.current === chart && !chart.isDisposed()) {
                     const started = performance.now();
                     chart.resize();
-                    profileRef.current?.record("chartResize", started);
+                    const finished = performance.now();
+                    profileRef.current?.record("chartResize", started, finished);
+                    renderTimeRef.current?.(finished - started);
+                    widthRef.current?.(chart.getWidth());
                 }
             });
         };
@@ -247,6 +260,7 @@ export function EChartRenderer({
             if (!chart.isDisposed()) chart.dispose();
         };
     }, [initSignature]);
+    useEffect(() => { if (chartRef.current) widthRef.current?.(chartRef.current.getWidth()); }, [Boolean(onViewportWidth), initSignature]);
     useEffect(() => {
         const chart = chartRef.current;
         if (!chart) return;
@@ -257,15 +271,20 @@ export function EChartRenderer({
         previousOptionRef.current = option;
         if (patch && !Object.keys(patch).length) return;
         const started = performance.now();
+        const currentZoom = restoredZoomRef.current;
+        const restoredByOption = Boolean(managedSample && currentZoom && option.dataZoom);
+        const input = restoredByOption ? withChartZoom(option, currentZoom!) : option;
         if (patch) chart.setOption(patch, { lazyUpdate: false });
         else chart.setOption(
-            dynamicLegendGroup === undefined ? option : legend.update(option as DynamicEChartOption, dynamicLegendGroup),
+            dynamicLegendGroup === undefined ? input : legend.update(input as DynamicEChartOption, dynamicLegendGroup),
             leavingDynamic ? { ...normalizedSetOptionOptions, notMerge: true } : normalizedSetOptionOptions,
         );
-        profileRef.current?.record("chartRender", started);
-        if (restoredZoomRef.current) chart.dispatchAction({ type: "dataZoom", ...restoredZoomRef.current }, { silent: true });
+        if (currentZoom && !restoredByOption) chart.dispatchAction({ type: "dataZoom", ...currentZoom }, { silent: true });
         applyPersistentSelection(chart, true);
-    }, [option, setOptionSignature, initSignature, incrementalData, dynamicLegendGroup]);
+        const finished = performance.now();
+        profileRef.current?.record("chartRender", started, finished);
+        renderTimeRef.current?.(finished - started);
+    }, [option, setOptionSignature, initSignature, incrementalData, dynamicLegendGroup, managedSample]);
     useEffect(() => {
         const chart = chartRef.current;
         if (chart) applyPersistentSelection(chart);

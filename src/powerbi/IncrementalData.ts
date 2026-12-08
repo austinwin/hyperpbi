@@ -147,6 +147,7 @@ export class IncrementalData {
         if (view) this.seen.add(view);
         if (!isNewQuery) this.possibleObsoleteContinuation = false;
         this.awaitingSegment = false;
+        const waited = this.fetchStarted === undefined || isNewQuery ? 0 : started - this.fetchStarted;
         if (!isNewQuery && this.fetchStarted !== undefined) {
             this.performance.record("continuationWait", this.fetchStarted, started);
         }
@@ -161,6 +162,7 @@ export class IncrementalData {
         this.status = {
             loadedRowCount: 0, moreRowsAvailable, segments: (this.status.segments ?? 0) + 1,
             queryRevision: this.revision, fieldCount: this.dictionary.keys.length, ignoredSegments: this.status.ignoredSegments,
+            hostWaitMs: (this.status.hostWaitMs ?? 0) + waited,
         };
         this.updatePublication();
         this.performance.record("ingestion", started);

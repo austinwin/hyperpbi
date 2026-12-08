@@ -21,8 +21,9 @@ describe("Runtime Config GUI",()=>{
 });
 
 describe("Data Loading compatibility", () => {
-    it("defaults new reports to Adaptive and preserves Full Dataset for saved configurations without a loading mode", () => {
-        expect(runtimeConfigToForm(parseConfig(defaultConfigJson).config!).loadingMode).toBe("adaptive");
+    it("defaults new reports to Full Dataset and preserves explicit modes in saved reports", () => {
+        expect(runtimeConfigToForm(parseConfig(defaultConfigJson).config!).loadingMode).toBe("fullDataset");
+        expect(runtimeConfigToForm(parseConfig('{"dataLoading":{"mode":"adaptive"}}').config!).loadingMode).toBe("adaptive");
         const legacy = parseConfig('{"version":"1.0"}').config!;
         const form = runtimeConfigToForm(legacy);
         expect(form).toMatchObject({ loadingMode: "fullDataset", progressiveRendering: false });
@@ -46,5 +47,17 @@ describe("Data Loading compatibility", () => {
         expect(parseConfig(changed.mock.lastCall?.[0]).config?.dataLoading).toMatchObject({ mode: "onDemand", maxLoadedRows: 50_001, progressiveRendering: true });
         act(() => { input.value = ""; input.dispatchEvent(new Event("change", { bubbles: true })); });
         expect(parseConfig(changed.mock.lastCall?.[0]).config?.dataLoading?.maxLoadedRows).toBeUndefined();
+    });
+});
+
+describe("Chart sampling settings", () => {
+    it("defaults to Auto and round-trips manual algorithms, target and zoom", () => {
+        const config = parseConfig('{"version":"1.0","dataLoading":{"mode":"adaptive"}}').config!;
+        const form = runtimeConfigToForm(config);
+        expect(form).toMatchObject({ samplingAlgorithm: "auto", targetPoints: 3500, resampleOnZoom: true });
+        const updated = formToRuntimeConfig({ ...form, samplingAlgorithm: "lttb", targetPoints: 5900, resampleOnZoom: false }, config);
+        expect(updated.chartSampling).toEqual({ algorithm: "lttb", targetPoints: 5900, resampleOnZoom: false });
+        expect(updated.dataLoading?.mode).toBe("adaptive");
+        expect(parseConfig('{"chartSampling":{"algorithm":"fake","targetPoints":0,"resampleOnZoom":"yes"}}').errors).toHaveLength(3);
     });
 });

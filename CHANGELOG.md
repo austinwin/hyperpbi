@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 — Adaptive high-density chart sampling
+
+- Default new visuals to Full Dataset. Preserve explicit loading modes and row caps in saved reports.
+- Add Auto, Min-Max, LTTB and Disabled to Runtime Settings → Performance, with a shared chart target and zoom resampling.
+- Preserve original values, source identities, endpoints and gaps in dense line and area plots. Keep tables, filters, calculations, KPIs and exports on the underlying data.
+- Report per-chart sampling, rendered point counts, reduction, renderer timings and host continuation time. Benchmark single and multiple series through one million points.
+- Ship Core and Maps as 1.10.0.0. [Sampling documentation](docs/high-density-chart-sampling.md)
+
 ## 1.9.0 — Dynamic chart series and native legends
 
 - Add `advancedChart.seriesBy` for slicer-aware line, area, bar and scatter series. Native legends retain selections across data changes and resize, with horizontal pagination and single or multiple selection.

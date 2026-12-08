@@ -18,6 +18,19 @@ export interface EChartBrushEvent {
     selections: EChartBrushSelection[];
 }
 
+export function withChartZoom(option: EChartsCoreOption, zoom: EChartZoomEvent): EChartsCoreOption {
+    if (!option.dataZoom) return option;
+    const apply = (item: unknown) => ({
+        ...(item as object),
+        ...(zoom.start !== undefined || zoom.startValue !== undefined ? { start: zoom.start, startValue: zoom.start === undefined ? zoom.startValue : undefined } : {}),
+        ...(zoom.end !== undefined || zoom.endValue !== undefined ? { end: zoom.end, endValue: zoom.end === undefined ? zoom.endValue : undefined } : {}),
+    });
+    return {
+        ...option,
+        dataZoom: Array.isArray(option.dataZoom) ? option.dataZoom.map(apply) : apply(option.dataZoom),
+    };
+}
+
 const comparable = (value: unknown): number | string => {
     if (value instanceof Date) return value.getTime();
     if (typeof value === "number") return value;

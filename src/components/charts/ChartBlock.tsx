@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
 import { indexRows } from "../../data/rowIndex";
 import { applyChartStyle } from "./chartStyle";
 import { chartDataState } from "./chartDataState";
@@ -19,6 +19,8 @@ import { createInteractionPayload } from "../../interactions/interactionPayload"
 import { resolveInteractionPolicy } from "../../interactions/interactionPolicy";
 import { getChartAdapter } from "./adapters/registry";
 import { layoutDynamicChart, type DynamicEChartOption } from "./dynamicChartLayout";
+import { resolveChartSampling } from "../../config/hyperpbiConfig";
+import { createChartSampler, isPointRendered, renderedSelection, viewportPointBudget } from "./chartSampling";
 import type { ChartBuildContext, ChartBuildResult, ChartDatumBinding } from "./adapters/types";
 import {
     bindingsForBrush,
@@ -224,6 +226,36 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     const selectionRefs = useMemo<EChartSelectionRef[]>(() => !selectedRows.size ? EMPTY_CHART_SELECTION
         : (result.selectedBindings?.(selectedRows) ?? result.bindings.filter(binding => binding.sourceRowIndices.some(index => selectedRows.has(index))))
             .map(binding => ({ seriesIndex: binding.seriesIndex, dataIndex: binding.dataIndex, dataType: binding.dataType })), [result, selectedRows]);
+    const samplingSettings = resolveChartSampling(context.config);
+    const { algorithm, targetPoints, resampleOnZoom } = samplingSettings;
+    const samplerEligible = Boolean(dynamicSeries && ["line", "area"].includes(dynamicSeries.type)) ||
+        effectiveComponent.type === "lineChart" || effectiveComponent.type === "areaChart";
+    const sampler = useMemo(() => samplerEligible ? createChartSampler(option) : undefined, [option, samplerEligible]);
+    const [widthBucket, setWidthBucket] = useState(0);
+    const budget = viewportPointBudget(widthBucket * 64, targetPoints);
+    const zoom = context.state.chartViewState[id]?.zoom;
+    const samplingZoom = resampleOnZoom ? zoom : undefined;
+    const baseSample = useMemo(() => sampler?.({ algorithm, targetPoints, resampleOnZoom }, budget, samplingZoom),
+        [sampler, algorithm, targetPoints, resampleOnZoom, budget, samplingZoom]);
+    const sampled = useMemo(() => {
+        if (!baseSample?.indices) return baseSample;
+        const missing = selectionRefs.filter(point => !isPointRendered(baseSample, point));
+        return missing.length ? sampler!({ algorithm, targetPoints, resampleOnZoom }, budget, samplingZoom, missing) : baseSample;
+    }, [baseSample, selectionRefs, sampler, algorithm, targetPoints, resampleOnZoom, budget, samplingZoom]);
+    const plotOption = sampled?.option ?? option;
+    const plottedSelections = useMemo(() => sampled?.indices ? selectionRefs.map(point => renderedSelection(sampled, point)) : selectionRefs,
+        [sampled, selectionRefs]);
+    const originalEvent = (event: EChartDataEvent): EChartDataEvent => {
+        const dataIndex = sampled?.indices?.[event.seriesIndex]?.[event.dataIndex];
+        return dataIndex === undefined ? event : { ...event, dataIndex };
+    };
+    const reportRenderTime = context.profiler ? (renderMs: number) => {
+        if (sampled) {
+            const { inputPoints, renderedPoints, samplingMs, algorithm, cacheHit } = sampled;
+            context.profiler?.recordChart(id, { inputPoints, renderedPoints, samplingMs, algorithm, cacheHit, renderMs });
+        } else context.profiler?.detachChart(id);
+    } : undefined;
+    useEffect(() => () => context.profiler?.detachChart(id), [context.profiler, id]);
     useEffect(() => {
         if (!storedDrill || storedLevelIndex >= 0) return;
         context.dispatch({ type: "chartDrill", id });
@@ -258,7 +290,7 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     };
 
     const drillFromEvent = (event: EChartDataEvent) => {
-        const binding = pointBinding(result, event);
+        const binding = pointBinding(result, originalEvent(event));
         const next = drillLevels[drillLevelIndex + 1];
         if (!binding || !next) return false;
         context.dispatch({
@@ -281,7 +313,7 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
     };
 
     const onDataPoint = (event: EChartDataEvent) => {
-        const binding = pointBinding(result, event);
+        const binding = pointBinding(result, originalEvent(event));
         if (!binding) return;
         const drills = component.drill?.trigger === "click" && drillFromEvent(event);
         const node = binding.hierarchy;
@@ -366,7 +398,7 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
                         : currentRows.length || dynamicSeries
                         ? <>
                             <EChartRenderer
-                                option={option}
+                                option={plotOption}
                                 height={component.height}
                                 fill={component.heightMode === "fill" || component.heightMode === "aspectRatio"}
                                 initOptions={component.initOptions}
@@ -374,16 +406,19 @@ export function ChartBlock({ component }: { component: ChartComponent }) {
                                 completeOption={component.type !== "advancedChart"}
                                 dynamicLegendGroup={dynamicSeries ? `${id}:${dynamicSeries.field}` : undefined}
                                 performanceProfile={context.data.performance}
-                                resolveZoomValues={Boolean(dynamicSeries && (component.events?.rangeSelect?.enabled ||
+                                managedSample={Boolean(sampled?.indices)}
+                                resolveZoomValues={Boolean(sampled?.indices && resampleOnZoom || dynamicSeries && (component.events?.rangeSelect?.enabled ||
                                     component.events?.zoom?.enabled && component.events.zoom.interaction))}
-                                incrementalData={["barChart", "horizontalBarChart", "lineChart", "areaChart"].includes(component.type) &&
+                                onViewportWidth={sampler && algorithm !== "disabled" ? width => setWidthBucket(Math.max(1, Math.round(width / 64))) : undefined}
+                                onRenderTime={reportRenderTime}
+                                incrementalData={!sampled?.indices && ["barChart", "horizontalBarChart", "lineChart", "areaChart"].includes(component.type) &&
                                     !component.options && !component.setOption && !component.chartStyle && !component.events && !component.drill}
-                                selectedDataPoints={selectionRefs}
+                                selectedDataPoints={plottedSelections}
                                 onDataPoint={effectiveComponent.type !== "advancedChart" || needsBindings ? onDataPoint : undefined}
-                                onZoom={component.chartStyle?.zoom || component.events?.zoom?.enabled || component.events?.rangeSelect?.enabled || dynamicSeries && option.dataZoom ? onZoom : undefined}
+                                onZoom={component.chartStyle?.zoom || component.events?.zoom?.enabled || component.events?.rangeSelect?.enabled || (dynamicSeries || sampler) && option.dataZoom ? onZoom : undefined}
                                 onBrush={component.events?.brush?.enabled ? onBrush : undefined}
                                 onDrill={component.drill && component.drill.trigger !== "click" ? drillFromEvent : undefined}
-                                restoredZoom={context.state.chartViewState[id]?.zoom}
+                                restoredZoom={zoom}
                             />
                             {dynamicSeries && Array.isArray(option.series) && !option.series.length && <div class="hp-chart-no-data">
                                 <EmptyState title={component.chartStyle?.noDataText ?? "No data for this chart"}>{sourceStatus?.error}</EmptyState>

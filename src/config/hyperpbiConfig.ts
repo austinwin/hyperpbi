@@ -4,6 +4,21 @@ import { ProviderConfiguration } from "../providers/providerTypes";
 import { defaultProviderConfig, validateProviderConfig } from "../providers/providerConfig";
 
 export type DataLoadingMode = "adaptive" | "onDemand" | "fullDataset";
+export type ChartSamplingAlgorithm = "auto" | "minmax" | "lttb" | "disabled";
+
+export interface ChartSamplingConfig {
+    algorithm?: ChartSamplingAlgorithm;
+    targetPoints?: number;
+    resampleOnZoom?: boolean;
+}
+
+export function resolveChartSampling(config: HyperPbiConfig): Required<ChartSamplingConfig> {
+    return {
+        algorithm: config.chartSampling?.algorithm ?? "auto",
+        targetPoints: config.chartSampling?.targetPoints ?? 3_500,
+        resampleOnZoom: config.chartSampling?.resampleOnZoom ?? true,
+    };
+}
 
 export interface DataLoadingConfig {
     mode: DataLoadingMode;
@@ -22,6 +37,7 @@ export interface HyperPbiConfig {
     interactions?: { crossFilter?: boolean; multiSelect?: boolean; externalMode?: "auto" | "filter" | "selection" };
     renderer?: { showHeader?: boolean; showRowCount?: boolean; showStudioButton?: boolean; showDataLoadProgress?: boolean; profilePerformance?: boolean };
     dataLoading?: DataLoadingConfig;
+    chartSampling?: ChartSamplingConfig;
     security?: { cssMode?: "scoped" | "trusted"; htmlMode?: "sanitized" | "trusted"; svgMode?: "sanitized" | "trusted"; showSanitizerWarnings?: boolean };
     providers?: ProviderConfiguration;
     fields?: { aliases?: Record<string,string> };
@@ -34,7 +50,7 @@ export const defaultConfig: HyperPbiConfig = {
     bindings: { map: {} },
     interactions: { crossFilter: true, multiSelect: true, externalMode: "auto" },
     renderer: { showHeader: false, showRowCount: false, showStudioButton: true },
-    dataLoading: { mode: "adaptive" },
+    dataLoading: { mode: "fullDataset" },
     security: { cssMode: "scoped", htmlMode: "sanitized", svgMode: "sanitized", showSanitizerWarnings: false },
     providers: defaultProviderConfig,
     fields: { aliases: {} },
@@ -57,6 +73,15 @@ export function parseConfig(text: string): { config?: HyperPbiConfig; errors: st
         if (!loading || !["adaptive", "onDemand", "fullDataset"].includes(loading.mode)) errors.push("dataLoading.mode must be adaptive, onDemand, or fullDataset.");
         if (loading?.maxLoadedRows !== undefined && (!Number.isSafeInteger(loading.maxLoadedRows) || loading.maxLoadedRows < 1)) errors.push("dataLoading.maxLoadedRows must be a positive integer. Omit it for unlimited loading.");
         if (loading?.progressiveRendering !== undefined && typeof loading.progressiveRendering !== "boolean") errors.push("dataLoading.progressiveRendering must be a boolean.");
+    }
+    const sampling = config.chartSampling;
+    if (sampling !== undefined) {
+        if (!sampling || typeof sampling !== "object" || Array.isArray(sampling)) errors.push("chartSampling must be a settings object.");
+        else {
+            if (sampling.algorithm !== undefined && !["auto", "minmax", "lttb", "disabled"].includes(sampling.algorithm)) errors.push("chartSampling.algorithm must be auto, minmax, lttb, or disabled.");
+            if (sampling.targetPoints !== undefined && (!Number.isSafeInteger(sampling.targetPoints) || sampling.targetPoints < 1)) errors.push("chartSampling.targetPoints must be a positive integer.");
+            if (sampling.resampleOnZoom !== undefined && typeof sampling.resampleOnZoom !== "boolean") errors.push("chartSampling.resampleOnZoom must be a boolean.");
+        }
     }
     if (config.renderer?.showDataLoadProgress !== undefined && typeof config.renderer.showDataLoadProgress !== "boolean") errors.push("renderer.showDataLoadProgress must be a boolean.");
     if (config.renderer?.profilePerformance !== undefined && typeof config.renderer.profilePerformance !== "boolean") errors.push("renderer.profilePerformance must be a boolean.");

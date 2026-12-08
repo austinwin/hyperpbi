@@ -67,7 +67,7 @@ export class Visual implements IVisual {
     private nextFetchQueued?: ReturnType<typeof setTimeout>;
     private fetchTimeout?: ReturnType<typeof setTimeout>;
     private destroyed = false;
-    private loadingMode: DataLoadingMode = "adaptive";
+    private loadingMode: DataLoadingMode = "fullDataset";
     private requestedWindow?: number;
     private requestedFullDataset?: number;
     private parsedSpecification?: { text: string; aliasKey: string; fields: NormalizedData["fields"]; result: ReturnType<Visual["parseSpecification"]> };

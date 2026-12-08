@@ -1,10 +1,19 @@
 type Timing = { count: number; lastMs: number; maxMs: number };
 type ComponentTiming = Timing & { type: string; visible: boolean; cause: string };
+export interface ChartPerformance {
+    inputPoints: number;
+    renderedPoints: number;
+    samplingMs: number;
+    renderMs: number;
+    algorithm: string;
+    cacheHit?: boolean;
+}
 
 export class RuntimeProfiler {
     private readonly components = new Map<string, ComponentTiming>();
     private readonly elements = new Map<Element, string>();
     private readonly timings = new Map<string, Timing>();
+    private readonly charts = new Map<string, ChartPerformance>();
     private visibility?: IntersectionObserver;
     private longTasks?: PerformanceObserver;
 
@@ -50,6 +59,8 @@ export class RuntimeProfiler {
     record(phase: string, started: number): void {
         this.recordDuration(phase, performance.now() - started);
     }
+    recordChart(id: string, metrics: ChartPerformance): void { this.charts.set(id, metrics); }
+    detachChart(id: string): void { this.charts.delete(id); }
 
     private recordDuration(phase: string, elapsed: number): void {
         const timing = this.timings.get(phase) ?? { count: 0, lastMs: 0, maxMs: 0 };
@@ -69,6 +80,7 @@ export class RuntimeProfiler {
             active: active.length,
             visible: this.visibility ? active.filter(item => item.visible).length : undefined,
             timings: Array.from(this.timings, ([phase, timing]) => ({ phase, ...timing })),
+            charts: Array.from(this.charts, ([id, metrics]) => ({ id, ...metrics })),
             slowest: active.sort((left, right) => right.maxMs - left.maxMs).slice(0, 15),
         };
     }
@@ -79,5 +91,6 @@ export class RuntimeProfiler {
         this.elements.clear();
         this.components.clear();
         this.timings.clear();
+        this.charts.clear();
     }
 }

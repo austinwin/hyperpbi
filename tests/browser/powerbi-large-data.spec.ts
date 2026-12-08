@@ -1,7 +1,7 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { readZipEntries } from "../../scripts/package-profile-utils.mjs";
-import { defaultConfig, defaultConfigJson } from "../../src/config/hyperpbiConfig";
+import { defaultConfig } from "../../src/config/hyperpbiConfig";
 
 interface Workload {
     total: number;
@@ -505,14 +505,13 @@ function progressiveSpecification(pageSize?: number) {
     return JSON.stringify(spec);
 }
 
-test("a new Power BI visual defaults to Adaptive before the dashboard is saved", async ({ page }) => {
-    await mountVisual(page, 21, { configuration: "" });
+test("a new Power BI visual loads the full query before the dashboard is saved", async ({ page }) => {
+    await mountVisual(page, 21, { configuration: "", hostLatency: 400 });
     await refresh(page, 50_000, "");
-    await expect(page.locator(".hp-data-load-notice")).toContainText("Partial data · 30,000 rows received");
-    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(0);
-    await page.getByRole("button", { name: "Load More", exact: true }).click();
+    await expect(page.locator(".hp-data-load-notice")).toContainText("30,000 rows received");
+    await expect.poll(() => page.evaluate(() => window.hpWorkload.requests)).toBe(1);
     await expect(page.locator(".hp-visual-welcome-field-summary")).toContainText("50,000 rows");
-    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+    await expect(page.getByRole("button", { name: "Load More", exact: true })).toHaveCount(0);
 });
 
 test("packaged On Demand paginates, changes mode in Studio, and persists the loading policy", async ({ page }) => {
@@ -545,11 +544,17 @@ test("packaged On Demand paginates, changes mode in Studio, and persists the loa
     await page.getByRole("menuitem", { name: /Runtime settings/ }).click();
     const mode = page.getByLabel("Loading mode");
     await expect(mode).toHaveValue("onDemand");
+    await page.getByRole("combobox", { name: "Chart sampling algorithm" }).selectOption("lttb");
+    await page.getByLabel("Target rendered points").fill("4200");
+    await page.getByLabel("Target rendered points").press("Tab");
+    await page.getByLabel("Resample on zoom").uncheck();
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
+
     const maxRows = page.getByLabel("Maximum loaded rows");
     await maxRows.fill("65000");
     await maxRows.press("Tab");
     await mode.selectOption("fullDataset");
-    const loadingSettings = page.locator(".hp-runtime-config-form > section").filter({ has: page.getByRole("heading", { name: "Data Loading", exact: true }) });
+    const loadingSettings = page.locator(".hp-runtime-config-form > section").filter({ has: page.getByRole("heading", { name: "Performance", exact: true }) });
     await expect(loadingSettings.getByRole("status")).toHaveText(/65,000 rows loaded.*Row limit reached/);
     expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(2);
     await mode.selectOption("adaptive");
@@ -559,6 +564,8 @@ test("packaged On Demand paginates, changes mode in Studio, and persists the loa
     expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(2);
     await page.getByRole("button", { name: "Save & return" }).click();
     expect(await page.evaluate(() => JSON.parse(window.hpWorkload.configuration).dataLoading)).toMatchObject({ mode: "adaptive" });
+    expect(await page.evaluate(() => JSON.parse(window.hpWorkload.configuration).chartSampling))
+        .toEqual({ algorithm: "lttb", targetPoints: 4200, resampleOnZoom: false });
     await page.getByRole("button", { name: "Load All", exact: true }).click();
     await expect(page.locator('[data-hp-id="total"] .hp-metric-value')).toHaveText("100,000");
     expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(3);
@@ -578,7 +585,7 @@ for (const rows of loadingSizes) {
             await cdp.send("HeapProfiler.collectGarbage");
             return (await cdp.send("Runtime.getHeapUsage")).usedSize / 2 ** 20;
         };
-        const { windowRows } = await mountVisual(page, 25, { configuration: defaultConfigJson, hostLatency: 30, tableMaxRows: 500_000 });
+        const { windowRows } = await mountVisual(page, 25, { configuration: JSON.stringify({ ...defaultConfig, dataLoading: { mode: "adaptive" } }), hostLatency: 30, tableMaxRows: 500_000 });
         const sourceSize = Math.min(windowRows, rows);
         const baseHeap = await heapMiB();
         await refresh(page, rows, progressiveSpecification());
@@ -688,5 +695,35 @@ test("packaged dynamic series follow Power BI filter replacements without eager 
     await expect(chart.getByText("West Booster", { exact: true })).toHaveCount(0);
     await expect(chart).toHaveAttribute("_echarts_instance_", instance!);
     await expect(page.getByText("Loaded rows only")).toHaveCount(0);
+    expect(await page.evaluate(() => window.hpWorkload.builderCalls)).toBe(0);
+});
+
+test("packaged Auto sampling draws a shared point budget after the full query and preserves exact totals", async ({ page }) => {
+    const configuration = JSON.stringify({ ...defaultConfig, renderer: { profilePerformance: true } });
+    await mountVisual(page, 6, { configuration, hostLatency: 20 });
+    await refresh(page, 50_000, JSON.stringify({
+        version: "2.0",
+        components: [
+            { type: "metricGrid", id: "fullCount", metrics: [{ title: "Records", aggregation: "count" }] },
+            {
+                type: "advancedChart", id: "dense", title: "Work order trend", height: 300,
+                seriesBy: { field: "orders_status", x: "orders_amount", y: "orders_northing", type: "line" },
+                options: { xAxis: { type: "value" }, yAxis: { min: 0 } },
+                interaction: { enabled: false },
+            },
+        ],
+    }));
+    await expect(page.locator('[data-hp-id="fullCount"] .hp-metric-value')).toHaveText("50,000");
+    await expect(page.locator('[data-hp-id="dense"] .hp-chart-canvas[_echarts_instance_]')).toBeVisible();
+    await page.locator("details.hp-performance summary").click();
+    await page.getByRole("button", { name: "Refresh diagnostics" }).click();
+    const diagnostics = page.locator(".hp-performance");
+    await expect(diagnostics).toContainText(/Host continuation loading \d+\.\d ms/);
+    const metric = diagnostics.getByText(/dense · 50,000 input points/);
+    await expect(metric).toContainText(/minmax.*ms sampling.*ms rendering/);
+    const rendered = Number((await metric.textContent())?.match(/([\d,]+) rendered points/)?.[1].replaceAll(",", ""));
+    expect(rendered).toBeGreaterThan(0);
+    expect(rendered).toBeLessThanOrEqual(3_500);
+    expect(await page.evaluate(() => window.hpWorkload.requests)).toBe(1);
     expect(await page.evaluate(() => window.hpWorkload.builderCalls)).toBe(0);
 });

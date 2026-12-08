@@ -135,6 +135,8 @@ export interface Aggregates {
 }
 
 export interface DataLoadStatus {
+    /** Elapsed host continuation time for the current query. */
+    hostWaitMs?: number;
     loadedRowCount: number;
     mode?: import("../config/hyperpbiConfig").DataLoadingMode;
     moreRowsAvailable: boolean;

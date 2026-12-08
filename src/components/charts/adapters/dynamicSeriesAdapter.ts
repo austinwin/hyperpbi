@@ -78,15 +78,16 @@ function dynamicTooltip(
         dateStyle: "medium", timeStyle: "short", ...(utc ? { timeZone: "UTC" } : {}),
     }) : undefined;
     const formatter: Exclude<DynamicEChartOption["tooltip"]["formatter"], string | undefined> = params => {
-        const active = (Array.isArray(params) ? params : [params]).filter((point): point is typeof point & { value: [number, number] } =>
+        const candidates = (Array.isArray(params) ? params : [params]).filter((point): point is typeof point & { value: [number, number] } =>
             Array.isArray(point.value) && typeof point.value[0] === "number" &&
             typeof point.value[1] === "number" && Number.isFinite(point.value[1]));
-        if (!active.length) return "";
+        if (!candidates.length) return "";
+        const x = candidates[0].value[0];
+        const active = candidates.filter(point => point.value[0] === x);
         if (template) return format.formatTpl(template, active.map(point => ({
             ...point, $vars: point.$vars ?? ["seriesName", "name", "value"], seriesName: escape(labels.get(point.seriesName ?? "") ?? point.seriesName ?? ""),
             name: escape(point.name ?? ""),
         })), false);
-        const x = active[0].value[0];
         const heading = dates ? dates.format(x) : xType === "category" ? xLabels[x] : formatBuiltInChartValue(x);
         const lines = active.map(point => {
             const label = escape(labels.get(point.seriesName ?? "") ?? point.seriesName ?? "");
