@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
-  "releaseVersion": "1.9.0",
-  "powerBiVersion": "1.9.0.0",
+  "releaseVersion": "1.10.0",
+  "powerBiVersion": "1.10.0.0",
   "activeComponents": 85,
-  "sourceRevision": "94d998683992cf72660df8b90c9d6c55d49fe99f",
-  "baselineRevision": "83b92aabf2c50c01f79f785999874e40ee5455e5",
-  "builtAt": "2026-12-08T05:28:39.010422+00:00",
+  "sourceRevision": "edc4a8a1ae1095546332920f666702a1ecf810cf",
+  "baselineRevision": "65282faa088d1438b29c7960445b4d17b881f57f",
+  "builtAt": "2026-12-08T19:11:34.170106+00:00",
   "verification": {
     "localFullSuite": {
-      "unitTests": 970,
+      "unitTests": 982,
       "contentTests": 32,
-      "runtimeBrowserTests": 74,
+      "runtimeBrowserTests": 76,
       "playgroundBrowserTests": 15,
-      "packagedVisualBrowserTests": 18,
+      "packagedVisualBrowserTests": 19,
       "steps": [
         {
           "name": "types:runtime",
-          "seconds": 5.67,
+          "seconds": 5.83,
           "exitCode": 0
         },
         {
           "name": "types:web",
-          "seconds": 6.38,
+          "seconds": 6.24,
           "exitCode": 0
         },
         {
           "name": "types:playground",
-          "seconds": 4.66,
+          "seconds": 4.67,
           "exitCode": 0
         },
         {
           "name": "lint",
-          "seconds": 0.71,
+          "seconds": 0.34,
           "exitCode": 0
         },
         {
           "name": "unit",
-          "seconds": 16.74,
+          "seconds": 16.84,
           "exitCode": 0
         },
         {
@@ -46,37 +46,37 @@
         },
         {
           "name": "content",
-          "seconds": 1.13,
+          "seconds": 1.14,
           "exitCode": 0
         },
         {
           "name": "browser:runtime",
-          "seconds": 37.22,
+          "seconds": 38.14,
           "exitCode": 0
         },
         {
           "name": "browser:playground",
-          "seconds": 36,
+          "seconds": 36.54,
           "exitCode": 0
         },
         {
           "name": "build:playground",
-          "seconds": 11.35,
+          "seconds": 10.97,
           "exitCode": 0
         },
         {
           "name": "build:website-worker",
-          "seconds": 23.84,
+          "seconds": 22.84,
           "exitCode": 0
         },
         {
           "name": "package:core",
-          "seconds": 46.42,
+          "seconds": 48.04,
           "exitCode": 0
         },
         {
           "name": "package:maps",
-          "seconds": 46.23,
+          "seconds": 46.88,
           "exitCode": 0
         },
         {
@@ -86,37 +86,35 @@
         },
         {
           "name": "browser:packaged-visuals",
-          "seconds": 51.18,
+          "seconds": 53.28,
           "exitCode": 0
         }
       ]
     },
-    "finalBuildChecks": {
-      "focusedUnitTests": 32,
-      "additionalRuntimeBrowserTests": 1,
-      "packagedDynamicSeriesTests": 1,
-      "core": "passed",
-      "maps": "passed",
-      "capabilities": "passed"
-    },
+    "productionPlaygroundBrowserTests": 15,
     "windowsPowerBiDesktop": "unverified"
   },
-  "performanceReport": "docs/dynamic-series-performance.md",
+  "performanceReport": "docs/high-density-chart-sampling.md",
   "artifacts": [
     {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.9.0.0-core.pbiviz",
-      "bytes": 2307278,
-      "sha256": "c2ee126b5e9ca57aef32e23f212a1065cfc02f4286a501eafe0497277c1cdd81"
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.10.0.0-core.pbiviz",
+      "bytes": 2310570,
+      "sha256": "0e4d64440eabc8aced3b9501e64d61af6eceb39d9b3bc59831e9fc02aab37d59"
     },
     {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.9.0.0-maps.pbiviz",
-      "bytes": 2308065,
-      "sha256": "d41ae2bc4f982db96535deadb3fb9f9630f67956ff451576e775cac952035f32"
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.10.0.0-maps.pbiviz",
+      "bytes": 2311588,
+      "sha256": "bc4ac16a6bc9bd6b38f0fd86586f60c1be658d6285dcfbc5afbd38e98b687e60"
     },
     {
-      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.9.0.0.pbiviz",
-      "bytes": 2308065,
-      "sha256": "d41ae2bc4f982db96535deadb3fb9f9630f67956ff451576e775cac952035f32"
+      "path": "dist/HyperPBI7D4A4A5C2D7B4C41B97D681FAF9F0D31.1.10.0.0.pbiviz",
+      "bytes": 2311588,
+      "sha256": "bc4ac16a6bc9bd6b38f0fd86586f60c1be658d6285dcfbc5afbd38e98b687e60"
+    },
+    {
+      "path": "dist/hyperpbi-web-sites.zip",
+      "bytes": 28381589,
+      "sha256": "80c3427298d02a957ab91db624dd660fceffcd973ccc43e84d5605bbf0b2c4d9"
     },
     {
       "path": "dist/package-capability-profiles.json",
@@ -125,8 +123,198 @@
     },
     {
       "path": "dist/package.json",
-      "bytes": 649,
-      "sha256": "30649c2b0dee977a69a92ad5411eaeef548d91c99dd31ad234d1d0caa0ee05ed"
+      "bytes": 651,
+      "sha256": "620352ebee565e479f5447a41fe3f755a729b446c3bca71b8715169f05a22f4f"
+    },
+    {
+      "path": "apps/playground/dist/assets/GLTFLoader-BwNfQcaw.js",
+      "bytes": 47171,
+      "sha256": "48004ca7a873bc7e17a48af62a7769efe8f4e547273e9c4d01f2f12895c07e1b"
+    },
+    {
+      "path": "apps/playground/dist/assets/GLTFLoader-BwNfQcaw.js.map",
+      "bytes": 251630,
+      "sha256": "a386a72ab661c2f77fbdb24f798f00fa17072d6db8c56b49b1fc3ba347c0aeee"
+    },
+    {
+      "path": "apps/playground/dist/assets/charts-D0Cvje1v.js",
+      "bytes": 1083858,
+      "sha256": "02b79038f44568867d1030b172de5c2e803e156591ca7046cc5dd0dc2831ec4f"
+    },
+    {
+      "path": "apps/playground/dist/assets/charts-D0Cvje1v.js.map",
+      "bytes": 6327600,
+      "sha256": "e6ac8b462b3c0149935b10194884e7e138f80bf028220323fe6a661fbc991f6c"
+    },
+    {
+      "path": "apps/playground/dist/assets/fileParser.worker-CNeIGsFQ.js",
+      "bytes": 382782,
+      "sha256": "e19c7c77c85592f484eb1f5949e8be8c2f51c3af658982354487a6a35801414d"
+    },
+    {
+      "path": "apps/playground/dist/assets/fileParser.worker-CNeIGsFQ.js.map",
+      "bytes": 1785572,
+      "sha256": "f626733ad443c72c441493db8d274cd528be17f42d7818fd8b99a4e1ce6d060c"
+    },
+    {
+      "path": "apps/playground/dist/assets/index-B8LoAopz.css",
+      "bytes": 831886,
+      "sha256": "3b130947fc241eeb5717bff73ebb76354622551b4610df03b89521b27ebea6a8"
+    },
+    {
+      "path": "apps/playground/dist/assets/index-BBkMngh5.js",
+      "bytes": 2293329,
+      "sha256": "ffcdb603d3af0625dd327cfa13475ca070570d587dc14ab73014b5ee46df0acf"
+    },
+    {
+      "path": "apps/playground/dist/assets/index-BBkMngh5.js.map",
+      "bytes": 7625470,
+      "sha256": "f7d538bbe96cba3280897f738959bc95e6cbf187a3ef02afe80c8444f37341b5"
+    },
+    {
+      "path": "apps/playground/dist/assets/maps-DMH1-Xw5.js",
+      "bytes": 183979,
+      "sha256": "1a5aa30c58ec170195865f05a2f0812623726c899416d5f954bcc69df595c950"
+    },
+    {
+      "path": "apps/playground/dist/assets/maps-DMH1-Xw5.js.map",
+      "bytes": 811009,
+      "sha256": "10f3925abe52dcd11c5616ac004faca787c9d2bfb81d498bbc2dfe6ed147597b"
+    },
+    {
+      "path": "apps/playground/dist/assets/mermaid.min-Ttmmddio.js",
+      "bytes": 3543591,
+      "sha256": "4bacf79f2f8f26ce77b6e0c5107f26853dac72482e73c55c1e8e90f05655b3e3"
+    },
+    {
+      "path": "apps/playground/dist/assets/mermaid.min-Ttmmddio.js.map",
+      "bytes": 7971490,
+      "sha256": "2b4c1765c649d4a3355b14bee3eed738e80efde74c3268f69ece586de5221b34"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-CDZp9pFS.js",
+      "bytes": 117814,
+      "sha256": "34677b2cec529d06a7df7280f008ea8e8e4334d9300b27bc0701b4d715308ada"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-CDZp9pFS.js.map",
+      "bytes": 171907,
+      "sha256": "43fa2f1af9b170d41326e4c632819b5b906cfb6ec41cda43890aa12b943c95d0"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-CIl_dYwj.js",
+      "bytes": 177012,
+      "sha256": "bbec6c055966659a701ea674c55035b348f8ab234e51abd04ff8eeaf34aee118"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-CIl_dYwj.js.map",
+      "bytes": 259211,
+      "sha256": "10566cfb23f059c38bc70cfba3aa895f730f698c55334c2a4bb928a1346d7b1f"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-CYwhLNMA.js",
+      "bytes": 315124,
+      "sha256": "bc4735945a5efb02b9ba7b0a86180267f6db897be84ef0aee1f82e0586970082"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-CYwhLNMA.js.map",
+      "bytes": 455623,
+      "sha256": "9741a8290c3b34b3a2cbe9fc552b6a8ce9619c11ed8d363ad007781b03b1c884"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-Dh0NBT3m.js",
+      "bytes": 111101,
+      "sha256": "ab48cf17cfa0152a3a4d08f2ce303cc5e528320459cad910c1c414db476c032e"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-Dh0NBT3m.js.map",
+      "bytes": 162035,
+      "sha256": "b466a267322529191d94dde8e80e30cc5852e93d3aff4e25faf5b667fcc3b8ba"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-DvvnpAg7.js",
+      "bytes": 220421,
+      "sha256": "d742d3df954c56f0c3e1e2f194b44f129d25d0c40aedd2a0123c6c7c95b4110c"
+    },
+    {
+      "path": "apps/playground/dist/assets/project-DvvnpAg7.js.map",
+      "bytes": 326778,
+      "sha256": "cd13b39a9961500aba97ee929ab43f8e79a77a51b0fd9e66b1291fd47f05ba58"
+    },
+    {
+      "path": "apps/playground/dist/assets/sceneRuntime-PonxjmZZ.js",
+      "bytes": 636148,
+      "sha256": "00e43175666bd198902c8ba6197f829d3c378d8a23c402a03deee534f98919d4"
+    },
+    {
+      "path": "apps/playground/dist/assets/sceneRuntime-PonxjmZZ.js.map",
+      "bytes": 3079545,
+      "sha256": "af1b98cfbd910430988263907e2ba493a9354f5f11ee9ecd34074dab1c36391a"
+    },
+    {
+      "path": "apps/playground/dist/assets/spreadsheet-BW32yMZ9.js",
+      "bytes": 365830,
+      "sha256": "df337e2c4522d6dc275bff5a2c6da82131dc6fbbf47646defa049625759c9767"
+    },
+    {
+      "path": "apps/playground/dist/assets/spreadsheet-BW32yMZ9.js.map",
+      "bytes": 1696817,
+      "sha256": "7cb70b573ddf55357d5ad17210065ee059a64102b4719b1c4f12a7cbc6c1fbb6"
+    },
+    {
+      "path": "apps/playground/dist/index.html",
+      "bytes": 816,
+      "sha256": "c91af5dd8c8a1bb7ed028330abcd72268dfa874fdb624ddcff93ce6def24c4b2"
+    },
+    {
+      "path": "apps/web/public/runtime/GLTFLoader-Cu18GtNR.mjs",
+      "bytes": 69208,
+      "sha256": "6d46be5e1693959a4e76e851b4add9459c420e639cda01eb69bebfae6a850b60"
+    },
+    {
+      "path": "apps/web/public/runtime/assets/fileParser.worker-C-PsmgOs.js",
+      "bytes": 619467,
+      "sha256": "dbf63a3d135bb87f33b6c4d81c7402f8d0511df420cda70c36a6a8b11632c52f"
+    },
+    {
+      "path": "apps/web/public/runtime/charts-DLJfiaPE.mjs",
+      "bytes": 1587556,
+      "sha256": "8cc11d6ad3f0694d802bfbeb7bf676a394337083f29b5a1611982a2a200162c0"
+    },
+    {
+      "path": "apps/web/public/runtime/hyperpbi-island.css",
+      "bytes": 1032281,
+      "sha256": "e72ca64ba0f0ec1ed366ed234fa806d520cedf0f723f661bc55e905984accffd"
+    },
+    {
+      "path": "apps/web/public/runtime/hyperpbi-island.js",
+      "bytes": 168,
+      "sha256": "36f57665ef9b85fa63d73570b6a7fd428276a5aff08095d26bec2e6f29fa742d"
+    },
+    {
+      "path": "apps/web/public/runtime/index-eGKWH8nZ.mjs",
+      "bytes": 3257275,
+      "sha256": "978d8c5240952e4764ddc600cc42870b726d1ea072141837efdeda648d6ebc80"
+    },
+    {
+      "path": "apps/web/public/runtime/maps-CWfhSxLk.mjs",
+      "bytes": 363176,
+      "sha256": "93bd848cbd6dba445065fb428c02a0213bbe2d24fdc4d8c7fa6d2e3c0621030b"
+    },
+    {
+      "path": "apps/web/public/runtime/mermaid.min-CcCwTIc8.mjs",
+      "bytes": 4691278,
+      "sha256": "4ee12373a3033519316fdd445a2ac618906e75a9af183ef71a6594e5c970fd1d"
+    },
+    {
+      "path": "apps/web/public/runtime/sceneRuntime-_VDgfbPC.mjs",
+      "bytes": 1066795,
+      "sha256": "8c6f6d7572c62a5f7dc5cbac91414c5ba04d7c8c0b652e98a8cad52d3284fa2d"
+    },
+    {
+      "path": "apps/web/public/runtime/spreadsheet-BHMLTf8C.mjs",
+      "bytes": 598474,
+      "sha256": "9820aaa80c99b6df8b0329f3a814523fbbc3a2038a6138d28e1dbf44f9a64b9e"
     }
   ]
 }

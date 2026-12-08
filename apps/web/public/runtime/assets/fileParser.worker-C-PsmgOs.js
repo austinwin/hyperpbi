@@ -20847,7 +20847,7 @@ const T2 = { mode: "core", basemap: { provider: "none", enabled: !1 }, geocoder:
   bindings: { map: {} },
   interactions: { crossFilter: !0, multiSelect: !0, externalMode: "auto" },
   renderer: { showHeader: !1, showRowCount: !1, showStudioButton: !0 },
-  dataLoading: { mode: "adaptive" },
+  dataLoading: { mode: "fullDataset" },
   security: { cssMode: "scoped", htmlMode: "sanitized", svgMode: "sanitized", showSanitizerWarnings: !1 },
   providers: E2,
   fields: { aliases: {} },
