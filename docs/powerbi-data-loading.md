@@ -1,5 +1,7 @@
 # Power BI data loading
 
+The loading policies on this page apply to the **Values** field well in Standard Mode. [BlockStore High-Capacity Mode](blockstore.md) uses a dedicated field well and validates the received partitions before publishing logical records.
+
 Open HyperPBI Studio and choose **Advanced → Runtime settings → Performance**. Studio applies loading changes to the active query. **Save & return** persists them with the report. The dashboard specification stays at version 2.0 and Runtime Configuration stays at version 1.0.
 
 | Mode | Power BI continuation behavior |

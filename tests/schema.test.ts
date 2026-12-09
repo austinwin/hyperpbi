@@ -143,11 +143,12 @@ describe("schema 2.0 validation", () => {
     }
   });
 
-  it("keeps the Power BI authoring surface focused on one Values role", () => {
+  it("keeps the Power BI authoring entry points for Standard Mode", () => {
     const capabilities = JSON.parse(readFileSync(resolve(process.cwd(), "capabilities.json"), "utf8"));
     const reportRenderer = readFileSync(resolve(process.cwd(), "src/render/HyperPbiRoot.tsx"), "utf8");
     const setupExperience = readFileSync(resolve(process.cwd(), "src/editor/SetupExperience.tsx"), "utf8");
-    expect(capabilities.dataRoles).toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
+    expect(capabilities.dataRoles.filter((role: { name: string }) => role.name === "values"))
+      .toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
     expect(capabilities.advancedEditModeSupport).toBe(2);
     expect(reportRenderer).not.toContain("Design with AI");
     expect(setupExperience).toContain("choose <strong>Edit</strong>");

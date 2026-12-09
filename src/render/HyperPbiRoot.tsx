@@ -1,3 +1,4 @@
+import { BlockStoreDiagnostics } from "../components/system/BlockStoreDiagnostics";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "preact/hooks";
 import { lazyAggregates } from "../data/aggregations";
 import { lazyMapBindings } from "../data/normalizeMapBindings";
@@ -554,6 +555,7 @@ function EvaluatedDashboard({
     >
       <style>{sanitizedCss.css}</style>
       <DataLoadNotice status={loadStatus} showProgress={showDataLoadProgress} onRetry={onRetryData} onLoadMore={onLoadMoreData} onLoadAll={onLoadAllData} />
+      {config.blockStore?.diagnostics && <BlockStoreDiagnostics status={loadStatus} />}
       <RenderContext.Provider value={context}>
         {resolvedApp.enabled ? (
           <>

@@ -6,6 +6,7 @@ export type DataRow = Record<string, Primitive>;
 
 export interface NormalizedField {
     key: string;
+    blockStoreType?: import("../blockstore/protocol").BlockStoreType;
     displayName: string;
     queryName?: string;
     sourceTable?: string;
@@ -135,6 +136,7 @@ export interface Aggregates {
 }
 
 export interface DataLoadStatus {
+    blockStore?: import("../blockstore/session").BlockStoreDiagnostics;
     /** Elapsed host continuation time for the current query. */
     hostWaitMs?: number;
     loadedRowCount: number;
@@ -150,7 +152,7 @@ export interface DataLoadStatus {
     maxLoadedRows?: number;
     segments?: number;
     message?: string;
-    diagnosticCode?: "HOST_QUERY_UNAVAILABLE" | "HOST_FETCH_REJECTED" | "HOST_FETCH_FAILED" | "HOST_TIMEOUT" | "HOST_METADATA_MISMATCH" | "HOST_SEGMENT_INVALID" | "RUNTIME_INGESTION_FAILED";
+    diagnosticCode?: "HOST_QUERY_UNAVAILABLE" | "HOST_FETCH_REJECTED" | "HOST_FETCH_FAILED" | "HOST_TIMEOUT" | "HOST_METADATA_MISMATCH" | "HOST_SEGMENT_INVALID" | "RUNTIME_INGESTION_FAILED" | "BLOCKSTORE_INVALID";
     failureSource?: "powerbi" | "hyperpbi";
     queryRevision?: number;
     fieldCount?: number;

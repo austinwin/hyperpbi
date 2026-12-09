@@ -58,7 +58,7 @@ The `/examples` gallery loads complete dashboards from [`examples/dashboards`](e
 | Pump Station Monitoring | [`pump-station-monitoring`](examples/dashboards/pump-station-monitoring) | Core |
 | Groundwater Supply & Distribution | [`groundwater-supply-distribution`](examples/dashboards/groundwater-supply-distribution) | Core |
 
-Open an example to preview the project, inspect its JSON, or open a copy in `/playground`. For Power BI, import `data.csv` as one table, add its columns to HyperPBI's single **Values** field well, paste `runtime.json` into Runtime Configuration, and paste `specification.json` into Advanced JSON. Use the package shown in the table. Urban Mobility requests OpenStreetMap tiles, and the two Dynamic Content examples request MiniUp data. Import the `.hyperpbi` bundle in Playground.
+Open an example to preview the project, inspect its JSON, or open a copy in `/playground`. For Power BI, import `data.csv` as one table, add its columns to HyperPBI's **Values** field well, paste `runtime.json` into Runtime Configuration, and paste `specification.json` into Advanced JSON. Use the package shown in the table. Urban Mobility requests OpenStreetMap tiles, and the two Dynamic Content examples request MiniUp data. Import the `.hyperpbi` bundle in Playground.
 
 See the [dashboard example guide](docs/dashboard-examples.md) for regeneration, package-profile, and portability details.
 
@@ -75,7 +75,7 @@ Author up to 128 objects per scene in Direct JSON, the default mode. To reuse on
 <!-- component-summary:start -->
 - The canonical implementation defines **85 component types in 12 categories**. The count and catalog are generated from source metadata; see the [component catalog](docs/hyperpbi-component-catalog-reference.md).
 <!-- component-summary:end -->
-- The Power BI visual package is version `1.0.3.0`. Dashboard specifications use their own schema version.
+- The Power BI visual package is version `1.11.0.0`. Dashboard specifications use their own schema version.
 
 ## Power BI workflow
 
@@ -90,6 +90,14 @@ Author up to 128 objects per scene in Direct JSON, the default mode. To reuse on
 The default guided mode keeps the main workflow and help visible. Select **Advanced controls** when you need the complete workspace navigation: **Create** (AI Builder, Visual Inspector, Map Studio), **Data & logic** (Field mapping, Calculations), **Test** (Interaction testing, Map services), **Advanced** (Runtime settings, JSON editor), and **Learn** (Documentation, AI skill guide). Select **Guided mode** to return to the focused path. Narrow layouts shorten those two mode buttons to **Advanced** and **Guided**. Changing modes does not discard the dashboard or its validated preview.
 
 The permanent Visual Inspector can select a rendered component, locate its canonical authoring JSON (including generated runtime ownership), edit that fragment, and preserve stable IDs. It provides searchable keyboard navigation, dataset-aware controls, descriptor-validated add/insert/move/duplicate/delete operations, responsive **Tree** and **Properties** panes, and bounded transaction undo/redo. Wide layouts support keyboard-accessible resizing. Compact layouts show one Inspector pane at a time, move a tree selection into Properties, and provide **Back to hierarchy**. Empty, no-match, and invalid-JSON states explain the next safe action. Every candidate is prepared and validated as a complete dashboard; invalid input remains a local draft and never replaces the last valid specification or preview.
+
+## BlockStore High-Capacity Mode
+
+BlockStore is an opt-in Power BI data transport. Pack a typed source query during refresh, then bind its **HPBI BlockStore** column in the **BlockStore** field well. HyperPBI validates the received blocks and restores their logical fields for dashboards and internal record filters. Existing reports continue to use Standard Mode through **Values**.
+
+Open **Studio → Advanced → Runtime settings → BlockStore Generator** to configure the source query, logical block size, encoding, and partition columns. The generator supplies the reusable `fxHPBIPack` function and the transport table query. Use native Power BI row-level security on complete transport partitions for secured models.
+
+See the [setup, filtering, and security guide](docs/blockstore.md), [protocol](docs/blockstore-protocol.md), and [benchmark report](docs/blockstore-benchmark.md).
 
 ## Connect HyperPBI components and Power BI visuals
 

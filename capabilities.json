@@ -1,6 +1,7 @@
 {
   "dataRoles": [
-    { "displayName": "Values", "name": "values", "kind": "GroupingOrMeasure" }
+    { "displayName": "Values", "name": "values", "kind": "GroupingOrMeasure" },
+    { "displayName": "BlockStore", "name": "blockStore", "kind": "Grouping" }
   ],
   "objects": {
     "hyperpbiState": {
@@ -53,11 +54,19 @@
     }
   },
   "dataViewMappings": [{
-    "conditions": [{ "values": { "min": 1 } }],
+    "conditions": [{ "values": { "min": 1 }, "blockStore": { "max": 0 } }],
     "table": {
       "rows": {
         "select": [{ "for": { "in": "values" } }],
         "dataReductionAlgorithm": { "window": { "count": 30000 } }
+      }
+    }
+  }, {
+    "conditions": [{ "values": { "max": 0 }, "blockStore": { "min": 1, "max": 1 } }],
+    "table": {
+      "rows": {
+        "select": [{ "for": { "in": "blockStore" } }],
+        "dataReductionAlgorithm": { "window": { "count": 400 } }
       }
     }
   }],

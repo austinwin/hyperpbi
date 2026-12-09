@@ -23,9 +23,11 @@ In Power BI, open Studio and choose **Advanced → Runtime settings → Data Loa
 1. Choose a Core or Maps `.pbiviz` package.
 2. In Power BI Desktop, use **Visualizations → … → Import a visual from a file**.
 3. Add HyperPBI to the report canvas.
-4. Bind every Power BI field the dashboard needs to the single **Values** field well. ArcGIS reference-only maps need no Values fields.
+4. In Standard Mode, bind every Power BI field the dashboard needs to the single **Values** field well. ArcGIS reference-only maps need no Values fields.
 5. Resize the visual for the intended report layout.
 6. Open the visual's **Edit** command to enter HyperPBI Edit Mode.
+
+For high-capacity queries, generate and bind an opt-in BlockStore transport table. [BlockStore setup](blockstore.md)
 
 Core has no external provider access. Use a Maps package only when the report needs approved tiles, geocoding, or public ArcGIS services.
 

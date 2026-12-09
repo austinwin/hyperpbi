@@ -1,3 +1,4 @@
+import { BlockStoreGenerator } from "./BlockStoreGenerator";
 import { DataLoadActions, dataLoadDescription, type DataLoadControls } from "../../components/system/DataLoadNotice";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { defaultConfig, defaultConfigJson, HyperPbiConfig } from "../../config/hyperpbiConfig";
@@ -17,6 +18,14 @@ export function RuntimeConfigTab({data,configuration,onChange,onLoadMore,onLoadA
     const commitForm=(next:RuntimeConfigForm)=>{const config=formToRuntimeConfig(next,applied);const normalized=normalizeRuntimeConfig(config);if(!normalized.config||normalized.errors.length){setErrors(normalized.errors);return;}const json=JSON.stringify(normalized.config,null,2);setForm(runtimeConfigToForm(normalized.config));setApplied(normalized.config);setJsonDraft(json);setErrors([]);setMessage("GUI change applied.");onChange(json);};
     const update=<K extends keyof RuntimeConfigForm>(key:K,value:RuntimeConfigForm[K])=>commitForm({...form,[key]:value});
     const updateMap=(key:keyof RuntimeConfigForm["map"],value:string|string[])=>commitForm({...form,map:{...form.map,[key]:value||undefined}});
+    const updateBlockStore = (blockStore: NonNullable<HyperPbiConfig["blockStore"]>) => {
+        const config = { ...applied, blockStore };
+        const json = JSON.stringify(config, null, 2);
+        setApplied(config);
+        setJsonDraft(json);
+        setErrors([]);
+        onChange(json);
+    };
     const applyJson=()=>{const result=normalizeRuntimeConfig(jsonDraft);if(!result.config||result.errors.length){setErrors(result.errors);setMessage("JSON was not applied; GUI values are unchanged.");return;}const json=JSON.stringify(result.config,null,2);setApplied(result.config);setForm(runtimeConfigToForm(result.config));setJsonDraft(json);setErrors([]);setMessage("JSON applied to the GUI.");onChange(json);};
     const formatJson=()=>{try{setJsonDraft(JSON.stringify(JSON.parse(jsonDraft),null,2));setErrors([]);setMessage("JSON formatted. Select Apply JSON to update the GUI.");}catch(error){setErrors([`Configuration JSON: ${error instanceof Error?error.message:String(error)}`]);}};
     const reset=()=>{if(!globalThis.confirm("Reset all runtime settings to their defaults? This replaces the current runtime configuration."))return;const next=normalizeRuntimeConfig(defaultConfigJson).config??defaultConfig;const json=JSON.stringify(next,null,2);setApplied(next);setForm(runtimeConfigToForm(next));setJsonDraft(json);setErrors([]);setMessage("Runtime config reset to defaults.");onChange(json);};
@@ -34,6 +43,7 @@ export function RuntimeConfigTab({data,configuration,onChange,onLoadMore,onLoadA
                 <label><input type="checkbox" checked={form.profilePerformance} onChange={event=>update("profilePerformance",event.currentTarget.checked)}/>Profile dashboard performance</label>
             </div>
         </section>
+        <BlockStoreGenerator settings={applied.blockStore} status={data.loadStatus} onChange={updateBlockStore} />
         <section>
             <h3>Performance</h3>
             <div class="hp-config-grid">

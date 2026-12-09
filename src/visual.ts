@@ -1,11 +1,14 @@
 "use strict";
 
 import powerbi from "powerbi-visuals-api";
-import { h, render } from "preact";
+import { Fragment, h, render } from "preact";
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
 import "./../style/visual.less";
 import { NormalizedData } from "./data/normalizeData";
 import { IncrementalData, type DataOperation } from "./powerbi/IncrementalData";
+import { BlockStoreData, hasBlockStoreBinding } from "./powerbi/BlockStoreData";
+import type { BlockStoreMode } from "./blockstore/protocol";
+import { BlockStoreDiagnostics } from "./components/system/BlockStoreDiagnostics";
 import { defaultConfigJson, parseConfig, resolveDataLoading, type DataLoadingMode } from "./config/hyperpbiConfig";
 import { HyperPbiStudio } from "./editor/HyperPbiStudio";
 import { LandingPage } from "./editor/LandingPage";
@@ -51,7 +54,12 @@ export class Visual implements IVisual {
     private runtimeSettings = toRuntimeSettings(this.formattingSettings);
     private runtimeSettingsSignature = JSON.stringify(this.runtimeSettings);
     private progressFrame?: number;
-    private readonly ingestion = new IncrementalData();
+    private readonly standardData = new IncrementalData();
+    private blockStoreData?: BlockStoreData;
+    private unresolvedBlockStoreRequest = false;
+    private blockStoreMode: BlockStoreMode = "auto";
+    private lastBlockStoreView?: WeakRef<powerbi.DataView>;
+    private get ingestion(): IncrementalData | BlockStoreData { return this.blockStoreData ?? this.standardData; }
     private data = this.ingestion.data;
     private specification = "";
     private configuration = defaultConfigJson;
@@ -148,11 +156,16 @@ export class Visual implements IVisual {
             if (persisted.studioLayout !== undefined) this.studioLayout = persisted.studioLayout;
         }
         this.editMode = nextEditMode;
+        const previousBlockMode = this.blockStoreMode;
         this.syncLoadingPolicy();
         const dataUpdate = (options.type & powerbi.VisualUpdateType.Data) !== 0 || options.operationKind !== undefined;
-        if (dataUpdate) {
-            const repeatedView = operation === "replace" && dataView && (dataView === this.lastDataView ||
-                (options.operationKind === undefined && dataView.table?.rows && dataView.table.rows === this.lastDataView?.table?.rows));
+        const changedTransport = operation === "replace" && this.syncTransport(dataView);
+        const changedExplicitMode = previousBlockMode !== this.blockStoreMode && Boolean(this.blockStoreData) &&
+            (previousBlockMode === "standard" || this.blockStoreMode === "standard");
+        if (dataUpdate || changedTransport || changedExplicitMode) {
+            const previousView = this.blockStoreData ? this.lastBlockStoreView?.deref() : this.lastDataView;
+            const repeatedView = !changedTransport && !changedExplicitMode && operation === "replace" && dataView && ((dataView === previousView && (!this.blockStoreData || options.operationKind === undefined)) ||
+                (!this.blockStoreData && options.operationKind === undefined && dataView.table?.rows && dataView.table.rows === previousView?.table?.rows));
             if (repeatedView && this.ingestion.syncMetadata(dataView)) {
                 if (!this.ingestion.fetchPending) this.clearFetchTimeout();
                 this.hostBridge.dataUpdated();
@@ -162,7 +175,8 @@ export class Visual implements IVisual {
                 if (operation === "replace") this.hostBridge.dataUpdated();
                 this.clearFetchTimeout();
                 this.data = this.ingestion.data;
-                this.lastDataView = dataView;
+                if (this.blockStoreData) this.lastBlockStoreView = dataView && new WeakRef(dataView);
+                else this.lastDataView = dataView;
             }
         } else if (this.ingestion.syncMetadata(dataView)) {
             if (!this.ingestion.fetchPending) this.clearFetchTimeout();
@@ -190,7 +204,9 @@ export class Visual implements IVisual {
     }
 
     private acceptData(dataView: powerbi.DataView | undefined, operation: DataOperation, started: number): void {
-        if (!this.ingestion.accept(dataView, operation)) return;
+        const blockStoreSegment = hasBlockStoreBinding(dataView);
+        if (blockStoreSegment && !this.blockStoreData) this.unresolvedBlockStoreRequest = false;
+        if (blockStoreSegment !== Boolean(this.blockStoreData) || !this.ingestion.accept(dataView, operation)) return;
         this.clearFetchTimeout();
         this.data = this.ingestion.data;
         this.interactionDiagnostics = { ...this.interactionDiagnostics, selectionIdentityCount: this.ingestion.selectionCount };
@@ -216,6 +232,15 @@ export class Visual implements IVisual {
             render(h(HyperPbiStudio, { instanceId: this.instanceId, data: this.data, onRetryData: this.retryData, onLoadMoreData: this.loadingMode !== "fullDataset" ? this.loadMoreData : undefined, onLoadAllData: this.loadingMode !== "fullDataset" ? this.loadAllData : undefined, settings, initialSpecification: initialSpec, initialConfiguration: this.configuration || defaultConfigJson, initialDraftSpecification: this.draftSpecification, initialDraftConfiguration: this.draftConfiguration, initialLayout: this.studioLayout, onSave: this.saveAndCloseStudio, onDraftChange: this.captureDraft, onLayoutChange: this.saveStudioLayout, selectionIdentityCount: this.ingestion.selectionCount, hostAllowsInteractions: this.host.hostCapabilities.allowInteractions === true, initialInteractionDiagnostics: this.interactionDiagnostics, selectExternal: this.selectRows, clearExternal: this.clearSelection, applyExternalFilter:this.applyFilter,clearExternalFilter:this.clearFilter, initialEditorTab: "ai", webAccessAvailable: this.webAccessAvailable,providerAccess:this.providerAccess,remoteSourceHost:"powerbi" }), this.target);
             return;
         }
+        if (this.blockStoreData && this.data.loadStatus?.completeness !== "complete") {
+            this.viewerRenderStability.reset();
+            const diagnostics = this.readConfig(this.configuration).config?.blockStore?.diagnostics;
+            render(h("div", { class: "hyperpbi-root" },
+                h(DataLoadNotice, { status: this.data.loadStatus, onRetry: this.retryData }),
+                diagnostics && h(BlockStoreDiagnostics, { status: this.data.loadStatus })
+            ), this.target);
+            return;
+        }
         if (shouldRenderLandingPage(this.data, this.specification)) {
             this.viewerRenderStability.reset();
             render(h(LandingPage, {}), this.target);
@@ -224,7 +249,11 @@ export class Visual implements IVisual {
         if (!this.specification.trim()) {
             this.viewerRenderStability.reset();
             const showProgress = this.readConfig(this.configuration).config?.renderer?.showDataLoadProgress;
-            render(h(SetupExperience, { data: this.data, showProgress, onRetry: this.retryData, onLoadMore: this.loadingMode !== "fullDataset" ? this.loadMoreData : undefined, onLoadAll: this.loadingMode !== "fullDataset" ? this.loadAllData : undefined }), this.target);
+            const showBlockStore = this.readConfig(this.configuration).config?.blockStore?.diagnostics;
+            render(h(Fragment, null,
+                showBlockStore && h(BlockStoreDiagnostics, { status: this.data.loadStatus }),
+                h(SetupExperience, { data: this.data, showProgress, onRetry: this.retryData, onLoadMore: this.loadingMode !== "fullDataset" ? this.loadMoreData : undefined, onLoadAll: this.loadingMode !== "fullDataset" ? this.loadAllData : undefined })
+            ), this.target);
             return;
         }
 
@@ -390,7 +419,7 @@ export class Visual implements IVisual {
         persistVisualState(this.host, { specification, configuration, studioLayout: this.studioLayout });
         this.host.switchFocusModeState(false);
         this.editMode = powerbi.EditMode.Default;
-        this.syncLoadingPolicy();
+        this.syncDraftTransport();
         this.renderCurrent();
         this.scheduleFetch();
     };
@@ -398,7 +427,7 @@ export class Visual implements IVisual {
     private captureDraft = (specification: string, configuration: string): void => {
         this.draftSpecification = specification;
         this.draftConfiguration = configuration;
-        if (this.syncLoadingPolicy()) {
+        if (this.syncDraftTransport()) {
             this.renderCurrent();
             this.scheduleFetch();
         }
@@ -412,7 +441,7 @@ export class Visual implements IVisual {
     };
 
     private selectRows = (rowIndices: number[], multiSelect = false, details: InteractionDetails = {}): ExternalSelectionResult => {
-        if (this.data.loadStatus?.stale) return { sent: false, reason: "no selection identities" };
+        if (this.blockStoreData || this.data.loadStatus?.stale) return { sent: false, reason: "no selection identities" };
         const indices = rowIndices;
         const result = this.hostBridge.requestSelectionSync({ rowIndices: indices, multiSelect, details });
         rowIndices = result.sent ? indices : [];
@@ -420,13 +449,14 @@ export class Visual implements IVisual {
     };
 
     private clearSelection = (details: InteractionDetails = {}): ExternalSelectionResult => {
+        if (this.blockStoreData) return { sent: false, reason: "no selection identities" };
         const result = this.hostBridge.requestSelectionSync({ rowIndices: [], clear: true, details });
         this.updateInteractionDiagnostics([], details, result); return result;
     };
 
     private updateFilterDiagnostics=(details:InteractionDetails,result:ExternalFilterResult):void=>{this.interactionDiagnostics={...this.interactionDiagnostics,externalInteractionEnabled:this.runtimeSettings.enableInteractions,hostAllowsInteractions:this.host.hostCapabilities.allowInteractions===true,selectionIdentityCount:this.ingestion.selectionCount,lastClickedComponentId:details.componentId,lastClickedComponentType:details.componentType,lastClickedField:details.field,lastClickedValue:details.value,lastResolvedSourceRowCount:details.matchedRowCount??0,lastSelectedSourceRowIndices:[],externalMode:"filter",filterSent:result.sent,selectionSent:false,externalSelectionSent:false,filterTargetTable:result.target?.table,filterTargetColumn:result.target?.column,reasonExternalSelectionNotSent:result.sent?undefined:result.reason};};
-    private applyFilter=(field:string,operator:FilterOperator,value:unknown,details:InteractionDetails={}):ExternalFilterResult=>{if(this.data.loadStatus?.stale)return{sent:false,reason:"interaction payload unavailable"};const result=this.hostBridge.requestExternalFilterSync({field,operator,value,details});this.updateFilterDiagnostics({...details,field},result);return result;};
-    private clearFilter=(details:InteractionDetails={}):ExternalFilterResult=>{const result=this.hostBridge.requestExternalFilterSync({clear:true,details});this.updateFilterDiagnostics(details,result);return result;};
+    private applyFilter=(field:string,operator:FilterOperator,value:unknown,details:InteractionDetails={}):ExternalFilterResult=>{if(this.blockStoreData||this.data.loadStatus?.stale)return{sent:false,reason:"interaction payload unavailable"};const result=this.hostBridge.requestExternalFilterSync({field,operator,value,details});this.updateFilterDiagnostics({...details,field},result);return result;};
+    private clearFilter=(details:InteractionDetails={}):ExternalFilterResult=>{if(this.blockStoreData)return{sent:false,reason:"interaction payload unavailable"};const result=this.hostBridge.requestExternalFilterSync({clear:true,details});this.updateFilterDiagnostics(details,result);return result;};
 
     private reportInteraction = (details: InteractionDetails, reason: ExternalSelectionFailureReason = "component did not call selectExternal", rowIndices: number[] = []): void => this.updateInteractionDiagnostics(rowIndices, details, { sent: false, reason });
 
@@ -434,6 +464,7 @@ export class Visual implements IVisual {
         const configuration = this.editMode === powerbi.EditMode.Advanced ? this.draftConfiguration ?? this.configuration : this.configuration;
         const result = this.readConfig(configuration);
         if (!result.config || result.errors.length) return false;
+        this.blockStoreMode = result.config.blockStore?.mode ?? "auto";
         const mode = resolveDataLoading(result.config).mode;
         if (mode !== this.loadingMode) {
             this.loadingMode = mode;
@@ -442,6 +473,57 @@ export class Visual implements IVisual {
         if (!this.ingestion.configure(result.config)) return false;
         this.data = this.ingestion.data;
         return true;
+    }
+
+    private syncTransport(view: powerbi.DataView | undefined): boolean {
+        const useBlockStore = this.blockStoreMode === "blockStore" || hasBlockStoreBinding(view) ||
+            (!view && Boolean(this.blockStoreData));
+        if (useBlockStore === Boolean(this.blockStoreData)) return false;
+        clearTimeout(this.nextFetchQueued);
+        this.nextFetchQueued = undefined;
+        this.clearFetchTimeout();
+        this.requestedWindow = this.requestedFullDataset = undefined;
+        this.lastDataView = this.lastBlockStoreView = undefined;
+        if (this.blockStoreData?.fetchPending) this.unresolvedBlockStoreRequest = true;
+        this.ingestion.reset();
+        this.blockStoreData = useBlockStore ? new BlockStoreData(this.onBlockStoreUpdate) : undefined;
+        if (this.blockStoreData && this.unresolvedBlockStoreRequest) {
+            this.blockStoreData.reset(true);
+            this.unresolvedBlockStoreRequest = false;
+        }
+        this.syncLoadingPolicy();
+        this.data = this.ingestion.data;
+        this.hostBridge.dataUpdated();
+        return true;
+    }
+
+    private onBlockStoreUpdate = (): void => {
+        if (this.destroyed || !this.blockStoreData) return;
+        this.data = this.blockStoreData.data;
+        try {
+            this.renderCurrent();
+            this.scheduleFetch();
+        } catch {
+            this.blockStoreData.markIncomplete("HyperPBI could not publish the verified BlockStore query. Retry the query or refresh the report.", "RUNTIME_INGESTION_FAILED");
+            this.data = this.blockStoreData.data;
+            render(h(DataLoadNotice, { status: this.data.loadStatus, onRetry: this.retryData }), this.target);
+        }
+    };
+
+    private syncDraftTransport(): boolean {
+        const previousMode = this.blockStoreMode;
+        const policy = this.syncLoadingPolicy();
+        if (previousMode === this.blockStoreMode) return policy;
+        const view = this.blockStoreData ? this.lastBlockStoreView?.deref() : this.lastDataView;
+        const changed = this.syncTransport(view);
+        if (changed || (this.blockStoreData && (previousMode === "standard" || this.blockStoreMode === "standard"))) {
+            this.ingestion.accept(view, "replace");
+            if (this.blockStoreData) this.lastBlockStoreView = view && new WeakRef(view);
+            else this.lastDataView = view;
+            this.data = this.ingestion.data;
+            return true;
+        }
+        return policy;
     }
 
     private loadMoreData = (): boolean => this.requestData(false);
@@ -457,7 +539,7 @@ export class Visual implements IVisual {
     }
 
     private wantsContinuation(revision: number): boolean {
-        return this.loadingMode === "fullDataset" || this.requestedWindow === revision || this.requestedFullDataset === revision;
+        return Boolean(this.blockStoreData) || this.loadingMode === "fullDataset" || this.requestedWindow === revision || this.requestedFullDataset === revision;
     }
 
     private scheduleFetch(): void {
@@ -495,7 +577,7 @@ export class Visual implements IVisual {
         clearTimeout(this.nextFetchQueued);
         this.nextFetchQueued = undefined;
         this.ingestion.beginRefresh();
-        this.lastDataView = undefined;
+        this.lastDataView = this.lastBlockStoreView = undefined;
         this.data = this.ingestion.data;
         this.renderCurrent();
         const revision = this.ingestion.generation;
@@ -537,6 +619,6 @@ export class Visual implements IVisual {
         this.parsedSpecification = undefined;
         this.referenceCache = undefined;
         this.configCache = undefined;
-        this.lastDataView = undefined;
+        this.lastDataView = this.lastBlockStoreView = undefined;
     }
 }

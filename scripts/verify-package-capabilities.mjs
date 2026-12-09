@@ -5,7 +5,10 @@ import { readPackagedCapabilities, readZipEntries, webAccessParameters } from ".
 const dist = join(process.cwd(), "dist");
 const files = await readdir(dist);
 const profileManifest = JSON.parse(await readFile(join(dist, "package-capability-profiles.json"), "utf8"));
-const requiredDataRoles = [{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }];
+const requiredDataRoles = [
+    { displayName: "Values", name: "values", kind: "GroupingOrMeasure" },
+    { displayName: "BlockStore", name: "blockStore", kind: "Grouping" },
+];
 
 const profiles = ["core", "maps"];
 const release = JSON.parse(await readFile("package.json", "utf8"));
@@ -20,7 +23,7 @@ for (const profile of profiles) {
     const entries = await readZipEntries(archive);
     const manifest = JSON.parse([...entries].find(([name]) => name.endsWith(".pbiviz.json"))[1].toString("utf8"));
     if (manifest.visual.version !== visual.visual.version || !archives[0].includes(`.${visual.visual.version}-`)) throw new Error(`${profile} package version does not match release ${visual.visual.version}.`);
-    for (const marker of ["HOST_METADATA_MISMATCH", "HOST_FETCH_REJECTED", "HOST_TIMEOUT", "RUNTIME_INGESTION_FAILED", "Retry data query"]) {
+    for (const marker of ["HOST_METADATA_MISMATCH", "HOST_FETCH_REJECTED", "HOST_TIMEOUT", "RUNTIME_INGESTION_FAILED", "Retry data query", "BLOCKSTORE_INVALID", "BlockStore Generator"]) {
         if (!manifest.content.js.includes(marker)) throw new Error(`${profile} package is missing the updated implementation: ${marker}.`);
     }
     const capabilities = await readPackagedCapabilities(archive);
@@ -33,9 +36,15 @@ for (const profile of profiles) {
     }
     if (window !== 30000) throw new Error(`${profile} package must request 30,000-row Power BI windows. Received ${String(window)}.`);
     if (capabilities.dataViewMappings[0].conditions?.some(condition => condition.values?.max !== undefined)) throw new Error(`${profile} package imposes an arbitrary field count limit.`);
+    const blockStore = capabilities.dataViewMappings?.[1];
+    if (blockStore?.table?.rows?.dataReductionAlgorithm?.window?.count !== 400 ||
+        blockStore.table.rows.select?.[0]?.for?.in !== "blockStore" ||
+        blockStore.conditions?.[0]?.values?.max !== 0 || capabilities.dataViewMappings[0].conditions?.[0]?.blockStore?.max !== 0) {
+        throw new Error(`${profile} package is missing the independent 400-row BlockStore mapping.`);
+    }
     const packagedRoles = capabilities.dataRoles ?? [];
     if (JSON.stringify(packagedRoles) !== JSON.stringify(requiredDataRoles)) {
-        throw new Error(`${profile} package must expose the shared Values-only data-role contract; received ${JSON.stringify(packagedRoles)}.`);
+        throw new Error(`${profile} package must expose the shared Values and BlockStore data-role contract; received ${JSON.stringify(packagedRoles)}.`);
     }
     const actual = webAccessParameters(capabilities);
     const expected = profileManifest[profile]?.webAccessParameters;
@@ -57,7 +66,7 @@ for (const profile of profiles) {
     if (JSON.stringify(actual ?? []) !== JSON.stringify(expected)) {
         throw new Error(`${profile} packaged WebAccess parameters differ from its build profile.`);
     }
-    console.log(`${profile}: ${archives[0]} WebAccess=${JSON.stringify(actual ?? [])} roles=values`);
+    console.log(`${profile}: ${archives[0]} WebAccess=${JSON.stringify(actual ?? [])} roles=values,blockStore`);
 }
 
 console.log("PBIVIZ capability inspection passed for Core and Maps archives.");

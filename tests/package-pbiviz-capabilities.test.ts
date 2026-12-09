@@ -20,17 +20,27 @@ async function archive(suffix: string) {
     return resolve(dist, file);
 }
 
+const dataRoles = [
+    { displayName: "Values", name: "values", kind: "GroupingOrMeasure" },
+    { displayName: "BlockStore", name: "blockStore", kind: "Grouping" },
+];
 describe("packaged PBIVIZ capabilities", () => {
     it("opens the real Core PBIVIZ ZIP and reads its packaged capabilities payload", async () => {
         const capabilities = await readPackagedCapabilities(await archive("-core.pbiviz"));
         expect(capabilities).toHaveProperty("dataRoles");
-        expect(capabilities.dataRoles).toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
+        expect(capabilities.dataRoles).toEqual(dataRoles);
+        expect(capabilities.dataViewMappings).toEqual([
+            { conditions: [{ values: { min: 1 }, blockStore: { max: 0 } }],
+                table: { rows: { select: [{ for: { in: "values" } }], dataReductionAlgorithm: { window: { count: 30_000 } } } } },
+            { conditions: [{ values: { max: 0 }, blockStore: { min: 1, max: 1 } }],
+                table: { rows: { select: [{ for: { in: "blockStore" } }], dataReductionAlgorithm: { window: { count: 400 } } } } },
+        ]);
         expect(webAccessParameters(capabilities)).toBeNull();
     });
 
     it("opens the real Maps PBIVIZ ZIP and reads configured WebAccess from the archive", async () => {
         const capabilities = await readPackagedCapabilities(await archive("-maps.pbiviz"));
-        expect(capabilities.dataRoles).toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
+        expect(capabilities.dataRoles).toEqual(dataRoles);
         expect(webAccessParameters(capabilities)).toEqual(expect.arrayContaining([
             "https://www.hyperpbi.com",
             "https://tile.openstreetmap.org",

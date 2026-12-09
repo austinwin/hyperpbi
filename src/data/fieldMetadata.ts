@@ -9,6 +9,7 @@ export type QueryAggregation =
 
 export type FieldOrigin =
     | "powerbi-column"
+    | "blockstore-column"
     | "powerbi-measure"
     | "uploaded-column"
     | "calculated-field"

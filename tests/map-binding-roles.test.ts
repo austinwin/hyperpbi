@@ -20,9 +20,10 @@ describe("Values-only map binding discovery", () => {
         expect(resolveMapBindings(fields, { latitude: "missing" })).toMatchObject({ latitude: undefined });
     });
 
-    it("exposes only the shared Values role and maps every table row through it", async () => {
+    it("maps Standard table rows through the shared Values role", async () => {
         const capabilities = JSON.parse(await readFile(resolve(process.cwd(), "capabilities.json"), "utf8"));
-        expect(capabilities.dataRoles).toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
+        expect(capabilities.dataRoles.filter((role: { name: string }) => role.name === "values"))
+            .toEqual([{ displayName: "Values", name: "values", kind: "GroupingOrMeasure" }]);
         const selected = capabilities.dataViewMappings[0].table.rows.select.map((item: { for: { in: string } }) => item.for.in);
         expect(selected).toEqual(["values"]);
         expect(JSON.stringify(capabilities)).not.toMatch(/mapLatitude|mapLongitude|mapGeometry|mapAddress/);

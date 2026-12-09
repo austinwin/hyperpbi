@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0 — BlockStore High-Capacity Mode
+
+- Add an opt-in BlockStore field well and a separate incremental ingestion path. Keep Standard Mode and its 30,000-row Values mapping.
+- Generate the reusable Power Query packer in Studio. Encode typed columnar blocks with Deflate, split them into case-safe transport rows, and verify partition manifests before publishing analytics.
+- Add partition-aware filtering, query-scoped decoded caching, stalled and corrupt transfer handling, and optional diagnostics.
+- Ship Core and Maps as 1.11.0.0. [Setup](docs/blockstore.md) · [Protocol](docs/blockstore-protocol.md) · [Benchmark](docs/blockstore-benchmark.md)
+
 ## 1.10.0 — Adaptive high-density chart sampling
 
 - Default new visuals to Full Dataset. Preserve explicit loading modes and row caps in saved reports.

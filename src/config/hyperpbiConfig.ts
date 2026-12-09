@@ -1,3 +1,4 @@
+import type { BlockStoreMode } from "../blockstore/protocol";
 import { MapBindingKeys, NormalizedField } from "../data/normalizeData";
 import { parseJson } from "../utils/safeJson";
 import { ProviderConfiguration } from "../providers/providerTypes";
@@ -37,6 +38,7 @@ export interface HyperPbiConfig {
     interactions?: { crossFilter?: boolean; multiSelect?: boolean; externalMode?: "auto" | "filter" | "selection" };
     renderer?: { showHeader?: boolean; showRowCount?: boolean; showStudioButton?: boolean; showDataLoadProgress?: boolean; profilePerformance?: boolean };
     dataLoading?: DataLoadingConfig;
+    blockStore?: { mode?: BlockStoreMode; diagnostics?: boolean };
     chartSampling?: ChartSamplingConfig;
     security?: { cssMode?: "scoped" | "trusted"; htmlMode?: "sanitized" | "trusted"; svgMode?: "sanitized" | "trusted"; showSanitizerWarnings?: boolean };
     providers?: ProviderConfiguration;
@@ -73,6 +75,14 @@ export function parseConfig(text: string): { config?: HyperPbiConfig; errors: st
         if (!loading || !["adaptive", "onDemand", "fullDataset"].includes(loading.mode)) errors.push("dataLoading.mode must be adaptive, onDemand, or fullDataset.");
         if (loading?.maxLoadedRows !== undefined && (!Number.isSafeInteger(loading.maxLoadedRows) || loading.maxLoadedRows < 1)) errors.push("dataLoading.maxLoadedRows must be a positive integer. Omit it for unlimited loading.");
         if (loading?.progressiveRendering !== undefined && typeof loading.progressiveRendering !== "boolean") errors.push("dataLoading.progressiveRendering must be a boolean.");
+    }
+    const blockStore = config.blockStore;
+    if (blockStore !== undefined) {
+        if (!blockStore || typeof blockStore !== "object" || Array.isArray(blockStore)) errors.push("blockStore must be a settings object.");
+        else {
+            if (blockStore.mode !== undefined && !["auto", "standard", "blockStore"].includes(blockStore.mode)) errors.push("blockStore.mode must be auto, standard, or blockStore.");
+            if (blockStore.diagnostics !== undefined && typeof blockStore.diagnostics !== "boolean") errors.push("blockStore.diagnostics must be a boolean.");
+        }
     }
     const sampling = config.chartSampling;
     if (sampling !== undefined) {

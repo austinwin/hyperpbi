@@ -609,3 +609,14 @@
 .hp-studio-status > .hp-data-load-notice { min-height: 0; white-space: normal; padding: 2px 5px; }
 @keyframes hp-data-load-spin { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .hp-data-load-indicator { animation: none; } }
+
+.hp-blockstore-generator { grid-column: 1 / -1; }
+.hp-blockstore-generator details { margin-top: 8px; }
+.hp-blockstore-generator summary, .hp-blockstore-diagnostics summary { cursor: pointer; font-weight: 600; }
+.hp-blockstore-generator textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 6px; border: 1px solid #bfc9d5; border-radius: 4px; font: inherit; }
+.hp-runtime-config .hp-blockstore-toggle { display: flex; align-items: center; gap: 6px; }
+.hp-blockstore-generator ol { padding-inline-start: 22px; }
+.hp-blockstore-generator button { margin: 4px 0; }
+.hp-blockstore-diagnostics { padding: 8px 12px; border: 1px solid var(--hp-border, #dce1e7); font-size: 12px; }
+.hp-blockstore-diagnostics dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 6px; margin: 8px 0; }
+.hp-blockstore-diagnostics dd { margin: 0; font-variant-numeric: tabular-nums; }

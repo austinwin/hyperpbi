@@ -1,7 +1,7 @@
 {
   "name": "hyperpbi",
   "description": "AI-native analytics runtime and portable dashboard specification for Power BI and the web",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "private": true,
   "engines": {
     "node": "^20.19.0 || >=22.13.0"
@@ -53,12 +53,14 @@
     "web:start": "npm --workspace @hyperpbi/web run start",
     "verify:fast": "node scripts/verify.mjs fast",
     "verify:pr": "node scripts/verify.mjs pr",
-    "verify:full": "node scripts/verify.mjs full"
+    "verify:full": "node scripts/verify.mjs full",
+    "benchmark:blockstore": "node scripts/benchmark-blockstore.mjs"
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/theme-one-dark": "^6.1.3",
     "@e965/xlsx": "^0.20.3",
+    "@noble/hashes": "1.8.0",
     "@tabler/core": "^1.4.0",
     "@types/d3": "7.4.3",
     "ajv": "^8.20.0",

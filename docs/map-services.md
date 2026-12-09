@@ -2,15 +2,15 @@
 
 HyperPBI is a declarative analytical Web GIS builder for Power BI. It is not a feature-editing, 3D, geoprocessing, network-tracing, or complete Esri Web AppBuilder/Experience Builder replacement. The saved HyperPBI JSON specification is the only canonical map authoring contract.
 
-## Values-only Power BI contract
+## Standard Power BI contract
 
-Core and Maps expose the same single Power BI field well:
+Core and Maps expose the same single Values field well for Standard Mode.
 
 ```json
 {"displayName":"Values","name":"values","kind":"GroupingOrMeasure"}
 ```
 
-Put every map field in **Values**. Location, geometry, styling, labels, popup, tooltip, interaction, and join fields are selected dynamically through the Field Manifest, logical datasets, and each layer's JSON. HyperPBI does not use fixed map field buckets.
+In Standard Mode, put every map field in **Values**. BlockStore maps use the logical fields recovered from the transport. Location, geometry, styling, labels, popup, tooltip, interaction, and join fields are selected dynamically through the Field Manifest, logical datasets, and each layer's JSON. HyperPBI does not use fixed map field buckets.
 
 A Power BI layer resolves bindings in this order:
 
